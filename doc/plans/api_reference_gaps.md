@@ -1,8 +1,11 @@
 # Plan: API reference gaps that mislead agents
 
-Status: proposed 2026-11-27, not started.  The fixes are docstring changes
-in the upstream projects; this site picks them up when the submodules are
-updated for the next docs release.
+Status (2026-11-27): items 1-4 and 7-10 done, committed upstream in
+joulescope_driver 2.5.9 (c6edbd0), pyjoulescope 1.7.4 (cebf9ef) and
+pyjoulescope_examples 1.0.3 (a652153).  This site picks them up when the
+submodules are updated after those releases.  Item 5 is open: it needs a
+connected JS110.  Item 6 needed no change: `streaming_topics.md` already
+lists every key of the statistics value.
 
 The site now recommends `pyjoulescope_driver` as the default Python package
 (`software/index.md`, "Which Python package to use"), so its reference comes
