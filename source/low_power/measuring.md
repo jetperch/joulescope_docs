@@ -9,12 +9,11 @@ description: >-
 
 # Measuring energy consumption
 
-> Engineering is done with numbers.  Analysis without numbers is only an
-> opinion.
->
-> — [Akin's Laws of Spacecraft Design](https://spacecraft.ssl.umd.edu/akins_laws.html)
-
 Once you have a prototype, or your first hardware, measure where you stand.
+As the first of
+[Akin's Laws of Spacecraft Design](https://spacecraft.ssl.umd.edu/akins_laws.html)
+puts it, engineering is done with numbers, and analysis without numbers is
+only an opinion.
 The {doc}`energy budget <energy_budget>` is an estimate.  The measurement
 tells you whether the design meets it, and which assumptions were wrong.
 
@@ -182,6 +181,4 @@ bandwidth.
 
 A long capture of a working product contains the measured version of your
 energy budget: the sleep current, every wake-up, and how long and how often
-each one happens.  The Joulescope UI Event Analyzer, on the Tools menu,
-finds the wake-ups automatically, groups them into types by waveform shape,
-and accounts for all of the charge.  See {ref}`low-power-budget-measured`.
+each one happens.  To extract it, see {ref}`low-power-budget-measured`.

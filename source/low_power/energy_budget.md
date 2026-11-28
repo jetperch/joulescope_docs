@@ -66,8 +66,10 @@ current times the battery life gives the total charge consumed.
 
 ### Example
 
-Consider a small IoT sensor with a microcontroller, a radio and motion
-sensors.  It has three modes:
+Consider a small Internet of Things (IoT) sensor with a microcontroller, a
+radio and motion sensors, powered from its battery through a low-dropout
+regulator (LDO).  Because of the LDO, this is a charge budget.  The sensor
+has three modes:
 
 Detect
 : The product wakes and checks its sensors, for example because someone
@@ -185,7 +187,7 @@ t_{LIFE} = \frac{C_{Ah}}{I_{AVG}} \quad \text{(charge)}, \qquad
 t_{LIFE} = \frac{E_{Wh}}{P_{AVG}} \quad \text{(energy)}
 ```
 
-For the example, with a 1000 mAh battery and a 180 day target:
+For the example, with a 1000 mAh battery and a 180-day target:
 
 ```{math}
 t_{LIFE} = \frac{1000\ \text{mAh}}{0.2307\ \text{mA}} = 4335\ \text{h} = 180.6\ \text{days}
@@ -218,8 +220,8 @@ A budget is an estimate until you measure.  Once you have hardware, measure
 the current in each mode and the time and frequency of each mode, and replace
 the estimates in the budget with the measured values.  See {doc}`measuring`.
 
-The {ref}`Joulescope UI <ui-introduction>` includes an Event Analyzer, on the
-Tools menu, that does much of this from a capture.  It finds the wake-up
+The {ref}`Joulescope UI <ui-introduction>` Event Analyzer, at **Tools** →
+**Event Analyzer**, does much of this from a capture.  It finds the wake-up
 events above the sleep current, measures the duration, charge and energy of
 each one, groups repeated events into types by their waveform shape, and
 accounts for all of the charge in the capture, including the sleep current.

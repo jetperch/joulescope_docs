@@ -11,8 +11,8 @@ description: >-
 
 You have designed your product and made your first measurements.  The odds
 are that something does not work the way you intended.  Even the best
-engineers forget a pull-up resistor, a reset condition or an LDO power-up
-sequence.
+engineers forget a pull-up resistor, a reset condition or a regulator
+power-up sequence.
 
 Improve the design one change at a time:
 
@@ -74,9 +74,10 @@ Processors and microcontrollers
   flash has wait states.  Many microcontrollers execute from RAM at one
   instruction per clock.
 * Minimize interrupts that wake the core.
-* Use DMA to move data while the core sleeps, for example to collect ADC
-  samples.  Many microcontrollers have hardware that runs peripherals
-  without waking the core, under names such as Atmel® SleepWalking.
+* Use direct memory access (DMA) to move data while the core sleeps, for
+  example to collect analog-to-digital converter (ADC) samples.  Many microcontrollers have hardware that
+  runs peripherals without waking the core, under names such as Atmel®
+  SleepWalking.
 
 
 (low-power-optimize-gpio)=
@@ -90,9 +91,9 @@ Pull-up and pull-down resistors
   lowest power state matches the pull direction.
 
 GPIO configuration in sleep
-: Configure every pin for sleep, with no conflicts between drivers.  The
-  lowest power configuration is often an output driven low, but check the
-  datasheet.
+: Configure every general-purpose input/output (GPIO) pin for sleep, with no
+  conflicts between drivers.  The lowest power configuration is often an
+  output driven low, but check the datasheet.
 
 Regulator enable signals
 : Drive them explicitly.  A floating enable can turn a regulator on
@@ -184,7 +185,7 @@ E_{NEW} = E \left( 1 - p + p \, f \right)
 ```
 
 Apply this to the {ref}`budget example <low-power-budget-example>`, which
-averages 230.7 µA and meets its 180 day target only with the full rated
+averages 230.7 µA and meets its 180-day target only with the full rated
 battery capacity:
 
 | Change | *p* | *f* | Average current | Saving |

@@ -25,10 +25,10 @@ end.
 
 ## Operating modes
 
-Most low-power products spend most of their time asleep.  A typical IoT
-sensor sleeps, wakes periodically to read a sensor, and occasionally reports
-over the radio.  It has at least three modes: sleep, sensing and
-communication.
+Most low-power products spend most of their time asleep.  A typical Internet
+of Things (IoT) sensor sleeps, wakes periodically to read a sensor, and
+occasionally reports over the radio.  It has at least three modes: sleep,
+sensing and communication.
 
 The energy that the product consumes is the sum, over its modes, of the
 power in each mode times the time spent in it.  Three things matter for each
@@ -152,12 +152,13 @@ enable signals or commands over I²C, to turn components on and off.
   low-power states, and choosing one is not always simple.  The deepest
   states often wake only from specific pins or sources, so make sure the
   product can still wake when it needs to.
-* Configure every GPIO for each mode, so that no pull-up or pull-down draws
-  current and no two drivers conflict.  Many designs need a different GPIO
-  configuration for each operating mode.
+* Configure every general-purpose input/output (GPIO) pin for each mode, so
+  that no pull-up or pull-down draws current and no two drivers conflict.
+  Many designs need a different GPIO configuration for each operating mode.
 * Look at the vendor's low-power examples for your microcontroller and your
-  framework or RTOS early.  Some devices are harder to use at low power than
-  others, and the examples reveal the surprises quickly.
+  framework or real-time operating system (RTOS) early.  Some devices are
+  harder to use at low power than others, and the examples reveal the
+  surprises quickly.
 
 
 (low-power-energy-or-charge)=
