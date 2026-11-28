@@ -25,6 +25,12 @@ Burden Voltage
   ammeters, the burden voltage includes the voltage across the shunt
   resistor, connectors, fuses, and any additional resistance in the device.
 
+Charge
+: The total current over time, measured in coulombs (C).  Charge is the
+  time integral of current, just as energy is the time integral of power.
+  Battery capacity is usually stated in amp-hours (Ah) or milliamp-hours
+  (mAh), which are also units of charge: 1 mAh = 3.6 C.
+
 Current
 : The flow of electric charge per time from positive voltage to negative
   voltage, measured in amperes (A), often called amps. One amp is one coulomb

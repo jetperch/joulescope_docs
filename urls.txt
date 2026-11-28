@@ -19,6 +19,11 @@ en/getting_started/unboxing.html
 en/glossary.html
 en/index.html
 en/introduction.html
+en/low_power/design.html
+en/low_power/energy_budget.html
+en/low_power/index.html
+en/low_power/measuring.html
+en/low_power/optimizing.html
 en/objects.inv
 en/products/datasheet_format.html
 en/products/index.html

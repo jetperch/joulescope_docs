@@ -18,6 +18,10 @@ Documentation for Joulescope precision energy analyzers and their software.
 {doc}`theory/index`
 : Measurement concepts common to all instruments, such as bandwidth.
 
+{doc}`low_power/index`
+: How to design, budget, measure and optimize battery-powered and
+  energy-efficient products.
+
 {doc}`glossary`, {doc}`contact`, {doc}`disclaimers`
 : Terms, how to reach Jetperch, and the notices for these documents.
 
@@ -29,6 +33,7 @@ Getting Started <getting_started/index>
 Products <products/index>
 Software <software/index>
 Theory <theory/index>
+Low-power design <low_power/index>
 Glossary <glossary>
 Contact <contact>
 Disclaimers <disclaimers>

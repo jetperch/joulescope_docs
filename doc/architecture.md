@@ -129,6 +129,7 @@ them and a test compares every build with it.  The structure, decided
 | `/en/`, `/en/introduction.html`, ... | Site-wide pages |
 | `/en/getting_started/<page>.html` | Getting Started |
 | `/en/theory/<topic>.html` | Theory pages common to all instruments |
+| `/en/low_power/<page>.html` | Low-power design articles, from the EOC 2020 talk; added 2026-11-28 |
 | `/en/products/<model>/` | Product page |
 | `/en/products/<model>/guide/<chapter>.html` | User's guide |
 | `/en/products/<model>/datasheet.html` | Datasheet |

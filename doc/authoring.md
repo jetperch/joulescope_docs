@@ -28,6 +28,7 @@ source/
 │   ├── index.md              # product table: datasheet and user's guide
 │   ├── datasheet_format.md   # the datasheet YAML format
 │   └── js320/ js220/ js220plus/ js110/    # one directory per product
+├── low_power/                # low-power design articles (design, budget, measure, optimize)
 ├── theory/                   # measurement concepts shared by all instruments
 │   ├── index.md
 │   ├── bandwidth.md          # one page per topic
