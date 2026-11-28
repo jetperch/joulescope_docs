@@ -175,7 +175,7 @@ Average current, charge and energy
 : Any sample rate works.  Lower sample rates reduce file sizes and USB
   traffic for long captures, such as battery life estimates.  To measure the
   charge or energy of a single event, place x-axis dual markers around it in
-  the Joulescope UI's Oscilloscope View.  The result is the same at every
+  the Joulescope UI's Oscilloscope view.  The result is the same at every
   sample rate, as long as the markers include the whole event.
 
 Comparing captures

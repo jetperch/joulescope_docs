@@ -21,7 +21,7 @@ state of your device.
 ![Joulescope UI Multimeter view](products/js320/guide/media/js320_image5.png)
 
 Joulescope also displays waveforms of voltage and current over time, like an
-oscilloscope.  This oscilloscope view allows you to identify and to
+oscilloscope.  This Oscilloscope view allows you to identify and to
 troubleshoot dynamic behavior and short events, including inrush current,
 event handlers, and tasks.
 

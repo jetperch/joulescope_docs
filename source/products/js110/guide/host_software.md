@@ -71,7 +71,7 @@ results from previous windows.
 
 ## Oscilloscope view
 
-The software includes an oscilloscope view. Click **View** → **Oscilloscope**.
+The software includes an Oscilloscope view. Click **View** → **Oscilloscope**.
 
 ![Oscilloscope view](media/js110_image16.png)
 
@@ -213,7 +213,7 @@ The energy value and charge value provide a simple measurement to observe
 changes, especially for software. You can baseline the performance of an
 operation by recording the measured energy or charge value. You can then make
 changes, repeat the test, and observe the new energy or charge value. The
-oscilloscope view enables you to investigate in further detail.
+Oscilloscope view enables you to investigate in further detail.
 
 ## Open-source
 

@@ -15,7 +15,7 @@ The JS320 software can record the input signals and control the output
 signals. The input signals allow the JS320 to monitor other equipment and your
 device under test. The output signals can be used to control other equipment
 or the device under test. The user interface can display inputs
-time-synchronized with current, voltage, and power in the oscilloscope view.
+time-synchronized with current, voltage, and power in the Oscilloscope view.
 
 One intended application for the GPIs is to allow the target microcontroller
 firmware to identify areas of interest. The microcontroller can toggle bits so

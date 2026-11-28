@@ -111,12 +111,12 @@ from previous windows.
 
 See {ref}`ui-multimeter` for all Multimeter features.
 
-## Oscilloscope View
+## Oscilloscope view
 
-The software includes an **Oscilloscope View** that displays waveforms over
+The software includes an **Oscilloscope view** that displays waveforms over
 time. To enter this view, select **View** → **Oscilloscope**.
 
-![Oscilloscope View](media/ui_image31.png)
+![Oscilloscope view](media/ui_image31.png)
 
 The Oscilloscope view consists of the **Waveform Widget**. The **Waveform
 Widget** has several regions moving top to bottom:
@@ -132,7 +132,7 @@ Widget** has several regions moving top to bottom:
 
 - **Control**: Settings that affect the waveform display.
 
-When you first select the **Oscilloscope View** with a connected Joulescope,
+When you first select the **Oscilloscope view** with a connected Joulescope,
 it will display the live streaming data from the instrument. You can click the
 Play ![Play](media/ui_image14.svg) button at the top left to pause the waveform
 buffer. Press again to resume.
@@ -194,7 +194,7 @@ Joulescopes measure current and voltage at 1,000,000 (JS320) or 2,000,000
 (JS110 and JS220) samples per second. It then multiplies current by voltage
 to compute power. Joulescopes then integrate current to compute charge and
 integrate power over time to compute energy. The Joulescope UI displays charge and energy in both the **Multimeter
-View** and **Oscilloscope View**. This value starts accumulating when the
+View** and **Oscilloscope view**. This value starts accumulating when the
 software starts. Use **Tools** → **Clear Accumulators** to reset them to zero
 at any time.
 
@@ -202,7 +202,7 @@ The energy value and charge value provide a simple measurement to observe
 changes, especially for software. You can baseline the performance of an
 operation by recording the measured energy or charge value. You can then make
 changes, repeat the test, and observe the new energy or charge value. The
-**Oscilloscope View** enables you to investigate in further detail.
+**Oscilloscope view** enables you to investigate in further detail.
 
 ## Signal Management
 
