@@ -201,6 +201,7 @@ en/software/pyjoulescope/user/quickstart.html
 en/software/pyjoulescope_examples/index.html
 en/software/pyjoulescope_examples/llms-full.txt
 en/theory/bandwidth.html
+en/theory/charge_injection.html
 en/theory/efficiency.html
 en/theory/ground_loops.html
 en/theory/index.html

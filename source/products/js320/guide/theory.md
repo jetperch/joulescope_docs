@@ -82,6 +82,8 @@ Autoranging selects the most sensitive range that does not overflow.  When the
 current exceeds the active range, the instrument must switch to a less
 sensitive range within microseconds, or the measurement clips.
 
+(js320-autoranging-errors)=
+
 ### Autoranging errors
 
 Autoranging introduces two errors: measurement error during the transition,
@@ -107,6 +109,8 @@ distracting for some systems.  The disturbance is inherent to any
 autoranging shunt ammeter.  Joulescope minimizes it, but it cannot be
 eliminated.  Larger range jumps cause larger impedance changes and larger
 disturbances.
+
+(js320-autoranging-models)=
 
 ### Autoranging in each Joulescope model
 

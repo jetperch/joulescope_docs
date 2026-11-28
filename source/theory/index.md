@@ -33,6 +33,10 @@ battery-powered product, see {doc}`/low_power/index`.
 : How probes and instruments change the circuit they measure, from probe
   impedance and ground leads to the effects on low-power circuits.
 
+{doc}`charge_injection`
+: Why switching a MOSFET injects charge, how it affects autoranging, and how
+  Joulescope instruments minimize it.
+
 ```{toctree}
 :hidden:
 
@@ -42,4 +46,5 @@ ground_loops
 efficiency
 noise
 loading
+charge_injection
 ```

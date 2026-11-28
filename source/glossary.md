@@ -48,6 +48,10 @@ Charge
   Battery capacity is usually stated in amp-hours (Ah) or milliamp-hours
   (mAh), which are also units of charge: 1 mAh = 3.6 C.
 
+{ref}`Charge Injection <theory-charge-injection>`
+: The charge that a switch, such as a MOSFET, couples into the circuit it
+  switches through its capacitance each time it turns on or off.
+
 Current
 : The flow of electric charge per time from positive voltage to negative
   voltage, measured in amperes (A), often called amps. One amp is one coulomb
