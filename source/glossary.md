@@ -93,6 +93,11 @@ Insertion Loss
   its output current plus its quiescent current.  See **Low-Dropout
   Regulator**.
 
+{ref}`Loading <theory-loading>`
+: The change that an instrument causes in the circuit it measures, through
+  its input impedance when connected in parallel, or its series impedance
+  when connected in series.
+
 Low-Dropout Regulator (LDO)
 : A linear regulator that works with a small difference between its input and
   output voltages.  See **Linear Regulator**.

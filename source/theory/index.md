@@ -29,6 +29,10 @@ battery-powered product, see {doc}`/low_power/index`.
 : Where noise in current measurements comes from, and how to reduce it with
   bandwidth, wiring, star grounding and a quiet power supply.
 
+{doc}`loading`
+: How probes and instruments change the circuit they measure, from probe
+  impedance and ground leads to the effects on low-power circuits.
+
 ```{toctree}
 :hidden:
 
@@ -37,4 +41,5 @@ leakage
 ground_loops
 efficiency
 noise
+loading
 ```
