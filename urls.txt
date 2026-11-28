@@ -141,6 +141,7 @@ en/software/joulescope_driver/h_time.html
 en/software/joulescope_driver/h_topic.html
 en/software/joulescope_driver/h_union.html
 en/software/joulescope_driver/index.html
+en/software/joulescope_driver/js110_topics.html
 en/software/joulescope_driver/js220_topics.html
 en/software/joulescope_driver/js320_cal.html
 en/software/joulescope_driver/js320_fwup.html
@@ -152,6 +153,7 @@ en/software/joulescope_driver/readme.html
 en/software/joulescope_driver/record.html
 en/software/joulescope_driver/streaming_topics.html
 en/software/joulescope_driver/time64.html
+en/software/joulescope_driver/usb_buffering.html
 en/software/joulescope_ui/changelog.html
 en/software/joulescope_ui/graphics.html
 en/software/joulescope_ui/i18n.html

@@ -27,7 +27,8 @@ Use `pyjoulescope_driver`, the Python binding of the
 also the package for LLM agents to use when they write Joulescope code.  It
 supports the JS320, JS220 and JS110, exposes the instrument settings as
 topics ({doc}`JS320 <joulescope_driver/js320_topics>`,
-{doc}`JS220 <joulescope_driver/js220_topics>`), and includes command-line tools for statistics and
+{doc}`JS220 <joulescope_driver/js220_topics>`,
+{doc}`JS110 <joulescope_driver/js110_topics>`), and includes command-line tools for statistics and
 recording.  Start with the
 {ref}`pyjoulescope_driver examples <examples-pyjoulescope-driver>`.
 

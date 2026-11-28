@@ -49,8 +49,9 @@ command-line tools, such as `python -m pyjoulescope_driver statistics` and
 These scripts use `pyjoulescope_driver`, the recommended package.  They work
 with the JS320, JS220 and JS110 unless the Models column says otherwise.
 The instrument settings they publish are listed in the
-{doc}`JS320 topics </software/joulescope_driver/js320_topics>` and
-{doc}`JS220 topics </software/joulescope_driver/js220_topics>`.
+{doc}`JS320 topics </software/joulescope_driver/js320_topics>`,
+{doc}`JS220 topics </software/joulescope_driver/js220_topics>` and
+{doc}`JS110 topics </software/joulescope_driver/js110_topics>`.
 
 | Task | Script | Models |
 |---|---|---|
