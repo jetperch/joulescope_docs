@@ -28,7 +28,7 @@ Autoranging
   consumption and can cause undefined behavior.
 
 {ref}`Bandwidth <theory-bandwidth>`
-: The frequency at which a measurement's gain falls to −3 dB, about 71 % of
+: The frequency at which a measurement's gain falls to −3 dB, about 71% of
   the input amplitude.  Lower bandwidth spreads short events out in time and
   lowers their peaks, but does not change their charge or energy.
 

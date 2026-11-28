@@ -102,13 +102,13 @@ life on its own.  Active/RF draws 1400 times the sleep current, yet the
 product is almost always asleep.  The budget needs time.
 
 The second table adds time.  The duty cycle of Detect is
-0.2 s × 10 / 3600 s = 0.0556 %, and Sleep takes what remains:
+0.2 s × 10 / 3600 s = 0.0556%, and Sleep takes what remains:
 
 | | Detect | Active/RF | Sleep |
 |---|---:|---:|---:|
 | Duration per event | 0.2 s | 5 s | |
 | Events per hour | 10 | 2 | |
-| Duty cycle | 0.0556 % | 0.2778 % | 99.6667 % |
+| Duty cycle | 0.0556% | 0.2778% | 99.6667% |
 | Average current | 19.7 µA | 168.1 µA | 42.9 µA |
 
 The average current of the product is 19.7 + 168.1 + 42.9 = 230.7 µA.
@@ -120,12 +120,12 @@ modes.
 :alt: Bar chart of average current by mode: Detect 19.7 µA, Active/RF 168.1 µA, Sleep 42.9 µA
 
 Average current by mode for the example.  Active/RF, which runs for less
-than 0.3 % of the time, consumes 73 % of the charge.
+than 0.3% of the time, consumes 73% of the charge.
 ```
 
 Plot the budget this way, by mode or by component, whenever you build one.
 It shows where the charge goes at a glance, and it often contradicts
-intuition.  Here, the mode that runs 0.3 % of the time dominates the
+intuition.  Here, the mode that runs 0.3% of the time dominates the
 battery, which suggests two changes:
 
 * Shorten Active/RF.  Five seconds is long.  If the product only needs to
@@ -194,7 +194,7 @@ t_{LIFE} = \frac{1000\ \text{mAh}}{0.2307\ \text{mA}} = 4335\ \text{h} = 180.6\ 
 ```
 
 The estimate meets the target by 0.6 days, but only with the full rated
-capacity.  Derate the battery to 80 % and the estimate falls to 144.5 days,
+capacity.  Derate the battery to 80% and the estimate falls to 144.5 days,
 which misses the target.  This product needs changes before it has
 hardware, which is exactly when changes are cheapest.  See
 {ref}`low-power-optimize-what-matters` for how this example decides which

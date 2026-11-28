@@ -176,7 +176,7 @@ as possible.
 ## Optimize what matters
 
 Spend your time where the energy goes.  Eliminating a contributor that
-consumes 1 % of the energy still leaves 99 %.  If a contributor consumes the
+consumes 1% of the energy still leaves 99%.  If a contributor consumes the
 fraction *p* of the original energy *E*, and a change reduces it to the
 fraction *f* of its original value, the new energy is:
 
@@ -190,11 +190,11 @@ battery capacity:
 
 | Change | *p* | *f* | Average current | Saving |
 |---|---:|---:|---:|---:|
-| Halve the Active/RF time, 5 s to 2.5 s | 0.729 | 0.5 | 146.7 µA | 36 % |
-| Remove the LED | 0.144 | 0 | 197.4 µA | 14 % |
-| Accelerometer sleep current from 20 µA to 2 µA | 0.086 | 0.1 | 212.8 µA | 8 % |
+| Halve the Active/RF time, 5 s to 2.5 s | 0.729 | 0.5 | 146.7 µA | 36% |
+| Remove the LED | 0.144 | 0 | 197.4 µA | 14% |
+| Accelerometer sleep current from 20 µA to 2 µA | 0.086 | 0.1 | 212.8 µA | 8% |
 
 Only halving the radio time meets the target with a battery derated to
-80 %: 227 days instead of 144.  The other changes may still be worth making,
+80%: 227 days instead of 144.  The other changes may still be worth making,
 but in order of their payoff.  The budget and the measurements tell you
 which contributor is largest, so let them choose the next change.

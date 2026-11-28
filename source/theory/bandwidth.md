@@ -38,13 +38,13 @@ pulses also need high frequencies.
 Every measurement passes the signal through a low-pass filter, whether by
 design or not.  The filter passes low frequencies and attenuates high ones.
 Its *bandwidth* is the frequency at which the gain falls to −3 dB, about
-71 % of the input amplitude.  Above the bandwidth, the measurement
+71% of the input amplitude.  Above the bandwidth, the measurement
 increasingly loses the high-frequency content of the signal.
 
 Remove the high frequencies from a short pulse and the pulse can no longer
 be short.  Its energy spreads out over a longer time, so its peak drops.  A
 useful rule of thumb relates the bandwidth *BW* to the fastest rise time
-*t{sub}`r`* (10 % to 90 %) that a measurement can show:
+*t{sub}`r`* (10% to 90%) that a measurement can show:
 
 ```{math}
 t_r \approx \frac{0.35}{BW}

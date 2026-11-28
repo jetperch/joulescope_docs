@@ -13,6 +13,9 @@ projects keep their own sources and conventions; see
 * Line length: 100 characters maximum, with a goal of 80.  Tables and URLs
   may exceed it.
 * Use the characters directly: µ, Ω, ±, °, ™, ®, →.  Do not use HTML.
+* Put a space between a number and its unit (10 µA, 250 kHz), but not before
+  the percent sign (92%), following the Chicago Manual of Style and the
+  Microsoft and Google developer style guides.
 * Do not use `sphinx-design` components or raw HTML.  The same sources
   produce the PDFs.
 

@@ -94,7 +94,7 @@ powercfg /hibernate off
 
 The `/change` lines set the screen, sleep and hibernate timeouts to never
 when plugged in.  The `setacvalueindex` lines turn off USB selective suspend and PCI Express
-link state power management, and set the minimum processor state to 100 %,
+link state power management, and set the minimum processor state to 100%,
 when plugged in.  The last line turns off hibernate and fast startup.
 
 For the most demanding captures, you can also disable processor C-states in

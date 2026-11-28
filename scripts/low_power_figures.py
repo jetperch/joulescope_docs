@@ -81,7 +81,7 @@ def figure(avg):
     y = list(range(len(MODES)))[::-1]
     ax.barh(y, avg, height=0.55, color=BLUE)
     for yi, a in zip(y, avg):
-        ax.text(a + 3, yi, f'{a:.1f} µA  ({100 * a / total:.0f} %)', va='center', fontsize=9)
+        ax.text(a + 3, yi, f'{a:.1f} µA  ({100 * a / total:.0f}%)', va='center', fontsize=9)
     ax.set_yticks(y, MODES)
     ax.set_xlim(0, 230)
     ax.set_xlabel('Average current (µA)')
