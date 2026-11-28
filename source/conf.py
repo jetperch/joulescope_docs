@@ -228,6 +228,9 @@ site_index_descriptions = {
     'software/joulescope_driver/js220_topics':
         'The JS220 publish-subscribe topics: the device path format, settings, '
         'measurement streams and commands.',
+    'software/joulescope_driver/js110_topics':
+        'The JS110 publish-subscribe topics as JSON metadata: every setting, with its '
+        'data type, default and options.  The driver implements them on the host.',
     'software/joulescope_driver/js320_topics':
         'The JS320 publish-subscribe topics as JSON metadata: every setting, measurement '
         'stream and command, with its data type, default and options.',

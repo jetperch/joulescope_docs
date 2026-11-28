@@ -3,8 +3,10 @@
 Status (2026-11-27): items 1-4 and 7-10 done, committed upstream in
 joulescope_driver 2.5.9 (c6edbd0), pyjoulescope 1.7.4 (cebf9ef) and
 pyjoulescope_examples 1.0.3 (a652153).  This site picks them up when the
-submodules are updated after those releases.  Item 5 is open: it needs a
-connected JS110.  Item 6 needed no change: `streaming_topics.md` already
+submodules are updated after those releases.  Item 5 done in
+joulescope_driver 2.5.9 (doc/js110.json, generated on ci_mac from
+JS110-000578); the docs submodule bump adds the js110_topics URL, so run
+"python -m joulescope_docs urls" then.  Item 6 needed no change: `streaming_topics.md` already
 lists every key of the statistics value.
 
 The site now recommends `pyjoulescope_driver` as the default Python package
