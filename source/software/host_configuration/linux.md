@@ -84,6 +84,18 @@ updates use processor and disk time, and can restart services.
 4. For critical captures, disconnect the network.
 
 
+(host-config-linux-usb)=
+
+## Many instruments
+
+Linux limits the memory that all programs together can use for queued USB
+transfers, by default to about 15 Joulescope instruments open at once with
+the Joulescope Driver 2.5.9 and newer.  Past the limit, the next instrument
+fails to open.  To use more instruments, raise the limit as described in
+[More than 15 instruments on Linux](/software/joulescope_driver/usb_buffering.md#more-than-15-instruments-on-linux)
+in the Joulescope Driver documentation.
+
+
 (host-config-linux-time)=
 
 ## Time

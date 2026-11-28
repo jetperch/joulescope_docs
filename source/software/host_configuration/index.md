@@ -65,7 +65,8 @@ Then follow the steps for your operating system:
   and software updates.
 
 {doc}`linux`
-: Automatic suspend, `systemd-inhibit`, lid switch and unattended upgrades.
+: Automatic suspend, `systemd-inhibit`, lid switch, unattended upgrades and the
+  USB memory limit for many instruments.
 
 ```{toctree}
 :hidden:
