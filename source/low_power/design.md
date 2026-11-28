@@ -112,9 +112,13 @@ Reset and power sequencing
 
 Power gating
 : A component or subsystem that cannot meet the sleep budget can be turned
-  off completely in sleep, with a P-channel MOSFET or a power management IC.
-  If you use a P-channel MOSFET, place a pull-up between its gate and source
-  so it stays off by default.
+  off completely in sleep, with a load switch, a P-channel MOSFET or a power
+  management IC.  A load switch integrates the switch and its control in one
+  small IC, and many also limit inrush current with a controlled turn-on and
+  discharge the output when off.  Check its quiescent current and its leakage
+  when off, since both count against the sleep budget.  If you use a
+  P-channel MOSFET, place a pull-up between its gate and source so it stays
+  off by default.
 
 Back-powering
 : When one part of the design is off and another is on, a signal driven

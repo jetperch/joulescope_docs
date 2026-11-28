@@ -75,9 +75,9 @@ Processors and microcontrollers
   instruction per clock.
 * Minimize interrupts that wake the core.
 * Use direct memory access (DMA) to move data while the core sleeps, for
-  example to collect analog-to-digital converter (ADC) samples.  Many microcontrollers have hardware that
-  runs peripherals without waking the core, under names such as Atmel®
-  SleepWalking.
+  example to collect analog-to-digital converter (ADC) samples.  Many
+  microcontrollers have hardware that runs peripherals without waking the
+  core, under names such as Atmel® SleepWalking.
 
 
 (low-power-optimize-gpio)=
@@ -106,10 +106,10 @@ Regulator enable signals
 
 * Prefer components with low quiescent current, the current they draw when
   idle or asleep.
-* Turn off what cannot sleep, with a P-channel MOSFET or a power management
-  IC.  Then check that nothing back-powers the components that are off; see
-  {ref}`low-power-design-arrange`.  Be careful with multiple power domains
-  that have separate regulator enables.
+* Turn off what cannot sleep, with a load switch, a P-channel MOSFET or a
+  power management IC.  Then check that nothing back-powers the components
+  that are off; see {ref}`low-power-design-arrange`.  Be careful with
+  multiple power domains that have separate regulator enables.
 * Consider leakage, including the insulation leakage of bypass capacitors.
   Capacitors from reputable manufacturers are usually very good.  Parts of
   unknown origin can leak much more.  See {ref}`theory-leakage-inside`.
