@@ -25,6 +25,10 @@ battery-powered product, see {doc}`/low_power/index`.
 : How to measure power converter efficiency with two Joulescopes, without
   the instruments' burden voltage affecting the result.
 
+{doc}`noise`
+: Where noise in current measurements comes from, and how to reduce it with
+  bandwidth, wiring, star grounding and a quiet power supply.
+
 ```{toctree}
 :hidden:
 
@@ -32,4 +36,5 @@ bandwidth
 leakage
 ground_loops
 efficiency
+noise
 ```

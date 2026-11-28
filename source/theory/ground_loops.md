@@ -166,3 +166,5 @@ must every path by which it returns.
 * Keep the loops you cannot avoid small: twist each supply and return wire
   pair together, and route cables together rather than in separate
   directions.
+* Connect every ground to a single point, a star ground; see
+  {ref}`theory-noise-star-ground`.

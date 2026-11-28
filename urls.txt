@@ -205,6 +205,7 @@ en/theory/efficiency.html
 en/theory/ground_loops.html
 en/theory/index.html
 en/theory/leakage.html
+en/theory/noise.html
 index.html
 llms-full.txt
 llms.txt

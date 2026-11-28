@@ -143,6 +143,10 @@ Source Measure Unit (SMU)
 : An instrument that combines a precision power supply with a meter, which
   measures the current that it supplies.
 
+{ref}`Star Ground <theory-noise-star-ground>`
+: A wiring method that connects every ground in a setup to a single point,
+  so that no two ground wires form a loop.
+
 {ref}`Switching Regulator <low-power-energy-or-charge>`
 : A voltage regulator that converts power from one voltage to another by
   switching current through an inductor or capacitors.  Power is conserved

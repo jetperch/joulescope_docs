@@ -169,6 +169,8 @@ bandwidth.
   your product to your computer a second time, which can create other paths
   for current that bypass the instrument and add noise.  See
   {doc}`/theory/ground_loops` and {doc}`/theory/leakage`.
+* Reduce noise with twisted pairs, a star ground and a quiet supply; see
+  {doc}`/theory/noise`.
 * Measure early and often.  Every change to the hardware or firmware can
   change the energy consumption, and the cost of a fix grows with the time
   between introducing a problem and finding it.

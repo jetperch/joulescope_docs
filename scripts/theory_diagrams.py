@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Jetperch LLC
 # SPDX-License-Identifier: Apache-2.0
 
-"""Generate the block diagrams for the leakage and ground loop theory pages.
+"""Generate the block diagrams for the leakage, ground loop and noise theory pages.
 
 Usage: python scripts/theory_diagrams.py
 
@@ -10,6 +10,7 @@ committed, so run this only when they change.
 """
 
 import os
+from matplotlib.patches import Ellipse
 from diagram_util import canvas, box, wire, arrow, earth, save, THEORY_MEDIA as MEDIA, \
     RED, BLUE, GREEN, GRAY
 
@@ -103,8 +104,46 @@ def fig_return_path():
     save(fig, os.path.join(MEDIA, 'theory_ground_return_path.svg'))
 
 
+def fig_star_ground():
+    fig, ax = canvas(7.5, 3.9, (0, 10.0), (-0.95, 4.25))
+    box(ax, 0.2, 1.4, 1.8, 3.4, 'Supply')
+    box(ax, 3.2, 2.9, 5.4, 4.1, 'Joulescope', color=BLUE, va='top')
+    box(ax, 7.6, 1.4, 9.6, 3.4, 'Target')
+    box(ax, 7.6, -0.8, 9.6, 0.3, 'Debugger')
+    # terminal labels
+    ax.text(3.3, 3.4, 'I+', color=BLUE, fontsize=8, va='center')
+    ax.text(5.3, 3.4, 'I−', color=BLUE, fontsize=8, va='center', ha='right')
+    ax.text(5.3, 3.05, 'V+', color=BLUE, fontsize=8, va='center', ha='right')
+    ax.text(4.3, 3.0, 'V−', color=BLUE, fontsize=8, ha='center')
+    ax.text(1.7, 2.6, '+', fontsize=9, va='center', ha='right')
+    ax.text(1.7, 2.2, '−', fontsize=9, va='center', ha='right')
+    ax.text(7.7, 2.6, '+', fontsize=9, va='center')
+    ax.text(7.7, 2.2, 'GND', fontsize=8, va='center')
+    # supply + through the Joulescope to the target
+    wire(ax, [1.8, 2.6, 2.6, 3.2], [2.6, 2.6, 3.4, 3.4])
+    wire(ax, [5.4, 6.8, 6.8, 7.6], [3.4, 3.4, 2.6, 2.6])
+    # V+ near the target, V- to the star
+    wire(ax, [5.4, 6.8], [3.05, 3.05])
+    ax.plot([6.8], [3.05], 'o', color='k', markersize=4)
+    wire(ax, [4.3, 4.3], [2.9, 0.0])
+    # supply -, target ground and debugger ground meet at the star
+    wire(ax, [1.8, 2.6, 2.6, 4.3], [2.2, 2.2, 0.0, 0.0])
+    wire(ax, [7.6, 6.8, 6.8, 4.3], [2.2, 2.2, 0.0, 0.0])
+    wire(ax, [8.6, 8.6], [0.3, 1.4])
+    ax.text(8.75, 0.85, 'SWD + GND', fontsize=8, va='center')
+    ax.plot([4.3], [0.0], 'o', color=GREEN, markersize=9)
+    ax.text(4.3, -0.3, 'Star ground', color=GREEN, ha='center', va='top',
+            fontsize=9, fontweight='bold')
+    # twisted pairs
+    for x in (2.2, 7.2):
+        ax.add_patch(Ellipse((x, 2.4), 0.75, 0.75, fill=False, edgecolor=GRAY,
+                             linestyle='--', linewidth=1))
+        ax.text(x, 1.9, 'twisted\npair', color=GRAY, fontsize=7, ha='center', va='top')
+    save(fig, os.path.join(MEDIA, 'theory_noise_star_ground.svg'))
+
 if __name__ == '__main__':
     os.makedirs(MEDIA, exist_ok=True)
     fig_leakage()
     fig_ground_loop()
     fig_return_path()
+    fig_star_ground()
