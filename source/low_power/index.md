@@ -59,10 +59,10 @@ power, are defined in the {doc}`/glossary`.
 ## The original talk
 
 These pages started as the talk "You've Got the Power.  Manage it Wisely."
-by Matt Liberty at the Embedded Online Conference in May 2020.  The
-[video and slides](https://download.joulescope.com/conferences/2020/eoc2020/index.html)
-are available, along with the slides as a
-[PDF](https://download.joulescope.com/conferences/2020/eoc2020/eoc2020_liberty_power.pdf).
+by Matt Liberty at the Embedded Online Conference in May 2020.  View the
+[video](https://download.joulescope.com/conferences/2020/eoc2020/eoc2020_liberty_power.mp4)
+and download the
+[slides](https://download.joulescope.com/conferences/2020/eoc2020/eoc2020_liberty_power.pdf).
 
 ```{toctree}
 :hidden:
