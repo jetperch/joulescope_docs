@@ -207,14 +207,14 @@ JS220 and JS320 compare.
 The injected pulse lasts a few hundred nanoseconds.  After the instrument's
 bandwidth, it appears as a short spike that lines up with a change in the
 current range.  To confirm, show the **Current range** signal (`r`) in the
-Joulescope UI Oscilloscope view along with the current.
+Joulescope UI **Oscilloscope** view along with the current.
 
 Usually, no action is needed.  The charge is too small to affect averages,
 charge or energy.  When a spike gets in the way, such as when you study the
 waveform of a very small event:
 
 * Limit autoranging to the ranges your target actually needs, with the
-  current range limits in the Device Control widget.  Fewer and smaller
+  current range limits in the **Device Control** widget.  Fewer and smaller
   range changes mean fewer and smaller spikes.  See
   {ref}`the JS320 User's Guide <js320-optimizing-for-accuracy>`.
 * Set a fixed current range for the duration of the event, if a single range

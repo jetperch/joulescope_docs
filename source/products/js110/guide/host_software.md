@@ -71,7 +71,7 @@ results from previous windows.
 
 ## Oscilloscope view
 
-The software includes an Oscilloscope view. Click **View** → **Oscilloscope**.
+The software includes an **Oscilloscope** view. Click **View** → **Oscilloscope**.
 
 ![Oscilloscope view](media/js110_image16.png)
 
@@ -88,7 +88,7 @@ disconnect power to the target device.
 **Voltage Range** allows you to select the voltage range. Joulescope includes
 a **15V** range and a more sensitive **5V** range.
 
-The Control widget in the Oscilloscope view also displays the energy or
+The **Control** widget in the **Oscilloscope** view also displays the energy or
 current consumed. Left-click or select **Tools** → **Clear Accumulators** to
 reset the accumulators to zero. Right-click or use **File** →
 **Preferences** → **Units** → **Accumulator** to set the displayed field to
@@ -205,15 +205,15 @@ a signal not already shown.
 The Joulescope measures current and voltage two million times per second. It
 then multiplies current by voltage to compute power. Joulescope then
 integrates power over time to compute energy. It also integrates current to
-compute charge. Joulescope displays energy in both the Multimeter view and
-Oscilloscope view. This value starts accumulating when the software starts.
+compute charge. Joulescope displays energy in both the **Multimeter** view and
+**Oscilloscope** view. This value starts accumulating when the software starts.
 Use **Tools** → **Clear Energy** to reset it to zero at any time.
 
 The energy value and charge value provide a simple measurement to observe
 changes, especially for software. You can baseline the performance of an
 operation by recording the measured energy or charge value. You can then make
 changes, repeat the test, and observe the new energy or charge value. The
-Oscilloscope view enables you to investigate in further detail.
+**Oscilloscope** view enables you to investigate in further detail.
 
 ## Open-source
 

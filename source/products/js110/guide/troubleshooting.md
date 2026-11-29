@@ -112,7 +112,7 @@ you can attempt repair by replacing them. They are 4.7 µF 1206 (imperial) 50V
 ## Unable to open in Joulescope UI
 
 In Windows, the device appears in Device Manager. However, when opening the
-Joulescope UI, the device does not connect. In the Device Control widget, the
+Joulescope UI, the device does not connect. In the **Device Control** widget, the
 “Open and close device” circle is not available and grayed out.
 
 The most likely cause is a fault on the sensor-side of the JS110. When the UI

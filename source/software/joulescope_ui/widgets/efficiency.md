@@ -6,7 +6,7 @@ The **Efficiency** widget measures the efficiency of a power converter, such
 as a DC-DC regulator, with two Joulescopes: one on the converter input and
 one on the output.  It shows the efficiency at the statistics rate, its
 history, and an efficiency curve against the output current that builds up
-as your load changes.  The Efficiency widget is available in Joulescope UI
+as your load changes.  The **Efficiency** widget is available in Joulescope UI
 1.8.1 and later.
 
 Connect the instruments as described in
@@ -54,7 +54,7 @@ The top of the widget shows the latest measurement:
 | Cumulative efficiency | Total output energy / total input energy since you opened the widget or clicked Clear. |
 
 The window is the statistics period of the input instrument, set by its
-**Statistics frequency** in the Device Control widget, so the readout
+**Statistics frequency** in the **Device Control** widget, so the readout
 updates together with the Multimeter.  The widget integrates both
 instruments over the same time interval, even though their clocks run
 independently (see {ref}`Theory: Efficiency <theory-efficiency-alignment>`).

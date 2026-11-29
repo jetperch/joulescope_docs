@@ -10,7 +10,7 @@ description: >-
 
 When you start the Joulescope UI for the first time or after updates, it
 greets you with the **Quick Start Guide**. Please read through this and click
-**OK** to continue. You will see the **Multimeter View**.
+**OK** to continue. You will see the **Multimeter** view.
 
 Before diving into the views, let’s take a quick look at the window structure:
 
@@ -57,11 +57,11 @@ Want to configure something? Right-click (control-click on macOS) with the
 mouse to bring up a context-sensitive menu that varies based upon what you
 click.
 
-## Multimeter View
+## Multimeter view
 
-The **Multimeter View** provides the present operating state at a glance.
+The **Multimeter** view provides the present operating state at a glance.
 
-![Multimeter View](media/ui_image7.png)
+![Multimeter view](media/ui_image7.png)
 
 The multimeter view displays several quantities:
 
@@ -113,13 +113,13 @@ See {ref}`ui-multimeter` for all Multimeter features.
 
 ## Oscilloscope view
 
-The software includes an **Oscilloscope view** that displays waveforms over
+The software includes an **Oscilloscope** view that displays waveforms over
 time. To enter this view, select **View** → **Oscilloscope**.
 
 ![Oscilloscope view](media/ui_image31.png)
 
-The Oscilloscope view consists of the **Waveform Widget**. The **Waveform
-Widget** has several regions moving top to bottom:
+The **Oscilloscope** view consists of the **Waveform** widget. The **Waveform**
+widget has several regions moving top to bottom:
 
 - **Waveform summary**: shows the waveform to the full available time extents.
   The blue region highlights the time domain visible below.
@@ -132,7 +132,7 @@ Widget** has several regions moving top to bottom:
 
 - **Control**: Settings that affect the waveform display.
 
-When you first select the **Oscilloscope view** with a connected Joulescope,
+When you first select the **Oscilloscope** view with a connected Joulescope,
 it will display the live streaming data from the instrument. You can click the
 Play ![Play](media/ui_image14.svg) button at the top left to pause the waveform
 buffer. Press again to resume.
@@ -193,16 +193,16 @@ shortcuts, markers and the analysis tools.
 Joulescopes measure current and voltage at 1,000,000 (JS320) or 2,000,000
 (JS110 and JS220) samples per second. It then multiplies current by voltage
 to compute power. Joulescopes then integrate current to compute charge and
-integrate power over time to compute energy. The Joulescope UI displays charge and energy in both the **Multimeter
-View** and **Oscilloscope view**. This value starts accumulating when the
-software starts. Use **Tools** → **Clear Accumulators** to reset them to zero
-at any time.
+integrate power over time to compute energy. The Joulescope UI displays
+charge and energy in both the **Multimeter** view and **Oscilloscope** view.
+This value starts accumulating when the software starts. Use **Tools** →
+**Clear Accumulators** to reset them to zero at any time.
 
 The energy value and charge value provide a simple measurement to observe
 changes, especially for software. You can baseline the performance of an
 operation by recording the measured energy or charge value. You can then make
 changes, repeat the test, and observe the new energy or charge value. The
-**Oscilloscope view** enables you to investigate in further detail.
+**Oscilloscope** view enables you to investigate in further detail.
 
 ## Signal Management
 
@@ -214,9 +214,9 @@ the **Sidebar** to manage the signals provided by each device:
 
 ![Device Control signal settings](media/ui_image33.png)
 
-The Waveform Widget separately allows you to select which Signals it displays:
+The **Waveform** widget separately allows you to select which Signals it displays:
 
-![Waveform Widget signal selection](media/ui_image34.png)
+![Waveform widget signal selection](media/ui_image34.png)
 
 When you record a JLS file, the dialog allows you to select the signals to
 record:
@@ -228,7 +228,7 @@ to a minimum, only select the signals you need.
 
 ## Widgets
 
-The Multimeter and Oscilloscope views are built from widgets, and you can
+The **Multimeter** and **Oscilloscope** views are built from widgets, and you can
 add more from the **Widgets** menu.  Additional widgets include the
 **Trigger**, which detects conditions such as a current threshold and then
 performs actions such as recording, the **Spectrum**, which shows the live

@@ -16,6 +16,11 @@ projects keep their own sources and conventions; see
 * Put a space between a number and its unit (10 µA, 250 kHz), but not before
   the percent sign (92%), following the Chicago Manual of Style and the
   Microsoft and Google developer style guides.
+* Write user interface names as they appear in the software, in bold, and
+  keep the type of element lowercase: the **Oscilloscope** view, the
+  **Device Control** widget, the **File** menu, **View** → **Oscilloscope**.
+  In headings, front matter, alt text and link text, which cannot be bold,
+  write the name without bold: "## Oscilloscope view".
 * Do not use `sphinx-design` components or raw HTML.  The same sources
   produce the PDFs.
 

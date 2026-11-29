@@ -3,7 +3,7 @@
 # Waveform
 
 The **Waveform** widget plots signals over time, like an oscilloscope.  It
-is the main widget of the Oscilloscope view.  It displays the live sample
+is the main widget of the **Oscilloscope** view.  It displays the live sample
 data from your instruments, or the data in a JLS recording that you open.
 
 ![Waveform widget](../media/ui_image31.png)

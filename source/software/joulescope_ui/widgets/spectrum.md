@@ -15,7 +15,7 @@ The figure shows the spectrum of a 1 kHz square-wave current.  The peaks at
 M2 measure the first two, and the waterfall below shows that they are
 steady.
 
-The Spectrum widget analyzes the live signal stream.  To analyze a range of
+The **Spectrum** widget analyzes the live signal stream.  To analyze a range of
 captured data instead, use dual markers on the Waveform and select
 **Analysis → Frequency**, see {ref}`ui-waveform`.
 

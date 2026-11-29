@@ -15,7 +15,7 @@ settings.
 
 Each kind of device and widget has **defaults**, and each connected device
 and open widget is an **instance** with its own settings.  For example,
-**Waveform** holds the defaults for Waveform widgets, and each Waveform
+**Waveform** holds the defaults for **Waveform** widgets, and each **Waveform**
 widget in a view has its own settings.
 
 The UI copies the defaults when it creates an instance:
@@ -67,7 +67,7 @@ The tabs on the right show the selected item's **Settings**, **Colors**,
 setting to show its description.
 
 Select **Waveform** under **Widgets** to change the defaults for new
-Waveform widgets:
+**Waveform** widgets:
 
 ![Settings widget with the Waveform widget defaults selected](media/ui_settings_widget_defaults.png)
 
@@ -99,10 +99,10 @@ You can also change settings from other places:
 
 ## Example: change the Waveform colors
 
-The Waveform widget draws each signal in its own color.  To change the color
+The **Waveform** widget draws each signal in its own color.  To change the color
 of the power trace:
 
-1. Right-click on the Waveform widget and select **Settings**, or select
+1. Right-click on the **Waveform** widget and select **Settings**, or select
    its **Waveform** instance in the **Settings** widget.
 2. Select the **Colors** tab.
 3. Find **waveform.plot_p**.  Click the color swatch to choose a color, or
@@ -119,10 +119,10 @@ When the widget shows multiple instruments, it colors each instrument with
 Colors belong to the color scheme of the active view, dark or light.  A
 color you change in the dark scheme does not change the light scheme.
 
-To change the colors of every Waveform widget, select **Widgets** →
+To change the colors of every **Waveform** widget, select **Widgets** →
 **Waveform** in the **Settings** widget, the defaults rather than an
 instance, and edit its **Colors** tab.  The default colors apply right away
-to existing and new Waveform widgets, except for any color that you changed
+to existing and new **Waveform** widgets, except for any color that you changed
 on the widget instance itself.  **View defaults** works the same way for
 the colors of every view.
 

@@ -15,7 +15,7 @@ The JS320 software can record the input signals and control the output
 signals. The input signals allow the JS320 to monitor other equipment and your
 device under test. The output signals can be used to control other equipment
 or the device under test. The user interface can display inputs
-time-synchronized with current, voltage, and power in the Oscilloscope view.
+time-synchronized with current, voltage, and power in the **Oscilloscope** view.
 
 One intended application for the GPIs is to allow the target microcontroller
 firmware to identify areas of interest. The microcontroller can toggle bits so
@@ -40,16 +40,16 @@ an isolation solution, consider:
 
 - Very high (GΩ) input impedance (GPI)
 
-To control the JS320’s GPIO, use the **Device Control Widget**. While you can
+To control the JS320’s GPIO, use the **Device Control** widget. While you can
 add this widget to the current view, the quickest way to make a change is by
 clicking the **Device Control** icon on the **Sidebar**:
 
 ![Joulescope UI Device Control settings for the GPIO](media/js320_image28.png)
 
 You can enable the GPI signals 0, 1, 2, 3, and T by enabling the signal at the
-top. To also view them in the Waveform Widget, you also need to enable the
-signal in the Waveform Control at the bottom (by default) of the Waveform
-Widget. You can toggle the GPO signals 0, 1, and T by clicking the GPO at the
+top. To also view them in the **Waveform** widget, you also need to enable the
+signal in the Waveform Control at the bottom (by default) of the **Waveform**
+widget. You can toggle the GPO signals 0, 1, and T by clicking the GPO at the
 bottom.
 
 The GPIO includes an external Vref signal. When using the GPIO with your

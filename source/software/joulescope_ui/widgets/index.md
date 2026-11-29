@@ -8,8 +8,8 @@ description: >-
 
 # Widgets
 
-The Joulescope UI is built from widgets.  Each view, such as the Multimeter
-view and the Oscilloscope view, is a set of widgets in the central widget
+The Joulescope UI is built from widgets.  Each view, such as the **Multimeter**
+view and the **Oscilloscope** view, is a set of widgets in the central widget
 area.  {ref}`ui-meet-the-joulescope-ui` introduces the main views.  This
 chapter describes each widget in detail.
 

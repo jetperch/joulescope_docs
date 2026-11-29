@@ -4,7 +4,7 @@
 
 The **Multimeter** widget shows the present operating state of one
 instrument: current, voltage, power, charge and energy.  It is the main
-widget of the Multimeter view.
+widget of the **Multimeter** view.
 
 ![Multimeter widget](../media/ui_image7.png)
 

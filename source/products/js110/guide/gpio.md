@@ -9,7 +9,7 @@ general-purpose outputs (GPO), located near the host USB connector.
 
 These signals enable time-synchronization with the device under test and other
 external equipment. The user interface can display GPIs time-synchronized with
-current, voltage, and power in the Oscilloscope view.
+current, voltage, and power in the **Oscilloscope** view.
 
 One intended application for the GPIs is to allow the target microcontroller
 firmware to identify areas of interest. The microcontroller can toggle bits so

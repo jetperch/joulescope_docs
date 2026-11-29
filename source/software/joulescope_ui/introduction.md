@@ -27,5 +27,5 @@ multimeter. The multimeter provides a quick and easy summary of the present
 state of your device.
 
 The UI also displays waveforms over time, like an oscilloscope. This
-Oscilloscope view allows you to identify and to troubleshoot dynamic behavior
+**Oscilloscope** view allows you to identify and to troubleshoot dynamic behavior
 and short events, including inrush current, event handlers, and tasks.

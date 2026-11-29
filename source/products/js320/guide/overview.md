@@ -42,7 +42,7 @@ multimeter. The multimeter provides a quick and easy summary of the present
 state of your device.
 
 Joulescope displays waveforms of voltage and current over time, like an
-oscilloscope. This Oscilloscope view allows you to identify and to
+oscilloscope. This **Oscilloscope** view allows you to identify and to
 troubleshoot dynamic behavior and short events, including inrush current,
 event handlers, and tasks.
 
@@ -68,7 +68,7 @@ event handlers, and tasks.
 
 - **Easy to use**: The JS320 reports cumulative energy and charge consumption
   along with real-time current, voltage, and power. The multimeter view
-  clearly shows the most recent value, while the Oscilloscope view allows you
+  clearly shows the most recent value, while the **Oscilloscope** view allows you
   to explore changes over time. Much simpler and more accurate than anything
   in its class!
 

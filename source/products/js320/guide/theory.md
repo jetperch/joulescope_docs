@@ -165,7 +165,7 @@ configuration. However, additional configuration can improve accuracy for
 measuring lower-current systems, such as Bluetooth devices. Any system that
 never consumes more than 180 mA can benefit from additional configuration.
 
-In the Joulescope UI, configure autoranging in the Device Control widget:
+In the Joulescope UI, configure autoranging in the **Device Control** widget:
 
 ![Joulescope UI Device Control with the current range limits and prediction settings](media/js320_ui_current_range.png)
 
@@ -274,7 +274,7 @@ When you finish the investigation, return to autoranging for the best
 accuracy over the full range that your target may need.
 
 In the Joulescope UI, select the range in the **Current range** setting of
-the Device Control widget.  Select `auto` to resume autoranging.  From a
+the **Device Control** widget.  Select `auto` to resume autoranging.  From a
 script, select the range, then the manual mode:
 
 ```python

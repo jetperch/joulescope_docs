@@ -26,7 +26,7 @@ with you to solve the issue.
 ## Joulescope not detected on Windows
 
 The Joulescope is connected and its rear status LED is on, but the Joulescope
-UI does not list it.  The Device Control widget shows no instrument, and the
+UI does not list it.  The **Device Control** widget shows no instrument, and the
 device controls on the left side of the UI are grayed out.  Device Manager may
 still show the device as working properly.
 
@@ -167,7 +167,7 @@ copying it over after the recording completes.
 
 ASUS Sonic Studio 3 and ASUS Sonic Radar 3 cause a known issue with all OpenGL
 applications in dual-monitor setups. If you close the Joulescope UI with a
-Waveform widget on the second monitor and then restart the UI, it will appear
+**Waveform** widget on the second monitor and then restart the UI, it will appear
 as a blank, white window. The workaround is to either keep the UI on the
 primary monitor or uninstall both ASUS Sonic Studio 3 and ASUS Sonic Radar 3.
 For more details, see
