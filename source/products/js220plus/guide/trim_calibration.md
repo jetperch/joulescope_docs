@@ -18,5 +18,5 @@ Press **Start** for **Current offset**, and follow the onscreen instructions.
 
 The JS220+ uses an internal fixed-point representation of 5Q31 for current
 samples. 2⁻³¹ represents an accuracy of ±0.5 nA. After performing trim
-calibration, the instrument offset may be off by up ±0.25 nA. However, the
+calibration, the instrument offset may be off by up to ±0.25 nA. However, the
 trim offset calibration specification accounts for this initial error.

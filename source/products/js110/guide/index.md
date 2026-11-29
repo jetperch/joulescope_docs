@@ -1,6 +1,6 @@
 ---
-revision: "2.0"
-date: 2026-10-26
+revision: "2.1"
+date: 2026-11-29
 description: >-
   The user's guide for the Joulescope JS110 precision DC energy analyzer:
   setup, specifications, theory of operation, GPIO, isolation, maintenance
@@ -15,7 +15,7 @@ description: >-
 
 **Precision DC Energy Analyzer**
 
-Revision 2.0, last revised 2026 October 26.
+Revision 2.1, last revised 2026 November 29.
 
 ![Joulescope JS110 instrument](media/js110_image4.jpeg)
 

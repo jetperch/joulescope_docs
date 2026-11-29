@@ -16,7 +16,7 @@ firmware to identify areas of interest. The microcontroller can toggle bits so
 that you can easily see the energy consumption in the marked time windows.
 
 When the GPI feature is activated, the voltage and current samples will only
-be 13 bits (the GPI will be in the LSB), not the full 14-bits.
+be 13 bits (the GPI will be in the LSB), not the full 14 bits.
 
 Both GPI and GPO are referenced to USB ground. Many applications using
 Joulescope will want isolated GPI/GPO for improved performance. When selecting
@@ -35,19 +35,19 @@ an isolation solution, consider:
 
 - Short circuit protection (GPO)
 
-- Very high (GΩ) input impedance (GPI)
+- Very high (GΩ) input impedance (GPI)
 
-To control the GPIO, add the GPIO Widget by selecting **View → GPIO**.
+To control the GPIO, add the **GPIO** widget by selecting **View** → **GPIO**.
 
 ![GPIO widget](media/js110_image24.png)
 
-Select the reference voltage for your GPIO, which is configurable from 1.8V to
-5.0V. This voltage determines the OUT0 and OUT1 output voltages. The input
+Select the reference voltage for your GPIO, which is configurable from 1.8 V to
+VUSB - 0.2 V. This voltage determines the OUT0 and OUT1 output voltages. The input
 threshold voltage is one half of this voltage.
 
 Inputs are optional. Check **IN0** to enable the GPI0 input. Check **IN1** to
-enable the GPI1 input. To display either IN0 or IN1, select **Settings →
-Add**, then select either in0 or in1.
+enable the GPI1 input. To display either IN0 or IN1, select **Settings** →
+**Add**, then select either in0 or in1.
 
 ![Adding the in0 and in1 signals](media/js110_image25.png)
 

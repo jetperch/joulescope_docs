@@ -4,10 +4,10 @@
 
 The Joulescope contains four (4) general-purpose inputs (GPI) and two (2)
 general-purpose outputs (GPO) located on the GPIO connector to the left of the
-host USB connecter. The JS220 includes a GPIO cable harness that can simplify
+host USB connector. The JS220 includes a GPIO cable harness that can simplify
 connecting the GPIO to target devices and breadboards. The BNC Trigger
 connector located to the right of the host USB connector can be configured as
-either an additional general purpose input or output.
+either an additional general-purpose input or output.
 
 ![JS220 back panel GPIO connector pinout](media/js220_image27.png)
 
@@ -38,7 +38,7 @@ an isolation solution, consider:
 
 - Short circuit protection (GPO)
 
-- Very high (GΩ) input impedance (GPI)
+- Very high (GΩ) input impedance (GPI)
 
 To control the JS220’s GPIO, use the **Device Control** widget. While you can
 add this widget to the current view, the quickest way to make a change is by
@@ -47,7 +47,7 @@ clicking the **Device Control** icon on the **Sidebar**:
 ![Joulescope UI Device Control settings for the GPIO](media/js220_image28.png)
 
 You can enable the GPI signals 0, 1, 2, 3, and T by enabling the signal at the
-top. To also view them in the **Waveform** widget, you also need to enable the
+top. To also view them in the **Waveform** widget, you need to enable the
 signal in the Waveform Control at the bottom (by default) of the **Waveform**
 widget. You can toggle the GPO signals 0, 1, and T by clicking the GPO at the
 bottom.
@@ -58,11 +58,12 @@ test. Using Vref ensures that the input threshold and output voltage match the
 target system. Using Vref also ensures that the outputs do not backpower the
 device under test.
 
-Alternatively, the JS220 can use an internal 3.3V reference voltage. In both
+Alternatively, the JS220 can use an internal 3.3 V reference voltage. In both
 cases, Vref determines the output voltage high level. The input threshold
 voltage is one half of this voltage.
 
 The connector part number is [Molex
 90130-3210](https://www.molex.com/en-us/products/part-detail/901303210) or
-equivalent. Compatible connectors include Molex . Molex 219658-1103 is a
-compatible off-the-shelf cable assembly.
+equivalent. Compatible cable connectors include the Molex C-Grid III
+10-circuit crimp housing 90142-0010.  Molex 219658-1103 is a compatible
+off-the-shelf cable assembly.

@@ -16,14 +16,14 @@ Follow {ref}`Installing the Joulescope UI <getting-started-install-ui>`.
 
 ## Multimeter view
 
-Upon launching the host software, you see the multimeter view:
+Upon launching the host software, you see the **Multimeter** view:
 
 ![Multimeter view](media/js110_image15.png)
 
 You can return to this view at any time using **View** → **Multimeter**.
 
-The multimeter view provides the present operating state at a glance. The
-multimeter view displays several quantities:
+The **Multimeter** view provides the present operating state at a glance. The
+**Multimeter** view displays several quantities:
 
 - Electrical current in amperes (A)
 
@@ -36,7 +36,7 @@ multimeter view displays several quantities:
 - Charge in either coulombs (C) or amp-hours (Ah).
 
 This display, along with all other value displays in the Joulescope software,
-the SI standard prefixes for orders of magnitude:
+uses the SI standard prefixes for orders of magnitude:
 
 | **Prefix** | **Power** | **Name** |
 |------------|-----------|----------|
@@ -48,7 +48,7 @@ the SI standard prefixes for orders of magnitude:
 | n          | 10⁻⁹      | nano-    |
 | p          | 10⁻¹²     | pico-    |
 
-The multimeter view updates every half second (0.5 seconds) by default. The
+The **Multimeter** view updates every half second (0.5 seconds) by default. The
 software computes and displays the statistics over each half-second time
 window. The large numbers are the mean (also called average) value of that
 quantity over the window. The software also displays:
@@ -65,7 +65,7 @@ Note that energy does not display these additional statistics since they are
 not meaningful.
 
 Every update represents only the data recorded over the last half-second. If
-you click on the “Accumulate” button to activate it, then the software extends
+you click the **Accumulate** button to activate it, then the software extends
 the statistics to combine each new half-second window without discarding
 results from previous windows.
 
@@ -107,11 +107,11 @@ glitches, such as interrupt service routines, are very interesting for energy
 optimization. The minimum and maximum ensure that you do not miss these
 events, even when zoomed out. When you eventually zoom in far enough, the red
 lines disappear because 1 pixel becomes 1 sample, and the minimum and the
-maximum are the same as the average. You can use **File → Preferences →
-Waveform → show_min_max** to disable these lines or display the minimum to
+maximum are the same as the average. You can use **File** → **Preferences** →
+**Waveform** → **show_min_max** to disable these lines or display the minimum to
 maximum region as a fill instead.
 
-The software computes statistics quantities over the full-time window shown in
+The software computes statistical quantities over the full time window shown in
 the present view for each waveform. The software displays the statistics on
 the right edge of the window. The statistical quantities are:
 
@@ -138,8 +138,8 @@ which includes:
   and range selection.
 
 To display statistics at a single point, move the mouse to the x-axis time
-labels near the top. Then right-click (control-click on Mac OS) to bring up
-the context menu. Select **Annotations → Single Marker**.
+labels near the top. Then right-click (control-click on macOS) to bring up
+the context menu. Select **Annotations** → **Single Marker**.
 
 ![Single marker](media/js110_image18.png)
 
@@ -165,10 +165,10 @@ displays statistics over that single pixel’s sample window:
 Left-click again to keep the marker in position.
 
 To display statistics over a selectable range, right-click on the x-axis time
-labels and select **Annotations → Dual Markers**. Left-click a marker to
+labels and select **Annotations** → **Dual Markers**. Left-click a marker to
 move it with the mouse, then left-click again to stop moving the marker. Hold
 the **Ctrl** key while left-clicking to move both markers together.
-Right-click (control-click on Mac OS) on one of the dual markers to export
+Right-click (control-click on macOS) on one of the dual markers to export
 data or perform analysis over the selected range.
 
 ![Dual markers](media/js110_image19.png)
@@ -184,7 +184,7 @@ Pan is not supported when viewing live data from a Joulescope.
 
 The software displays the waveform on a linear scale with automatic y-axis
 ranging by default. The y-axis context menu has additional options.
-Right-click (control-click on Mac OS) on the y-axis to display the menu.
+Right-click (control-click on macOS) on the y-axis to display the menu.
 
 ![Y-axis context menu](media/js110_image20.png)
 
@@ -197,7 +197,7 @@ scale. A logarithmic scale is handy to view wide dynamic ranges for current
 and power.
 
 Use the y-axis context menu to hide the signal. Click **Settings** at the top
-left to display the settings menu. Select **Add → \[Signal Name\]** to display
+left to display the settings menu. Select **Add** → **\[Signal Name\]** to display
 a signal not already shown.
 
 ## Energy and Charge
@@ -218,12 +218,13 @@ changes, repeat the test, and observe the new energy or charge value. The
 ## Open-source
 
 The host software is open source and written in Python ({ref}`supported
-platforms <supported-platforms>`). The host software consists of two layers:
+platforms <supported-platforms>`). The host software consists of several layers:
 
 | **Repo name** | **Python package name** | **Description** |
 |----|----|----|
-| pyjoulescope_ui | joulescope_ui | The Joulescope User Interface written in QT/PySide2 |
-| pyjoulescope | joulescope | The Joulescope “driver” which enables scripting |
+| pyjoulescope_ui | joulescope_ui | The Joulescope User Interface written in Qt/PySide6 |
+| joulescope_driver | pyjoulescope_driver | The native Joulescope driver with Python bindings |
+| pyjoulescope | joulescope | The Joulescope Python “driver” with a synchronous API, which enables scripting |
 
 The joulescope package was designed so that you can script custom Joulescope
 actions and integrate Joulescope into your applications.
@@ -244,6 +245,6 @@ Also see the {doc}`pyjoulescope documentation </software/pyjoulescope/index>`.
 
 The Joulescope software depends upon other software and libraries. See
 CREDITS.html for
-[pyjoulescope_ui](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/master/CREDITS.html)
+[pyjoulescope_ui](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/main/CREDITS.html)
 and
-[pyjoulescope](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/master/CREDITS.html).
+[pyjoulescope](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/main/CREDITS.html).

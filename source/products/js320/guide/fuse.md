@@ -47,6 +47,14 @@ engage time versus a fixed input current is:
 
 ![Fuse engage time versus input current](media/js320_image31.png)
 
+The fuses also have a fast trip for currents at or above 10.3 A, where the
+current measurement saturates.  The fuses evaluate the current in 61 µs
+windows.  When any sample in a window reaches 10.3 A, the window takes the
+fast-trip path instead, and every enabled fuse engages after 32 such windows,
+about 2 ms.  A 10 A pulse is therefore allowed for up to 50 ms, but peaks of
+10.3 A or more engage the fuse in about 2 ms.  Noise or ripple near the
+threshold can cause a nominal 10.2 A load to engage in about 2 ms.
+
 ## Range Fuse
 
 The Range Fuse protects your JS320 for each current range. This fuse is only

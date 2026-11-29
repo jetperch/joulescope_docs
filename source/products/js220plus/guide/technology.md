@@ -13,10 +13,10 @@ accuracy. The improvements include:
 
 - Improved guard traces for reduced leakage.
 
-- Replaced the 18 µA current range selection MOSFET for one with lower
+- Replaced the 18 µA current range selection MOSFET with one with lower
   gate-source leakage.
 
-- Redesigned analog front-end for lower input bias current and better
+- Redesigned analog front end for lower input bias current and better
   temperature stability.
 
 - Redesigned anti-aliasing filter for improved temperature stability.

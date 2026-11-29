@@ -31,27 +31,25 @@ describes the verification procedure.
 
 ### Preliminary operations
 
-1.  Download the host computer software from
-    <https://www.joulescope.com/pages/downloads>
+1.  Install the Joulescope UI.  See {ref}`getting-started-install-ui`.
 
-2.  Install the software
-
-3.  Download the validation spreadsheet from
+2.  Download the validation spreadsheet from
     <https://download.joulescope.com/docs/validation/index.html>
 
-4.  Connect your Joulescope to the host computer using the provided USB cable.
+3.  Connect your Joulescope to the host computer using the provided USB cable.
 
-5.  Select **View.** If the first **Multimeter** is not already selected,
-    select it.
+4.  In the Joulescope UI, select **View** → **Multimeter**.
 
-6.  Select **View**. If **Control** is not already selected, select it.
+5.  Select **Widgets** → **Device Control**, and arrange the widgets so that
+    you can see both.
 
-7.  Open the validation worksheet in Excel and fill in the Device Under Test
+6.  Open the validation worksheet in Excel and fill in the Device Under Test
     Information.
 
-8.  Select File → Save As for this device calibration.
+7.  Select **File** → **Save As** in Excel to save the worksheet for this
+    device.
 
-9.  Optionally configure your Test Uncertainty Ratio (TUR) to your desired
+8.  Optionally configure your Test Uncertainty Ratio (TUR) to your desired
     level. We recommend following industry-standard practices and set TUR to 4
     or greater.
 
@@ -73,10 +71,6 @@ describes the verification procedure.
 6.  Repeat 4 and 5 for each target voltage.
 
 7.  Repeat 2 through 6 for the 2V range.
-
-The following image shows the calibration spreadsheet:
-
-![Voltage validation spreadsheet for the 15 V and 2 V ranges](media/js320_voltage_validation.png)
 
 During the test process, you should fill in all light-blue cells with
 measurement data. All TUR values should be green. Yellow indicates that the
@@ -103,8 +97,6 @@ The general process is
 4.  Repeat 2 and 3 for each target current
 
 5.  Repeat 1 through 4 for each current range.
-
-![Current validation spreadsheet for each current range](media/js320_current_validation.png)
 
 Note that many of the test cases are for a 0.0 amp target current. In this
 setup, you can simplify the setup and leave the Joulescope instrument

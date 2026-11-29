@@ -7,6 +7,11 @@ The YAML files are also published unchanged at
 `https://docs.joulescope.com/en/products/<model>/<model>_datasheet.yaml`, so
 tools and LLMs can read the specifications directly.
 
+The YAML files are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse the values
+with attribution to Jetperch LLC.  Each file starts with its
+`SPDX-License-Identifier: CC-BY-4.0` line.
+
 Values are stored exactly as published, with their published unit, so the
 generated tables match the PDF datasheets.  Numbers are YAML numbers where
 possible.  Text such as `Vref - 0.1` or `N/A (off)` is a string.  Quote a

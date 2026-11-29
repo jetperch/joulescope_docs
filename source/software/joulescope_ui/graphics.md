@@ -16,8 +16,9 @@ can cause application crashes. If your computer only has integrated Intel
 graphics, we recommend that you update your Intel graphics driver to the
 latest. If you still see crashes, you can try using the software OpenGL
 renderer. The UI will prompt you to make the switch, which only takes effect
-after you close and reopen the application. You can later configure the OpenGL
-renderer by selecting **Widgets** → **Settings** → **Common** → **opengl**.
+after you close and reopen the application. You can later change the OpenGL
+renderer with the **opengl** setting under **Common** in the
+{ref}`Settings widget <ui-settings-widget>`.
 
 Even Windows computers with discrete graphics cards sometimes select Intel
 graphics depending upon the power settings. In this case, you can manually

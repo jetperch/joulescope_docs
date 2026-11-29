@@ -12,7 +12,7 @@ This section contains common troubleshooting tips.
 
 ## The Joulescope UI is not working as expected
 
-If you are using Joulescope UI 1.0 or newer and the UI is still running,
+If the Joulescope UI is still running,
 select **Help** → **Report Issue**. Fill in your name and email so that we can
 reply to you, then enter a description. Click **Submit**.
 
@@ -21,7 +21,7 @@ configuration to revert to default settings. Select **File** → **Config** →
 **Clear and restart**.  See the
 {ref}`Joulescope UI User's Guide <ui-settings-config>`.
 
-If the Joulescope UI 1.0 or newer does not start correctly, you should see an
+If the Joulescope UI does not start correctly, you should see an
 error window:
 
 ![Joulescope UI error window](media/js110_image33.png)
@@ -41,7 +41,7 @@ the back as some front USB ports use a USB hub internally.
 
 For Linux machines, ensure that you have appropriate permissions. You will
 usually need to add the [udev
-rules](https://raw.githubusercontent.com/jetperch/pyjoulescope/master/99-joulescope.rules).
+rules](https://raw.githubusercontent.com/jetperch/joulescope_driver/main/99-joulescope.rules).
 
 On Windows, if the JS110 appears in Device Manager but not in the Joulescope
 UI, see {ref}`ui-troubleshooting-windows-usb-driver`.
@@ -54,9 +54,9 @@ ranges.
 
 To diagnose this issue, disconnect all cables from the sensor-side IN and OUT.
 Using the Joulescope UI, manually select each current range and note the
-offset. Using the Joulescope UI 1.0, select **View** → **Multimeter**, then
+offset. In the Joulescope UI, select **View** → **Multimeter**, then
 select **Widgets** → **Device Control**. Rearrange the widgets. Manually
-select each Current range in turn, and note the measured current offset at the
+select each current range in turn, and note the measured current offset at the
 top left of the **Multimeter** widget.
 
 ![Multimeter widget showing the current offset](media/js110_image34.png)
@@ -65,9 +65,8 @@ The current ranges should be within the offset accuracy specifications shown
 in the current measurement specifications in {numref}`js110-specifications`.
 If you find that a current range or two is out of specification, the most
 likely cause is damage to one of the shunt resistor selection MOSFETs. Known
-ways to damage these
-MOSFETs include overvoltage, excessive electrostatic discharge, overcurrent,
-and reverse current while the JS110 is unpowered.
+ways to damage these MOSFETs include overvoltage, excessive electrostatic
+discharge, overcurrent, and reverse current while the JS110 is unpowered.
 
 You can attempt repair of the MOSFET corresponding to the damaged range:
 
@@ -90,23 +89,22 @@ temperature.
 ## Unable to measure the full voltage range
 
 You apply a known voltage across IN+ and IN-, but the JS110 measures a smaller
-voltage. First ensure that you have the Voltage range set to **15 V**. If you
-are using the Joulescope UI 1.0, you can find this setting in the **Device
-Control** widget.
+voltage. First ensure that you have the Voltage range set to **15 V**.  You can
+find this setting in the **Device Control** widget.
 
-If the JS110 is set to the 15 V current range, then the JS110’s Ćuk converter
+If the JS110 is set to the 15 V voltage range, then the JS110’s Ćuk converter
 may not be generating a sufficient voltage. The most likely cause is that one
 of the capacitors failed. Open the JS110 and measure the voltage across C116
 or C120, which are the two capacitors in the Ćuk converter that seem to fail
-more than they should. You should see -16V.
+more than they should. You should see -16 V.
 
-When the JS110 is powered off, you can use a multimeter to measure their
-resistance across these capacitors. You should measure 10 kΩ or more in
+When the JS110 is powered off, you can use a multimeter to measure the
+resistance across these capacitors. You should measure 10 kΩ or more in
 circuit. Note that you may need to wait for the multimeter to charge up the
 capacitors to make this measurement.
 
-If the voltage is not close to -16 V, or the resistance measured too low, then
-you can attempt repair by replacing them. They are 4.7 µF 1206 (imperial) 50V
+If the voltage is not close to -16 V, or the measured resistance is too low, then
+you can attempt repair by replacing them. They are 4.7 µF 1206 (imperial) 50 V
 20% X5R. One suitable part is UMK316BJ475KL-T.
 
 ## Unable to open in Joulescope UI
@@ -124,7 +122,7 @@ The normal failure is that U33 becomes hot. U33 is a TI TPS2552 current
 limiter which drops the voltage and dissipates power on overcurrent
 conditions.
 
-The most common failure that causes overcurrent are the Ćuk converter
+The most common failure that causes overcurrent is the Ćuk converter
 capacitors C116 and C120. See
 {numref}`js110-unable-to-measure-the-full-voltage-range` for troubleshooting
 and repair.
@@ -134,7 +132,7 @@ and repair.
 The JS110 is susceptible to strong RF. The JS110 is a shunt ammeter that
 maintains a maximum of 20 mV across the shunt resistor. Nearby transmitters
 can easily induce much larger voltages. For example, 30 dBm = 1 W = 20 V
-peak-to-peak in a 50 Ohm transmission line. Even 20 dBm = 0.1 W = 6.324 V
+peak-to-peak in a 50 Ω transmission line. Even 20 dBm = 0.1 W = 6.324 V
 peak-to-peak. While the JS110 does have some input filtering, the filtering is
 very limited and the front-end opamp has no internal EMI attenuation.
 

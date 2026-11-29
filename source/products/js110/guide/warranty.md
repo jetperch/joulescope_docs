@@ -19,7 +19,7 @@ liable for loss of use of Joulescope. Jetperch will not be liable for any
 other incidental or consequential damages, expenses, or financial losses, nor
 will Jetperch be liable for claims of such damages.
 
-To submit a warranty claim, contact <support@jetperch.com>. You will need to
-provide your name, address, phone number, and email. You will also need to
-provide proof of purchase, such as a purchase receipt, that contains the
-original date of sale.
+To submit a warranty claim, contact <support@joulescope.com> (see
+{ref}`contact`).  You will need to provide your name, address, phone number,
+and email.  You will also need to provide proof of purchase, such as a
+purchase receipt, that contains the original date of sale.

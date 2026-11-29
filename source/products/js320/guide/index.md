@@ -1,6 +1,6 @@
 ---
-revision: "2.1"
-date: 2026-11-07
+revision: "2.2"
+date: 2026-11-29
 description: >-
   The user's guide for the Joulescope JS320 precision DC energy analyzer:
   setup, connections, specifications, theory of operation, GPIO, fuse,
@@ -15,7 +15,7 @@ description: >-
 
 **Precision DC Energy Analyzer**
 
-Revision 2.1, last revised 2026 November 7.
+Revision 2.2, last revised 2026 November 29.
 
 ![Joulescope JS320 in use](media/js320_image4.jpeg)
 

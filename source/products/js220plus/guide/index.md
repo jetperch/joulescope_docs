@@ -1,6 +1,6 @@
 ---
-revision: "2.0"
-date: 2026-10-26
+revision: "2.1"
+date: 2026-11-29
 description: >-
   The user's guide for the Joulescope JS220+, a limited-edition JS220 with
   ±1 nA accuracy.  It gives only the differences from the JS220 User's
@@ -15,7 +15,7 @@ description: >-
 
 **Precision Energy Analyzer with Enhanced Accuracy**
 
-Revision 2.0, last revised 2026 Oct 26.
+Revision 2.1, last revised 2026 November 29.
 
 ![Joulescope JS220+ in use](media/js220plus_image4.jpeg)
 

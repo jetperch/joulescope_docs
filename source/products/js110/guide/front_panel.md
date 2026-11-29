@@ -23,7 +23,7 @@ electricity that you don’t even notice. When you expose the Joulescope main
 board, be sure only to handle it by the board edges. Follow these steps
 carefully:
 
-- Completely disconnect the Joulescope, including **IN**, **OUT,** and **USB**
+- Completely disconnect the Joulescope, including **IN**, **OUT**, and **USB**
   ports.
 
 - Use the Torx screwdriver to remove the four screws at the corners of the
@@ -46,4 +46,4 @@ carefully:
   panel.
 
 - Use the Torx screwdriver to install the four screws at the corners of the
-  existing front panel.
+  new front panel.

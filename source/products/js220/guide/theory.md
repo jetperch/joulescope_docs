@@ -11,10 +11,10 @@ current shunt ammeter.
 ## Ammeter
 
 The shunt ammeter consists of six (6) current ranges with six (6) different
-shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
+shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
 selects the best shunt resistor to keep the maximum voltage across the shunt
 resistor to 20 mV. This low voltage drop minimizes the impact on the device
-under test. Other equipment, including standard multimeters, have a much
+under test. Other equipment, including standard multimeters, has a much
 larger burden voltage that can cause the target device to behave unusually.
 
 The Joulescope amplifies the voltage across the shunt resistor and then uses
@@ -47,7 +47,7 @@ resistor need to change to have a minimal impact? The linearized equation is:
 
 t = C \* ΔV / ΔI
 
-Let’s take a typical example. The target device takes 3.3V and can tolerate a
+Let’s take a typical example. The target device takes 3.3 V and can tolerate a
 temporary 3% (0.03) voltage glitch on a 1 amp change. If the target device has
 10 µF of capacitance, the required shunt resistor switching time is
 approximately:
@@ -86,7 +86,7 @@ distracting for some systems.
 When the JS220 autoranges on over-current, it always autoranges up to the
 maximum configured range, which is 10 A by default. It will then downrange as
 needed to the optimal range. While this behavior guarantees the 1 µs
-transition time for all support loads, it may result in increased error due to
+transition time for all supported loads, it may result in increased error due to
 the 10 A current range error rating. You can limit this maximum range for
 lower current targets to improve performance:
 
@@ -113,13 +113,13 @@ voltage samples, along with the current samples, to the host computer. The
 software applies the calibration to convert from ADC values to actual voltage.
 
 The voltmeter has two different ranges, and you can manually select the best
-range for your application. The 2V range provides higher resolution for
-smaller voltages, while the 15V range allows for larger voltage measurements.
+range for your application. The 2 V range provides higher resolution for
+smaller voltages, while the 15 V range allows for larger voltage measurements.
 
-The voltmeter intentionally omits the pull resistors to ground, typically 1 MΩ
-to 10 MΩ for most multimeters and oscilloscopes. However, **Voltage +** and
+The voltmeter intentionally omits the pull resistors to ground, typically 1 MΩ
+to 10 MΩ for most multimeters and oscilloscopes. However, **Voltage +** and
 **Voltage -** will float when unconnected. The voltmeter measurement is only
-valid once **Voltage +** and **Voltage -** are both connected to within ±15V
+valid once **Voltage +** and **Voltage -** are both connected to within ±15 V
 of the **Current +** terminal. See {numref}`js220-high-impedance-low-leakage`
 for more detail.
 
@@ -136,13 +136,13 @@ host computer’s RAM. Joulescope can also record to a file, and the capture
 size is only limited by your computer’s available storage on your hard disk
 drive or solid-state drive.
 
-The Joulescope host software Is open-source. The pyjoulescope “driver”
-communicates with the appropriate operating system USB driver. Joulescopes use
-Microsoft’s WinUSB on Windows, which is included by default with the Windows
-operating system. On Linux and macOS, Joulescope uses the popular, open-source
-libusb driver. The pyjoulescope driver provides an easy-to-use scripting
-environment. You can also use the driver to build integrated applications,
-such as the Joulescope UI, that use the Joulescope instrument data.
+The Joulescope host software is open source.  The joulescope_driver
+communicates with the operating system USB driver: Microsoft’s WinUSB on
+Windows, which is included with the Windows operating system, and the popular,
+open-source libusb on Linux and macOS.  Its Python package,
+pyjoulescope_driver, provides an easy-to-use scripting environment.  You can
+also use the driver to build integrated applications, such as the Joulescope
+UI, that use the Joulescope instrument data.
 
 ## Power, Energy, Charge, and Statistics
 
@@ -184,13 +184,13 @@ contribute to energy, but only current contributes to charge.
 ## High impedance / low leakage
 
 Joulescope measures currents at nanoamp resolutions and accuracies. Many
-contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
-enough. At 3.3V, a 10 MΩ load draws:
+contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
+enough. At 3.3 V, a 10 MΩ load draws:
 
-3.3V / 10 MΩ = 330 nA
+3.3 V / 10 MΩ = 330 nA
 
 Joulescope features a combined input impedance and leakage current of
-approximately 1 GΩ. This high input impedance allows Joulescope to make
+approximately 1 GΩ. This high input impedance allows Joulescope to make
 accurate and precise low current measurements.
 
 ## Electrical isolation

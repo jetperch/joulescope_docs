@@ -15,9 +15,9 @@ computer, as described in
 The JS110 has **IN** and **OUT** ports.  Connect the **IN** port to your
 power source.  If using a configurable power supply, set the voltage and
 current suitable for your device under test.  The maximum voltage between
-**IN+** and **IN-** should never exceed ±15V.  **IN** and **OUT** are
+**IN+** and **IN-** should stay within -1 V to 15 V.  **IN** and **OUT** are
 electrically isolated from USB, but the voltage between any port and USB
-ground should never exceed ±48V.
+ground should never exceed ±48 V.
 
 ![JS110 IN port connected to the power source](media/js110_image12.jpeg)
 

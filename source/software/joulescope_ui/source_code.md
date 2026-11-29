@@ -15,7 +15,7 @@ The UI is open source and written in Python ({ref}`supported platforms
 |----|----|----|
 | pyjoulescope_ui | joulescope_ui | The Joulescope User Interface written in Qt6/PySide6 |
 | pyjoulescope | joulescope | The Joulescope Python “driver” with pyjoulescope_driver adapter for JS110 applications. The UI only uses this package to provide JLS v1 read support. |
-| joulescope_driver | pyjoulescope_driver | Native JS220 and JS110 driver with Python bindings |
+| joulescope_driver | pyjoulescope_driver | Native JS320, JS220 and JS110 driver with Python bindings |
 | jls | pyjls | High performance file storage for Joulescope data |
 
 The Joulescope package was designed so that you can script custom Joulescope
@@ -40,6 +40,6 @@ See the documentation:
 
 The Joulescope software depends upon other software and libraries. See
 CREDITS.html for
-[pyjoulescope_ui](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/master/CREDITS.html)
+[pyjoulescope_ui](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/main/CREDITS.html)
 and
-[pyjoulescope](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/master/CREDITS.html).
+[pyjoulescope](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/main/CREDITS.html).

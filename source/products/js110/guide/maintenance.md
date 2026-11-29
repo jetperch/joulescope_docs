@@ -17,7 +17,7 @@ submit your request at:
 <https://nscainc.com/calibration-repair-rfq-form/>
 
 Recalibrating Joulescope requires custom equipment and trained personnel. Only
-Jetperch LLC and Tra‑Cal are authorized to perform recalibration.
+Jetperch LLC and Tra-Cal are authorized to perform recalibration.
 
 (js110-verification-procedure)=
 
@@ -31,27 +31,25 @@ describes the verification procedure.
 
 ### Preliminary operations
 
-1.  Download the host computer software from
-    <https://www.joulescope.com/pages/downloads>
+1.  Install the Joulescope UI.  See {ref}`getting-started-install-ui`.
 
-2.  Install the software
-
-3.  Download the validation spreadsheet from
+2.  Download the validation spreadsheet from
     <https://download.joulescope.com/docs/validation/index.html>
 
-4.  Connect your Joulescope to the host computer using the provided USB cable.
+3.  Connect your Joulescope to the host computer using the provided USB cable.
 
-5.  Select **View.** If the first **Multimeter** is not already selected,
-    select it.
+4.  In the Joulescope UI, select **View** → **Multimeter**.
 
-6.  Select **View**. If **Control** is not already selected, select it.
+5.  Select **Widgets** → **Device Control**, and arrange the widgets so that
+    you can see both.
 
-7.  Open the validation worksheet in Excel and fill in the Device Under Test
+6.  Open the validation worksheet in Excel and fill in the Device Under Test
     Information.
 
-8.  Select File → Save As for this device calibration.
+7.  Select **File** → **Save As** in Excel to save the worksheet for this
+    device.
 
-9.  Optionally configure your Test Uncertainty Ratio (TUR) to your desired
+8.  Optionally configure your Test Uncertainty Ratio (TUR) to your desired
     level. We recommend following industry-standard practices and set TUR to 4
     or greater.
 
@@ -63,7 +61,7 @@ describes the verification procedure.
 2.  Connect a load to the Joulescope OUT terminals if recommended by your
     calibrator. Otherwise, leave the OUT terminals unconnected.
 
-3.  In the Joulescope UI, select **Voltage Range** to 15V.
+3.  In the Joulescope UI, set **Voltage Range** to 15 V.
 
 4.  Configure the calibrator to the target voltage.
 
@@ -73,7 +71,7 @@ describes the verification procedure.
 
 6.  Repeat 4 and 5 for each target voltage.
 
-7.  Repeat 2 through 6 for the 5V range.
+7.  Repeat 2 through 6 for the 5 V range.
 
 The following image shows the calibration spreadsheet:
 
@@ -91,9 +89,9 @@ cases, the goal is to generate a current close to the target current. Strict
 accuracy on the generated current is not required. However, a reference
 measurement is required.
 
-The general process is
+The general process is:
 
-1.  Select the **Current Range** in the Joulescope UI
+1.  Select the **Current Range** in the Joulescope UI.
 
 2.  Configure the target current.
 
@@ -101,7 +99,7 @@ The general process is
     uncertainty at that current, and the Joulescope’s measured current as
     displayed by the Joulescope UI.
 
-4.  Repeat 2 and 3 for each target current
+4.  Repeat 2 and 3 for each target current.
 
 5.  Repeat 1 through 4 for each current range.
 
@@ -152,7 +150,7 @@ Joulescope OUT- terminal.
 In step (2), select a target voltage and resistance combination to give the
 target current as computed using Ohm’s law: I = V / R. Configure the load
 resistance, configure the voltage source, then enable the voltage output.
-Ensure that the voltage stays between 0 and 15V. We recommend adding a step
+Ensure that the voltage stays between 0 and 15 V. We recommend adding a step
 3.5 to disable the voltage output before changing the load resistance for the
 next target current.
 

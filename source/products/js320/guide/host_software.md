@@ -29,7 +29,7 @@ For more detail, visit the GitHub repositories for each project:
 
 | Repo name | Python package name | Description |
 |---|---|---|
-| [pyjoulescope_ui](https://github.com/jetperch/pyjoulescope_ui) | joulescope_ui | The Joulescope User Interface written in QT/PySide6 |
+| [pyjoulescope_ui](https://github.com/jetperch/pyjoulescope_ui) | joulescope_ui | The Joulescope User Interface written in Qt/PySide6 |
 | [joulescope_driver](https://github.com/jetperch/joulescope_driver) | pyjoulescope_driver | Native Joulescope user-space driver with asynchronous publish-subscribe API.  Includes Python and Node.js bindings |
 | [pyjoulescope](https://github.com/jetperch/pyjoulescope) | joulescope | The Joulescope Python "driver" with synchronous API.  Used pyjoulescope_driver backend. |
 | [jls](https://github.com/jetperch/jls) | pyjls | High performance file storage for Joulescope data |
@@ -48,6 +48,6 @@ the {doc}`Joulescope Driver </software/joulescope_driver/index>`.
 
 The Joulescope software depends upon other software and libraries. See
 CREDITS.html for
-[pyjoulescope_ui](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/master/CREDITS.html)
+[pyjoulescope_ui](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope_ui/blob/main/CREDITS.html)
 and
-[pyjoulescope](http://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/master/CREDITS.html).
+[pyjoulescope](https://htmlpreview.github.io/?https://github.com/jetperch/pyjoulescope/blob/main/CREDITS.html).

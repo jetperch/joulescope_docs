@@ -1,10 +1,10 @@
-- ±15V voltage range
+- ±15 V voltage range
 
-- ±3A current range, continuous
+- ±3 A current range, continuous
 
-- ±10A current pulses (\<10 ms, \< 3A average per second)
+- ±10 A current pulses (\< 50 ms, \< 3 A average)
 
-- Down to 0.5 nA resolution, equivalent to 34-bits of dynamic range
+- Down to 0.5 nA resolution, equivalent to 34 bits of dynamic range
 
 - Synchronously measures voltage and current at 2 million samples per second,
   16-bit
@@ -21,7 +21,7 @@
 - Operates with minimal voltage disturbance between Current + and Current –
   ports
 
-- Up to ±48V common-mode voltage between USB ground and sensing ports
+- Up to ±48 V common-mode voltage between USB ground and sensing ports
 
 - 4 general-purpose inputs and 2 general-purpose outputs
 

@@ -7,7 +7,7 @@
 | *Multimeter view* | *Oscilloscope view* |
 
 The Joulescope User Interface displays measured data from instruments
-including the Joulescope JS220 and Joulescope JS110. These instruments provide
+including the Joulescope JS320, JS220 and JS110. These instruments provide
 high-dynamic range current measurements and voltage measurements to enable a
 variety of applications including:
 

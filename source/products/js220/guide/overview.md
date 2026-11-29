@@ -32,7 +32,7 @@ dynamic current range, which makes accurate measurement difficult. When
 active, they consume milliamps (mA) or amps (A). Joulescope combines
 high-speed sampling and rapid dynamic current range switching to provide
 accurate and seamless current and energy measurements, even for devices with
-rapidly varying current consumption. The unprecedented accuracy and low-cost
+rapidly varying current consumption. The unprecedented accuracy and low cost
 of Joulescope allows every engineer on the team to measure the energy consumed
 by the target device during development. Joulescope provides rapid feedback on
 how changes affect the overall product battery life.

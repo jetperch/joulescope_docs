@@ -75,7 +75,7 @@ voltage to 20 mV maximum, at least for all current under 2 A.
 
 When not connected, you will observe random voltage measurement values that
 may change over time. The JS220 has extremely high input impedance on **V+**
-and **V-**. Most test instruments add a known resistance, often 1 MΩ or 10 MΩ,
+and **V-**. Most test instruments add a known resistance, often 1 MΩ or 10 MΩ,
 that pulls **V+** to **V-**. The JS220 focuses on low-power measurement, and
 such a resistor would consume meaningful current. The drawback is that
 unconnected voltage measurements are affected by nearby electromagnetic fields
@@ -88,14 +88,14 @@ fluctuating voltage readings while using the JS220 as an ammeter, connect
 ## Measure only voltage (voltmeter)
 
 The Joulescope JS220 features independent current and voltage channels. You
-can use your Joulescope JS220 as a one channel, high-impedance, isolated
+can use your Joulescope JS220 as a one-channel, high-impedance, isolated
 oscilloscope.
 
 ![JS220 voltmeter connection](media/js220_image14.png)
 
 Note the extra connection between **V+** and **I+**. With the standard binding
 post front panel, you can insert a short length of wire to make this
-connection. The **V-** and **V+** signals must remain within ±15 V of **I+**
+connection. The **V-** and **V+** signals must remain within ±14.5 V of **I+**
 to measure correctly. The easiest way to ensure this condition is to connect
 **I+** and **V+** as shown. Also ensure that the JS220 **Current Range** is
 set to anything other than **off**. Unlike most test equipment, the voltage
@@ -147,8 +147,8 @@ connected to **PS-**.
 
 The JS220 can measure the current, voltage, power, charge, and energy consumed
 by a target device. The JS220 and wires all have resistance (impedance). When
-current flows, this resistance causes a voltage drop according to Ohm’s Law: V
-= I \* R. While this energy is provided by the power source, it is consumed by
+current flows, this resistance causes a voltage drop according to Ohm’s Law:
+V = I \* R. While this energy is provided by the power source, it is consumed by
 the connections between the power source and the target device under test.
 This loss should not be included in the measurement for target consumption.
 The JS220 is specifically designed to enable more accurate, 4-wire
@@ -158,7 +158,7 @@ Kelvin-connection measurements:
 
 To minimize noise pickup, you want to minimize the loop area. The easiest way
 to do this is twist the insulated + and – wires together from **PS+** and
-**PS-** all the way to **T+** and **T-**, like this
+**PS-** all the way to **T+** and **T-**, like this:
 
 ![Kelvin connection wiring to the target](media/js220_image20.jpeg)
 
@@ -178,7 +178,7 @@ One wavelength is approximately 33 cm at 915 MHz and 12 cm at 2.4 GHz.
 ## Measure subsystem consumption
 
 The JS220 can measure the current, voltage, power, charge, and energy consumed
-by subsystem on the target device under test. Many devices and prototype
+by a subsystem on the target device under test. Many devices and prototype
 boards have jumpers to simplify current measurement in system. However, some
 hardware devices require the user to remove a resistor or cut a printed
 circuit board trace to measure the subsystem current consumption. In either
@@ -238,13 +238,13 @@ Leakage current is:
 i = \frac{V_{ACTUAL}}{R_{1} + R_{2}}
 ```
 
-Typical V- input capacitance is on the order of 10 pF, so R₁ = R₂ = 1 MΩ gives
+Typical V- input capacitance is on the order of 10 pF, so R₁ = R₂ = 1 MΩ gives
 approximately 16 kHz of measurement bandwidth and ±29 V of range. At 29 V, the
 leakage current is 14.5 µA. This additional leakage current comes from the
 power source, but it is not measured by the JS220.
 
 In the Joulescope UI, you can set the **Voltage scale** in the **Device
-control** widget to adjust the displayed values to account for the voltage
+Control** widget to adjust the displayed values to account for the voltage
 divider.
 
 Ensure that V-, V+, I+, and I- are always within ±48 V of USB ground.

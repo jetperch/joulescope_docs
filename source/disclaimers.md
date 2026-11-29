@@ -17,6 +17,11 @@ guides and datasheets may be reproduced in any form or by any means without
 prior written consent from Jetperch LLC as governed by the United States and
 international copyright laws.
 
+The datasheet YAML files, which hold the specification values, are an
+exception: they are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).  See
+{ref}`datasheet-format`.
+
 ## Publisher
 
 Jetperch LLC\

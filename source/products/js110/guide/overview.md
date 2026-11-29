@@ -32,7 +32,7 @@ dynamic current range, which makes accurate measurement difficult. When
 active, they consume milliamps (mA) or amps (A). Joulescope combines
 high-speed sampling and rapid dynamic current range switching to provide
 accurate and seamless current and energy measurements, even for devices with
-rapidly varying current consumption. The unprecedented accuracy and low-cost
+rapidly varying current consumption. The unprecedented accuracy and low cost
 of Joulescope allows every engineer on the team to measure the energy consumed
 by the target device during development. Joulescope provides rapid feedback on
 how changes affect the overall product battery life.
@@ -48,26 +48,26 @@ event handlers, and tasks.
 
 ## Key benefits
 
-- **Dynamic range**: Joulescope accurately measures electrical current over
+- **Dynamic range:** Joulescope accurately measures electrical current over
   nine orders of magnitude from amps down to nanoamps. This wide range allows
   accurate and precise current measurements for modern devices. Sleep modes
   are often just nanoamps (nA) or microamps (µA). Active modes are often
   milliamps (mA) or amps (A).
 
-- **Low voltage drop**: Most multimeters and current meters have a significant
+- **Low voltage drop:** Most multimeters and current meters have a significant
   voltage drop (sometimes called burden voltage or insertion loss), which
   affects the actual voltage delivered to the device under test. Joulescope
-  has a total voltage drop of 25 mV at 1 A, which keeps your target device
+  has a typical total voltage drop of 28 mV below 1 A, which keeps your target device
   running correctly. Joulescope’s extremely fast current range switching
   maintains low voltage drop even under rapidly varying current demands.
 
-- **Makes the invisible visible**: Joulescopes measure current and voltage 2
+- **Makes the invisible visible:** Joulescopes measure current and voltage 2
   million times per second with 250 kHz bandwidth. This high sampling rate
   makes the power consumption of interrupt service routines, inrush currents,
   and other short events visible.
 
 - **Easy to use:** Joulescope reports cumulative energy consumption along with
-  real-time current, voltage, and power. The multimeter view clearly shows the
+  real-time current, voltage, and power. The **Multimeter** view clearly shows the
   most recent value, while the **Oscilloscope** view allows you to explore changes
   over time. Much simpler and more accurate than anything in its class!
 

@@ -64,5 +64,6 @@ voltage is one half of this voltage.
 
 The connector part number is [Molex
 90130-3210](https://www.molex.com/en-us/products/part-detail/901303210) or
-equivalent. Compatible connectors include Molex . Molex 219658-1103 is a
-compatible off-the-shelf cable assembly.
+equivalent. Compatible cable connectors include the Molex C-Grid III
+10-circuit crimp housing 90142-0010.  Molex 219658-1103 is a compatible
+off-the-shelf cable assembly.

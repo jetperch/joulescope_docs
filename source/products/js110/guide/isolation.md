@@ -9,11 +9,11 @@ description: >-
 # Electrical Isolation
 
 The Joulescope is electrically isolated between the USB interface and the
-IN/OUT sensor. Joulescope is rated to ±48V between USB ground and any of IN+,
+IN/OUT sensor. Joulescope is rated to ±48 V between USB ground and any of IN+,
 IN-, OUT+, and OUT-. The individual component ratings far exceed this
 specification. The components are:
 
-| Part # | Mfgr | Description | Isolation working | Isolation 60s | Isolation 1 s |
+| Part # | Mfgr | Description | Isolation working | Isolation 60 s | Isolation 1 s |
 |---|---|---|---|---|---|
 | 760390014 | Wurth | Transformer | 400 VRMS | 2500 VAC | 3125 VAC |
 | Si8661BB-B-IS1 | Silicon Labs | Digital isolator | 445 VRMS | | 4500 VRMS |

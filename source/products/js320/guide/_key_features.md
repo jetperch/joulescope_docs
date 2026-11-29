@@ -2,7 +2,7 @@
 
 - ±3A current range, continuous
 
-- ±10A current pulses (\<10 ms, \< 3A average per second)
+- ±10A current pulses (\< 50 ms, \< 3A average)
 
 - Down to 0.1 nA resolution, equivalent to 36-bits of dynamic range
 

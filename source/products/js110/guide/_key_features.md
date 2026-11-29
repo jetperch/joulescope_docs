@@ -1,10 +1,10 @@
-- -1V to 15V voltage range
+- -1 V to 15 V voltage range
 
-- -1A to 3A current range, continuous
+- -1.5 A to 3 A current range, continuous
 
-- Up to 10A current pulses (\<10 ms, \< 3A average per second)
+- Up to 10 A current pulses (\< 10 ms, \< 3 A average per second)
 
-- Down to 1.5 nA resolution, equivalent to 32-bits of dynamic range
+- Down to 1.5 nA resolution, equivalent to 32 bits of dynamic range
 
 - Synchronously measures voltage and current at 2 million samples per second,
   14-bit
@@ -18,7 +18,7 @@
 
 - Operates with minimal voltage disturbance between IN and OUT ports
 
-- Up to ±48V common-mode voltage between USB ground and IN-, IN+, OUT+, and
+- Up to ±48 V common-mode voltage between USB ground and IN-, IN+, OUT+, and
   OUT-
 
 - 2 general-purpose inputs and 2 general-purpose outputs
@@ -28,7 +28,7 @@
 
 - USB 2.0 high-speed host connectivity
 
-- Host software support for Microsoft® Windows®, Apple® Mac® OS X®, and Linux®
+- Host software support for Microsoft® Windows®, Apple® macOS®, and Linux®
 
 - Host software provides real-time graphs of current, voltage, and power over
   time

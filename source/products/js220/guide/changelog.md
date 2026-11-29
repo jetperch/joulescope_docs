@@ -13,6 +13,14 @@ description: >-
 * - Revision
   - Date
   - Description
+* - 2.1
+  - 2026 Nov 29
+  - Corrected typos, units and markup.  Key features give ±10 A pulses for
+    < 50 ms, the analog filter a typical 310 kHz bandwidth, and the voltage input
+    ±14.5 V, matching the specifications.  Removed the validation
+    spreadsheet screenshots, updated the validation steps and host software
+    description for the current software, named the GPIO cable housing, and
+    pointed warranty claims to support@joulescope.com.
 * - 2.0
   - 2026 Oct 26
   - Moved to https://docs.joulescope.com, with web, Markdown and PDF
@@ -62,7 +70,7 @@ description: >-
   - Fixed low-side measurement example figure.
 * - 1.1
   - 2022 Oct 21
-  - Fixed typos and inconsistences.
+  - Fixed typos and inconsistencies.
 
     Thank you to Mike Fikes for providing feedback.
 * - 1.0

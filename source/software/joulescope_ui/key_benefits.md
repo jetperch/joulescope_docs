@@ -24,5 +24,5 @@ description: >-
 - **Open-source:** The UI is open-source on GitHub without annual maintenance
   fees. Buy your Joulescope today and use it on your terms.
 
-- **Compatible:** Works with the Joulescope JS220 and original Joulescope
-  JS110.
+- **Compatible:** Works with the Joulescope JS320, JS220 and the original
+  Joulescope JS110.

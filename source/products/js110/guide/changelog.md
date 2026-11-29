@@ -13,6 +13,13 @@ description: >-
 * - Revision
   - Date
   - Description
+* - 2.1
+  - 2026 Nov 29
+  - Corrected typos, units and markup.  The continuous current range, GPIO
+    voltage, voltage drop and input voltage now match the specifications.
+    Updated the validation steps, troubleshooting and host software
+    description for the current software, and pointed warranty claims to
+    support@joulescope.com.
 * - 2.0
   - 2026 Oct 26
   - Moved to https://docs.joulescope.com, with web, Markdown and PDF

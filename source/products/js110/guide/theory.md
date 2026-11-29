@@ -11,7 +11,7 @@ current shunt ammeter.
 ## Ammeter
 
 The shunt ammeter consists of seven (7) current ranges with six (6) different
-shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
+shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
 selects the best shunt resistor to keep the maximum voltage across the shunt
 resistor to 20 mV. This low voltage drop minimizes the impact on the device
 under test. Other equipment, including standard multimeters, have a much
@@ -23,7 +23,7 @@ the value 2 million times per second to create 2 million samples per second
 (SPS). The Joulescope instrument sends these ADC values to the host software
 over USB. Given a known resistor value and the measured voltage, the
 Joulescope uses Ohm’s Law to compute current. Each Joulescope contains a
-calibration. The software applies the calibration to convert the ADCs into
+calibration. The software applies the calibration to convert the ADC values into
 measured current values. Joulescopes are individually calibrated and tested in
 the factory to ensure that every Joulescope performs to specification.
 
@@ -40,7 +40,7 @@ resistor need to change to have a minimal impact? The linearized equation is:
 
 t = C \* ΔV / ΔI
 
-Let’s take a typical example. The target device takes 3.3V and can tolerate a
+Let’s take a typical example. The target device takes 3.3 V and can tolerate a
 temporary 3% (0.03) voltage glitch on a 1 amp change. If the target device has
 10 µF of capacitance, the required shunt resistor switching time is
 approximately:
@@ -61,8 +61,8 @@ current samples, to the host computer. The software applies the calibration to
 convert from ADC values to actual voltage.
 
 The voltmeter has two different ranges, and you can manually select the best
-range for your application. The 5V range provides higher resolution for
-smaller voltages, while the 15V range allows for larger voltage measurements.
+range for your application. The 5 V range provides higher resolution for
+smaller voltages, while the 15 V range allows for larger voltage measurements.
 
 ## Host Computer
 
@@ -77,13 +77,13 @@ host computer’s RAM. Joulescope can also record to a file, and the capture
 size is only limited by your computer’s available storage on your hard disk
 drive or solid-state drive.
 
-The Joulescope host software is open-source. The pyjoulescope “driver”
-communicates with the appropriate operating system USB driver. Joulescopes use
-Microsoft’s WinUSB on Windows, which is included by default with the Windows
-operating system. On Linux and macOS, Joulescope uses the popular, open-source
-libusb driver. The pyjoulescope driver provides an easy-to-use scripting
-environment. You can also use the driver to build integrated applications,
-such as the Joulescope UI, that use the Joulescope instrument data.
+The Joulescope host software is open source.  The joulescope_driver
+communicates with the operating system USB driver: Microsoft’s WinUSB on
+Windows, which is included with the Windows operating system, and the popular,
+open-source libusb on Linux and macOS.  Its Python package,
+pyjoulescope_driver, provides an easy-to-use scripting environment.  You can
+also use the driver to build integrated applications, such as the Joulescope
+UI, that use the Joulescope instrument data.
 
 ## Power, Energy, Charge, and Statistics
 
@@ -96,14 +96,14 @@ by the voltage:
 Energy is the integral of power over time.
 
 ```{math}
-E\ \  = \int_{}^{}{P\ dt}
+E = \int P \, dt
 ```
 
 When we talk about energy, we often mean the energy consumed over a specific
 time interval, which is the definite integral:
 
 ```{math}
-E\ \  = \ \int_{t = 0}^{T}{P\ dt}\ \ \  \approx \ \ \ \ \sum_{n = 0}^{N}{P_{n}\ \Delta t}
+E = \int_{t = 0}^{T} P \, dt \approx \sum_{n = 0}^{N} P_{n} \Delta t
 ```
 
 The Joulescope host software performs the discrete-time Euler integration
@@ -114,7 +114,7 @@ floating-point numbers do not provide sufficient precision.
 Charge is the integral of current over time.
 
 ```{math}
-C\ \  = \ \int_{t = 0}^{T}{I\ dt}\ \ \  \approx \ \ \ \ \sum_{n = 0}^{N}{I_{n}\ \Delta t}
+C = \int_{t = 0}^{T} I \, dt \approx \sum_{n = 0}^{N} I_{n} \Delta t
 ```
 
 Charge and energy are mathematically similar. Both voltage and current
@@ -123,13 +123,13 @@ contribute to energy, but only current contributes to charge.
 ## High impedance / low leakage
 
 Joulescope measures currents at nanoamp resolutions and accuracies. Many
-contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
-enough. At 3.3V, a 10 MΩ load draws:
+contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
+enough. At 3.3 V, a 10 MΩ load draws:
 
-3.3V / 10 MΩ = 330 nA
+3.3 V / 10 MΩ = 330 nA
 
 Joulescope features a combined input impedance and leakage current of
-approximately 1 GΩ. This high input impedance allows Joulescope to make
+approximately 1 GΩ. This high input impedance allows Joulescope to make
 accurate and precise low current measurements.
 
 ## Electrical isolation

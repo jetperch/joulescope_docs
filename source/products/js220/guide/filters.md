@@ -2,13 +2,13 @@
 
 # Filters and Frequency Response
 
-The Joulescope JS220 measures current and voltage each at 2,000,000 times per
+The Joulescope JS220 measures current and voltage each 2,000,000 times per
 second.
 
 ## Analog Filter
 
 The JS220 includes a 6th order analog Butterworth low-pass filter with a
-nominal 315 kHz bandwidth. The gain at the bandwidth is - 3 dB gain. The
+typical 310 kHz bandwidth. The gain at the bandwidth is −3 dB. The
 analog front end includes several additional RC poles at much higher
 frequencies. The combined response is shown in the figure below.
 

@@ -22,6 +22,6 @@ You will need to provide:
 
 - Suitable cable(s) to connect Joulescope to your power source
 
-- Suitable cable(s) to connect Joulescope to your target device.
+- Suitable cable(s) to connect Joulescope to your target device
 
 You need an internet connection to download the free software.

@@ -44,5 +44,5 @@ only to handle it by the board edges. Follow these steps carefully:
   gently guide the board to ensure that the USB connector, trigger connector,
   and light pipe fit in the back panel.
 
-- Use the Allen wrench to install the two screws at the sides of the existing
+- Use the Allen wrench to install the two screws at the sides of the new
   front panel.

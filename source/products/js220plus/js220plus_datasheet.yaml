@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: Copyright 2026 Jetperch LLC
+# SPDX-License-Identifier: CC-BY-4.0
 #
 # Joulescope JS220+ specifications: only the differences from js220.yaml.
 # Format: doc/datasheet_format.md in https://github.com/jetperch/joulescope_docs.

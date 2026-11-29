@@ -1,7 +1,7 @@
 <!--
 Include-only fragment: the JS110 specifications.  Included by
 guide/specifications.md and datasheet.md.  No labels here, since
-each label would be defined twice.  Table values: js110.yaml.
+each label would be defined twice.  Table values: js110_datasheet.yaml.
 -->
 
 ## Absolute maximum ratings
@@ -73,7 +73,7 @@ The Joulescope uses the TI SN74LVC2T45 for both the GPIs and GPOs.  See the
 information.  Both the GPIs and GPOs are protected with the
 [Vishay VEMI45AA-HNH](https://www.vishay.com/docs/81385/vemi45aa.pdf), which
 is an EMI filter with ESD protection.  The VEMI45AA is a pi filter with
-100 Ohm resistance and capacitance between 29 pF and 60 pF.
+100 Ω resistance and capacitance between 29 pF and 60 pF.
 
 ### GPIO supply
 
