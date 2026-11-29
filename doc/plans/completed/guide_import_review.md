@@ -1,19 +1,12 @@
 # Guide import review
 
-Status: OPEN, one check left.  Items found while converting the Word guides
+Status: COMPLETE (2026-11-29).  Items found while converting the Word guides
 in `import/` to MyST (2026-10-24).  "Kept" means the published text was
 preserved; "Changed" means the conversion changed it.
 
-Re-checked against `source/` and decided with Matt on 2026-11-29.  When the
-remaining check is done, move this plan to `completed/`.
-
-
-## Remaining check
-
-* GPIO (JS320, JS220): the compatible cable housing is now Molex C-Grid III
-  90142-0010 (the original left the part number blank).  This was derived
-  from distributor data for the 219658-1103 cable (C-Grid III female to
-  female); molex.com was unreachable, so confirm against the Molex drawing.
+Re-checked against `source/` and decided with Matt on 2026-11-29.  Matt
+confirmed the GPIO cable housing, Molex C-Grid III 90142-0010, derived from
+the 219658-1103 cable assembly (the original left the part number blank).
 
 
 ## Answers to the errata questions (2026-11-29)
