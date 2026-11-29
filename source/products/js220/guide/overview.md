@@ -73,7 +73,7 @@ event handlers, and tasks.
   in its class!
 
 - **Customizable:** The host software is open source on GitHub. You can also
-  swap the banana jack front panel with front panels that have other connector
+  swap the binding post front panel with front panels that have other connector
   types. The front panels are open source on GitHub.
 
 - **Portable:** The JS220 fits in your backpack and only needs a small part of

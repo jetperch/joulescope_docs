@@ -56,7 +56,7 @@ Due to load capacitance, altering the source voltage is often not a valid
 method of testing current bandwidth.
 
 The JS320 is sensitive to RF radiation, which induces real current in test
-setups.  When tested with EN61326-1 and 3 V RMS/m, the JS320 measured up to
+setups.  When tested with EN61326-1 and 3 V/m, the JS320 measured up to
 10 µA (observed, not guaranteed) of current at several frequencies.  The
 exact frequency susceptibility varies with cable length and configuration.
 
@@ -76,7 +76,7 @@ JS320 self-noise with no additional external noise pickup.
 ```
 
 The JS320 is sensitive to RF radiation, which induces real voltages in test
-setups.  When tested with EN61326-1 and 3 V RMS/m, the JS320 error increased
+setups.  When tested with EN61326-1 and 3 V/m, the JS320 error increased
 by 10 mV (observed, not guaranteed) at several frequencies.  The exact
 frequency susceptibility varies with cable length and configuration.
 

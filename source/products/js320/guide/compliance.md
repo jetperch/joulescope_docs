@@ -56,7 +56,7 @@ CAN ICES-3 (B)/NMB-3(B)
 ![CE mark](media/js320_image40.png)
 
 Jetperch LLC declares that this device complies with the essential
-requirements and other relevant provisions of Directive 2004/108/EC.
+requirements and other relevant provisions of Directive 2014/30/EU.
 
 ![WEEE symbol](media/js320_image42.svg)
 

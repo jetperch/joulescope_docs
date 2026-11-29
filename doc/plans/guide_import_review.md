@@ -1,66 +1,44 @@
 # Guide import review
 
-Status: OPEN, maintainer questions only.  Items found while converting the
-Word guides in `import/` to MyST (2026-10-24).  "Kept" means the published
-text was preserved; "Changed" means the conversion changed it.
+Status: OPEN, one check left.  Items found while converting the Word guides
+in `import/` to MyST (2026-10-24).  "Kept" means the published text was
+preserved; "Changed" means the conversion changed it.
 
-Re-checked against `source/` on 2026-11-29 with Matt.  All decisions are
-made and applied except the questions below, which need product, regulatory
-or vendor knowledge.  Once they are answered, move this plan to
-`completed/`.
+Re-checked against `source/` and decided with Matt on 2026-11-29.  When the
+remaining check is done, move this plan to `completed/`.
 
 
-## Open questions
+## Remaining check
 
-JS220 and JS220+:
+* GPIO (JS320, JS220): the compatible cable housing is now Molex C-Grid III
+  90142-0010 (the original left the part number blank).  This was derived
+  from distributor data for the 219658-1103 cable (C-Grid III female to
+  female); molex.com was unreachable, so confirm against the Molex drawing.
 
-1. `js220/guide/theory.md`: line 27 says the FPGA applies the calibration,
-   and the voltmeter section says the host software applies it.  Which is
-   right for the JS220?
-2. `js220/guide/front_panel.md` and `overview.md` say the JS220 comes
-   standard with a banana jack front panel, but the box contents list the
-   binding post front panel.  (The JS220+ correctly has safety banana jacks.)
-3. `js220/_specifications.md` and `js220plus/_specifications.md`: "3 V RMS/m"
-   field strength; the usual unit is 3 V/m.  The JS220+ fragment also says
-   "the JS220" in the RF paragraphs.
-4. `js220/guide/compliance.md`: Directive 2004/108/EC was superseded by
-   2014/30/EU.  Check against the declaration of conformity.
-5. `js220/guide/theory.md`: "increase the minimum current range that may be
-   affected by the higher input impedance" is unclear; "Many contemporary
-   devices have input impedances of 1 MΩ" probably means test instruments.
-6. `js220plus/guide/introduction.md`: "low-measurement instruments" probably
-   means "low-current measurement instruments"; the "±1 nanoamp accuracy"
-   claim holds only after trim calibration (YAML: 3 nA offset, ±1.0 nA with
-   trim).
-7. `js220_datasheet.yaml`: two rows named "Sampling frequency"; the second is
-   the frequency accuracy (renamed for the JS320 and JS110).
 
-JS110:
+## Answers to the errata questions (2026-11-29)
 
-8. `js110/guide/compliance.md`: the FCC "Operation of this equipment in a
-   residential area" sentence appears twice.  Delete the second copy?
-9. `js110/guide/host_software.md`: line ~78 "The first view allows you to
-   control" (probably the toolbar); **Clear Accumulators** vs **Clear
-   Energy** for the same menu item.
-10. `js110/guide/troubleshooting.md`: "the positive measurement limit is about
-    five times the negative limit" for the same current range.  Confirm.
-11. `js110/guide/typical_behavior.md`: references `step_2A.png` and
-    `step_autorange.png` by their old file names.
-12. `js110/guide/_in_the_box.md`: host computer requirements ("last five
-    years", 500 MB / 1 GB) are stale; link to supported platforms instead?
-13. `js110/guide/theory.md`: charge is written "C = ∫ I dt"; Q is usual.
-
-All guides:
-
-14. Maintenance: "Tra-Cal, located in Maryland" links to nscainc.com, and
-    "ISO 17025:2017" should probably read "ISO/IEC 17025:2017".  Confirm the
-    calibration provider.
-15. GPIO (JS320, JS220): the compatible cable housing is now Molex C-Grid III
-    90142-0010 (the original left the part number blank).  This was derived
-    from distributor data for the 219658-1103 cable (C-Grid III female to
-    female); molex.com was unreachable, so confirm against the Molex drawing.
-16. The Ω character: the JS220 and JS110 guides now use U+03A9.  The JS320
-    guide and YAML still use U+2126 (Ohm sign) in places.  Normalize?
+* JS220 calibration: the FPGA applies both the current and the voltage
+  calibration (`theory.md` voltmeter section corrected).
+* JS220 standard front panel: binding post (`front_panel.md`, `overview.md`).
+* RF susceptibility: "3 V/m", not "3 V RMS/m" (JS320, JS220, JS220+); the
+  JS220+ fragment names the JS220+.
+* CE declaration: EMC Directive 2014/30/EU (JS320, JS220).
+* JS220 theory: the minimum current range sentence rewritten; "contemporary
+  devices" with 1-10 MΩ input impedance are multimeters and oscilloscopes
+  (JS320, JS220, JS110).
+* JS220+: "low-current measurement instruments"; ±1 nA accuracy "with offset
+  trim calibration" (introduction and datasheet).
+* "Sampling frequency accuracy" row name in the JS220 and JS110 YAML, as for
+  the JS320.
+* JS110: the duplicated FCC sentence is removed; the host software chapter
+  links to the UI guide instead of the pre-1.0 UI walk-through (seven unused
+  screenshots removed); the "five times" positive/negative range limit is
+  correct; the typical behavior captures no longer cite old file names; the
+  host computer requirements are kept; charge is Q = ∫ I dt.
+* Calibration provider: Tra-Cal, <https://www.tra-cal.com/request-a-quote>,
+  in all guides; the standard is written ISO/IEC 17025:2017.
+* Ω is U+03A9 in all guides.
 
 
 ## Decisions (2026-11-29)

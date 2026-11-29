@@ -15,12 +15,14 @@ description: >-
   - Description
 * - 2.1
   - 2026 Nov 29
-  - Corrected typos, units and markup.  Key features give ±10 A pulses for
-    < 50 ms, the analog filter a typical 310 kHz bandwidth, and the voltage input
-    ±14.5 V, matching the specifications.  Removed the validation
+  - Corrected typos, units and markup. Key features give ±10 A pulses for
+    < 50 ms, the analog filter a typical 310 kHz bandwidth, and the voltage
+    input ±14.5 V, matching the specifications. Removed the validation
     spreadsheet screenshots, updated the validation steps and host software
     description for the current software, named the GPIO cable housing, and
-    pointed warranty claims to support@joulescope.com.
+    pointed warranty claims to support@joulescope.com.  The standard front
+    panel is the binding post front panel, the FPGA applies the voltage
+    calibration, and the CE declaration cites EMC Directive 2014/30/EU.
 * - 2.0
   - 2026 Oct 26
   - Moved to https://docs.joulescope.com, with web, Markdown and PDF

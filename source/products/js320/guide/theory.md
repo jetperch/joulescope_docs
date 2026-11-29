@@ -11,7 +11,7 @@ current shunt ammeter.
 ## Ammeter
 
 The shunt ammeter consists of six (6) current ranges with six (6) different
-shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
+shunt resistor values ranging from 0.01 Ω to 1111 Ω. Joulescope actively
 selects the best shunt resistor to keep the maximum voltage across the shunt
 resistor to 20 mV. This low voltage drop minimizes the impact on the device
 under test. Other equipment, including standard multimeters, have a much
@@ -339,8 +339,8 @@ The voltmeter has two different ranges, and you can manually select the best
 range for your application. The 2V range provides higher resolution for
 smaller voltages, while the 15V range allows for larger voltage measurements.
 
-The voltmeter intentionally omits the pull resistors to ground, typically 1 MΩ
-to 10 MΩ for most multimeters and oscilloscopes. However, **Voltage +** and
+The voltmeter intentionally omits the pull resistors to ground, typically 1 MΩ
+to 10 MΩ for most multimeters and oscilloscopes. However, **Voltage +** and
 **Voltage -** will float when unconnected. The voltmeter measurement is only
 valid once **Voltage +** and **Voltage -** are both connected to within ±15V
 of the **Current +** terminal. See {numref}`js320-high-impedance-low-leakage`
@@ -407,13 +407,13 @@ contribute to energy, but only current contributes to charge.
 ## High impedance / low leakage
 
 Joulescope measures currents at nanoamp resolutions and accuracies. Many
-contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
-enough. At 3.3V, a 10 MΩ load draws:
+contemporary multimeters and oscilloscopes have input impedances of 1 MΩ to 10
+MΩ, which is not good enough. At 3.3V, a 10 MΩ load draws:
 
-3.3V / 10 MΩ = 330 nA
+3.3V / 10 MΩ = 330 nA
 
 Joulescope features a combined input impedance and leakage current of
-approximately 1 GΩ. This high input impedance allows Joulescope to make
+approximately 1 GΩ. This high input impedance allows Joulescope to make
 accurate and precise low current measurements.
 
 ## Electrical isolation

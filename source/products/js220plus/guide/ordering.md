@@ -1,6 +1,6 @@
 ---
 description: >-
-  The JS220+ part number, JS220-K002, which includes ISO 17025:2017
+  The JS220+ part number, JS220-K002, which includes ISO/IEC 17025:2017
   calibration.
 ---
 
@@ -12,7 +12,7 @@ The JS220+ orderable part number is:
 
 **JS220-K002**
 
-Note that the JS220+ comes with ISO 17025:2017 calibration. Unlike the JS220,
+Note that the JS220+ comes with ISO/IEC 17025:2017 calibration. Unlike the JS220,
 we do not offer a factory calibration only option.
 
 The JS220+ is obsolete and no longer sold.  For new purchases, see the

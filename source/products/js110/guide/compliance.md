@@ -26,10 +26,6 @@ interference to radio communications. Operation of this equipment in a
 residential area is likely to cause harmful interference in which case the
 user will be required to correct the interference at his own expense.
 
-Operation of this equipment in a residential area is likely to cause harmful
-interference in which case the user will be required to correct the
-interference at his own expense.
-
 Changes or modifications not expressly approved by the party responsible for
 compliance could void the user’s authority to operate the equipment.
 

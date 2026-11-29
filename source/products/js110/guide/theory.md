@@ -114,7 +114,7 @@ floating-point numbers do not provide sufficient precision.
 Charge is the integral of current over time.
 
 ```{math}
-C = \int_{t = 0}^{T} I \, dt \approx \sum_{n = 0}^{N} I_{n} \Delta t
+Q = \int_{t = 0}^{T} I \, dt \approx \sum_{n = 0}^{N} I_{n} \Delta t
 ```
 
 Charge and energy are mathematically similar. Both voltage and current
@@ -123,8 +123,8 @@ contribute to energy, but only current contributes to charge.
 ## High impedance / low leakage
 
 Joulescope measures currents at nanoamp resolutions and accuracies. Many
-contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
-enough. At 3.3 V, a 10 MΩ load draws:
+contemporary multimeters and oscilloscopes have input impedances of 1 MΩ to
+10 MΩ, which is not good enough. At 3.3 V, a 10 MΩ load draws:
 
 3.3 V / 10 MΩ = 330 nA
 

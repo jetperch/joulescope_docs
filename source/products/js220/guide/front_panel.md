@@ -2,7 +2,7 @@
 
 # How to swap the front panel
 
-Joulescope comes standard with a banana jack front panel. However, Joulescope
+Joulescope comes standard with a binding post front panel. However, Joulescope
 is designed to be flexible and can support other connector types.
 
 ![JS220 swappable front panel](media/js220_image26.jpeg)

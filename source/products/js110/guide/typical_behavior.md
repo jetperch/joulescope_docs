@@ -41,7 +41,7 @@ script finds each edge and aligns them so that they can be plotted together.
 The plots show rising edges in the left column and falling edges in the right
 column.
 
-The first capture “step_2A.png” is the baseline with Joulescope auto-ranging
+The first capture is the baseline with Joulescope auto-ranging
 disabled and set to a fixed 2 A range. The rise time you see is due to the
 Joulescope bandwidth. The actual edge is much, much faster.
 
@@ -51,7 +51,7 @@ Joulescope bandwidth. The actual edge is much, much faster.
 Step response with fixed 2 A range
 ```
 
-The second capture “step_autorange.png” is with auto-ranging. The two samples
+The second capture is with auto-ranging. The two samples
 after over-range tend to contain “garbage” data that messes up the y-axis
 range, so they are omitted. These samples are captured at 2 MSPS (500 ns).
 Joulescope’s stated bandwidth is 250 kHz (4 µs = 8 samples).

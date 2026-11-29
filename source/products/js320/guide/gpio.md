@@ -38,7 +38,7 @@ an isolation solution, consider:
 
 - Short circuit protection (GPO)
 
-- Very high (GΩ) input impedance (GPI)
+- Very high (GΩ) input impedance (GPI)
 
 To control the JS320’s GPIO, use the **Device Control** widget. While you can
 add this widget to the current view, the quickest way to make a change is by

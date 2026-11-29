@@ -2,10 +2,10 @@
 
 # Introduction
 
-The Joulescope JS220+ is a limited-edition, performance-enhanced version of
-the Joulescope JS220. The JS220+ achieves ±1 nanoamp accuracy with exceptional
-temperature stability, all while providing the same best-in-class high-dynamic
-current range measurement as the standard JS220.
+The Joulescope JS220+ is a limited-edition, performance-enhanced version of the
+Joulescope JS220. The JS220+ achieves ±1 nanoamp accuracy with offset trim
+calibration and exceptional temperature stability, all while providing the same
+best-in-class high-dynamic current range measurement as the standard JS220.
 
 This limited document only describes the JS220+ improvements over the JS220.
 The JS220+ is operationally identical to the JS220. For instructions on how to
@@ -19,7 +19,7 @@ A) or tens of nanoamps (1e-8 A) with active currents in the tens of milliamps
 of at least 100 nF (1e-7 F). Total bypass capacitances of a power supply rail
 are typically 10 µF to 400 µF (1e-5 F to 4e-4 F).
 
-Many low-measurement instruments based on transimpedance amplifiers (feedback
+Many low-current measurement instruments based on transimpedance amplifiers (feedback
 ammeters) can measure down to fA (1e-15 A). However, these instruments are
 typically specified for a maximum capacitance, often around 10 nF (1e-8 F),
 four orders of magnitude below what is needed.

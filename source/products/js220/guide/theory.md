@@ -99,18 +99,18 @@ inaccuracies. The JS220 does contain a soft-fuse feature for each current
 range to help prevent damage to the instrument if you select too low of a
 maximum current range.
 
-You can also increase the minimum current range that may be affected by the
-higher input impedance. The most common reason to use this feature is when
-connected to a DC-DC switching converter with inadequate upstream bulk
-capacitance.
+You can also set a minimum current range, which keeps the JS220 out of the
+most sensitive ranges and their higher shunt resistance.  The most common
+reason to use this feature is when connected to a DC-DC switching converter
+with inadequate upstream bulk capacitance.
 
 ## Voltmeter
 
 The voltmeter measures the voltage between **Voltage +** and **Voltage -**.
 The voltmeter scales the input voltage, and uses an analog-to-digital
-converter (ADC) to digitize the value. The Joulescope instrument sends the
-voltage samples, along with the current samples, to the host computer. The
-software applies the calibration to convert from ADC values to actual voltage.
+converter (ADC) to digitize the value.  The FPGA applies the calibration to
+convert from ADC values to actual voltage.  The Joulescope instrument sends
+the voltage samples, along with the current samples, to the host computer.
 
 The voltmeter has two different ranges, and you can manually select the best
 range for your application. The 2 V range provides higher resolution for
@@ -184,8 +184,8 @@ contribute to energy, but only current contributes to charge.
 ## High impedance / low leakage
 
 Joulescope measures currents at nanoamp resolutions and accuracies. Many
-contemporary devices have input impedances of 1 MΩ to 10 MΩ, which is not good
-enough. At 3.3 V, a 10 MΩ load draws:
+contemporary multimeters and oscilloscopes have input impedances of 1 MΩ to
+10 MΩ, which is not good enough. At 3.3 V, a 10 MΩ load draws:
 
 3.3 V / 10 MΩ = 330 nA
 

@@ -174,7 +174,7 @@ sections:
     columns: {name: "", condition: Test condition, min: Min, typ: Typical, max: Max, unit: Unit}
     rows:
       - {id: sampling_frequency, name: Sampling frequency, condition: 25 °C, typ: 2000000, unit: sps}
-      - {id: sampling_frequency_accuracy, name: Sampling frequency, condition: 25 °C, min: -25, max: 25, unit: ppm}
+      - {id: sampling_frequency_accuracy, name: Sampling frequency accuracy, condition: 25 °C, min: -25, max: 25, unit: ppm}
       - {id: bandwidth, name: Measurement bandwidth, condition: -3 dB, min: 280, typ: 310, max: 350, unit: kHz}
       - {id: front_panel_insertions, name: Front panel insertions, max: 100}
 

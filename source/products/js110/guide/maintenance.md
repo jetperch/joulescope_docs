@@ -11,10 +11,10 @@ Joulescope is factory calibrated and should continue to function within
 specifications over its operating life. For critical or demanding
 applications, you may choose to follow industry-standard practices and have
 your Joulescope recalibrated annually. Tra-Cal, located in Maryland, USA,
-provides authorized ISO 17025:2017 calibration and recalibration. You can
+provides authorized ISO/IEC 17025:2017 calibration and recalibration. You can
 submit your request at:
 
-<https://nscainc.com/calibration-repair-rfq-form/>
+<https://www.tra-cal.com/request-a-quote>
 
 Recalibrating Joulescope requires custom equipment and trained personnel. Only
 Jetperch LLC and Tra-Cal are authorized to perform recalibration.

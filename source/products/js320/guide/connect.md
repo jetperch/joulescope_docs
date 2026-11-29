@@ -75,7 +75,7 @@ voltage to 20 mV maximum, at least for all current under 2 A.
 
 When not connected, you will observe random voltage measurement values that
 may change over time. The JS320 has extremely high input impedance on **V+**
-and **V-**. Most test instruments add a known resistance, often 1 MΩ or 10 MΩ,
+and **V-**. Most test instruments add a known resistance, often 1 MΩ or 10 MΩ,
 that pulls **V+** to **V-**. The JS320 focuses on low-power measurement, and
 such a resistor would consume meaningful current. The drawback is that
 unconnected voltage measurements are affected by nearby electromagnetic fields
@@ -238,7 +238,7 @@ Leakage current is:
 i = \frac{V_{ACTUAL}}{R_{1} + R_{2}}
 ```
 
-Typical V- input capacitance is on the order of 10 pF, so R₁ = R₂ = 1 MΩ gives
+Typical V- input capacitance is on the order of 10 pF, so R₁ = R₂ = 1 MΩ gives
 approximately 16 kHz of measurement bandwidth and ±29 V of range. At 29 V, the
 leakage current is 14.5 µA. This additional leakage current comes from the
 power source, but it is not measured by the JS320.
