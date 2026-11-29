@@ -251,8 +251,9 @@ values into Markdown tables.
 The guides are imported from the Word originals in `import/`, which is not
 committed.  Keep the technical content exactly.  When a value or statement
 looks wrong or two places disagree, keep the published text and record the
-issue in [plans/guide_import_review.md](plans/guide_import_review.md) for
-review.  Fix spelling and obvious typos, and list those fixes too.
+issue in a plan in `doc/plans/` for review, as in
+[completed/guide_import_review.md](plans/completed/guide_import_review.md).
+Fix spelling and obvious typos, and list those fixes too.
 
 
 ## Checking your work
