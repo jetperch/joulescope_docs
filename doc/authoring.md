@@ -37,6 +37,7 @@ source/
 │   ├── datasheet_format.md   # the datasheet YAML format
 │   └── js320/ js220/ js220plus/ js110/    # one directory per product
 ├── low_power/                # low-power design articles (design, budget, measure, optimize)
+├── newsletter/               # one page per issue, named by send date
 ├── theory/                   # measurement concepts shared by all instruments
 │   ├── index.md
 │   ├── bandwidth.md          # one page per topic
@@ -163,6 +164,50 @@ Replace old documentation URLs:
 | `jls.readthedocs.io` | `` {doc}`/software/jls/index` `` |
 
 Other external URLs stay as they are.
+
+
+## Newsletter
+
+Each issue of the Joulescope newsletter is one page,
+`source/newsletter/YYYY-MM-DD.md`, named by the date it was sent and
+published at `/en/newsletter/YYYY-MM-DD.html`.  The date always includes the
+day, so two issues in one month need no special case.  The name is a
+permanent URL: fix it when the issue is merged, even if the email goes out a
+day later.
+
+```markdown
+---
+description: >-
+  The Joulescope newsletter of October 28, 2026: Joulescope UI 1.7.7, the
+  new documentation site, a price update, and more!
+---
+
+# Joulescope Newsletter: Oct 2026
+
+*Sent by email on October 28, 2026.*
+```
+
+* Add the issue at the top of the toctree in `newsletter/index.md`, as
+  `YYYY-MM-DD: Title <YYYY-MM-DD>`.
+* Images go in `newsletter/media/`, named `newsletter_YYYY-MM-DD_N.ext`.
+  Animated GIFs are fine here, because issues are not built into the PDFs.
+  For a video, link a thumbnail image to the video.
+* An image narrower than the text uses the `{image}` directive with
+  `:width:`; see the 2020-11-25 issue.
+* An issue stays as it was sent.  Do not update its prices, versions or
+  advice.  Do fix a link that has died: point it at the same content
+  elsewhere, such as a permanent GitHub link.
+* Link to the destination itself, without tracking parameters.  Never
+  publish a link to an email service's redirect or web-copy address: those
+  stop working when the account does.  `tests/test_newsletter.py` checks
+  these rules.
+
+The issues from 2019 to 2026 were imported once from their hosted web
+copies with `scripts/newsletter_import.py`, then edited by hand: alt text,
+summaries, and the two links listed in
+[plans/newsletter_links.md](plans/newsletter_links.md).  The script
+overwrites the page it imports, so do not run it on an issue that is already
+here.
 
 
 ## Supported platforms

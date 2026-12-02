@@ -25,10 +25,10 @@ build/site/en/  ──▶ S3 + CloudFront (ci.yml, every green push to main)
 build/pdf/en/    (LaTeX builder, same sources; merged into build/site/)
 ```
 
-The site has four top-level sections: Introduction, Getting Started,
-Products (`/en/products/<model>/`: each instrument's guide, datasheet and
-PDFs) and Software (`/en/software/`: the UI guide and the mounted
-projects).
+The main top-level sections are Introduction, Getting Started, Products
+(`/en/products/<model>/`: each instrument's guide, datasheet and PDFs) and
+Software (`/en/software/`: the UI guide and the mounted projects).  Theory,
+Low-power design and the Newsletter archive follow them.
 
 
 ## Decisions
@@ -130,6 +130,7 @@ them and a test compares every build with it.  The structure, decided
 | `/en/getting_started/<page>.html` | Getting Started |
 | `/en/theory/<topic>.html` | Theory pages common to all instruments |
 | `/en/low_power/<page>.html` | Low-power design articles, from the EOC 2020 talk; added 2026-11-28 |
+| `/en/newsletter/`, `/en/newsletter/<YYYY-MM-DD>.html` | Newsletter archive, one page per issue named by its send date; added 2026-12-02 |
 | `/en/products/<model>/` | Product page |
 | `/en/products/<model>/guide/<chapter>.html` | User's guide |
 | `/en/products/<model>/datasheet.html` | Datasheet |
@@ -153,6 +154,17 @@ them and a test compares every build with it.  The structure, decided
 * Names are lowercase with underscores, matching the repository and package
   names.  Pages end in `.html` (the Sphinx default, as on Read the Docs),
   and directory URLs serve `index.html`.
+
+### Newsletter archive
+
+The newsletter issues are pages of this site, so they share its search,
+analytics, Markdown copies and deploy, and joulescope.com gains nothing from
+hosting them elsewhere.  They were moved here from the email service's
+hosted copies on 2026-12-02; the plan is in the `erp` repository,
+`doc/plans/newsletter.md`.  Issues are historical: they are in the search
+index and in `llms.txt` like any page, and each states the date it was sent.
+They are not part of any PDF.  Conventions:
+[authoring.md](authoring.md), "Newsletter".
 
 ### Indexes for agents
 

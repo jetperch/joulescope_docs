@@ -22,6 +22,9 @@ Documentation for Joulescope precision energy analyzers and their software.
 : How to design, budget, measure and optimize battery-powered and
   energy-efficient products.
 
+{doc}`newsletter/index`
+: Every issue of the Joulescope newsletter: releases, tips and news.
+
 {doc}`glossary`, {doc}`contact`, {doc}`disclaimers`
 : Terms, how to reach Jetperch, and the notices for these documents.
 
@@ -34,6 +37,7 @@ Products <products/index>
 Software <software/index>
 Theory <theory/index>
 Low-power design <low_power/index>
+Newsletter <newsletter/index>
 Glossary <glossary>
 Contact <contact>
 Disclaimers <disclaimers>
