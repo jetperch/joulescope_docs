@@ -23,6 +23,7 @@ from . import doxygen, mount
 TOOLS = BUILD / 'tools'
 ARCHIVE = BUILD / 'archive'
 ARCHIVE_ENV = 'JOULESCOPE_DOCS_ARCHIVE'
+CI_SITE = BUILD / 'ci'  # sites downloaded by "preview", one directory per CI run
 # Built per language, served once from the site root.
 ROOT_FILES = ['404.html', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']
 # / redirects to the English site; CloudFront redirects first (infra/).
@@ -242,6 +243,48 @@ def cmd_serve(args):
     http.server.ThreadingHTTPServer((args.host, args.port), handler).serve_forever()
 
 
+def _gh(*cmd, check=True):
+    """Run the GitHub CLI in this repository and return its output, or None on failure."""
+    print('+ gh ' + ' '.join(cmd), flush=True)
+    try:
+        r = subprocess.run(['gh', *cmd], capture_output=True, text=True)
+    except FileNotFoundError:
+        raise SystemExit('"preview" needs the GitHub CLI: https://cli.github.com/')
+    if r.returncode and check:
+        raise SystemExit(r.stderr.strip() or f'gh failed with exit code {r.returncode}')
+    return None if r.returncode else r.stdout
+
+
+def cmd_preview(args):
+    """Download the site CI built for a branch or run, then serve it.  See doc/build.md."""
+    run = args.run
+    if run is None:
+        branch = args.branch or subprocess.run(
+            ['git', '-C', ROOT, 'branch', '--show-current'],
+            capture_output=True, text=True).stdout.strip()
+        if not branch:
+            raise SystemExit('not on a branch: give --branch or --run')
+        runs = json.loads(_gh('run', 'list', '--workflow', 'ci', '--branch', branch,
+                              '--status', 'completed', '--limit', '1',
+                              '--json', 'databaseId,headSha,conclusion'))
+        if not runs:
+            raise SystemExit(f'no completed ci run for branch {branch}: push it, then wait '
+                             f'for CI')
+        run = runs[0]['databaseId']
+        print(f'{branch}: run {run}, commit {runs[0]["headSha"][:7]}, {runs[0]["conclusion"]}')
+    args.dir = CI_SITE / str(run)
+    if not args.dir.exists():  # a run's artifacts never change
+        tmp = CI_SITE / f'{run}.tmp'
+        shutil.rmtree(tmp, ignore_errors=True)
+        _gh('run', 'download', str(run), '--name', 'site', '--dir', str(tmp))
+        # CI merges the PDFs at deploy time, so do the same here.
+        if _gh('run', 'download', str(run), '--name', 'pdf', '--dir', str(tmp),
+               check=False) is None:
+            print('No pdf artifact for this run: PDF links will not work.')
+        tmp.rename(args.dir)
+    cmd_serve(args)
+
+
 def parser():
     p = argparse.ArgumentParser(prog='python -m joulescope_docs', description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
@@ -267,11 +310,19 @@ def parser():
                    help='First pip install the released package version for autodoc.')
     add('archive-list', cmd_archive_list, 'List the archives.toml entries.')
     add('urls', cmd_urls, 'Rewrite urls.txt from the built site.')
-    s = add('serve', cmd_serve, 'Serve the built site locally.')
-    s.add_argument('--port', type=int, default=8000)
-    s.add_argument('--host', default='localhost',
-                   help='Address to listen on.  Use 0.0.0.0 to serve to the LAN.')
-    s.add_argument('--dir', type=pathlib.Path, default=SITE)
+    def add_serve(name, fn, help_):
+        s = add(name, fn, help_)
+        s.add_argument('--port', type=int, default=8000)
+        s.add_argument('--host', default='localhost',
+                       help='Address to listen on.  Use 0.0.0.0 to serve to the LAN.')
+        return s
+
+    add_serve('serve', cmd_serve, 'Serve the built site locally.').add_argument(
+        '--dir', type=pathlib.Path, default=SITE)
+    s = add_serve('preview', cmd_preview, 'Download the site CI built, then serve it.')
+    g = s.add_mutually_exclusive_group()
+    g.add_argument('--branch', help='Branch whose latest CI run to use.  Default: current.')
+    g.add_argument('--run', type=int, help='CI run id, from the run page URL.')
     return p
 
 

@@ -341,7 +341,8 @@ Push or merge to `main`.  When `ci` passes, its `deploy` job syncs the site
 and the PDFs with `--delete`, then invalidates CloudFront.  The `archive`
 job first uploads any release archive in `archives.toml` that S3 lacks;
 published archives are never rebuilt, and the sync never deletes them.
-Pull requests and other branches build and test but never deploy.  Browsers
+Pull requests and other branches build and test but never deploy; to browse
+one first, see "Previewing before publishing" in [build.md](build.md).  Browsers
 cache pages for 5 minutes and archives for a day.
 
 

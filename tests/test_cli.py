@@ -3,6 +3,7 @@
 
 import argparse
 import importlib.util
+import json
 import pathlib
 
 import pytest
@@ -79,7 +80,8 @@ def test_conf_versions():
 
 def test_parser_commands():
     p = cli.parser()
-    for cmd in ['deps', 'doxygen-install', 'html', 'pdf', 'linkcheck', 'serve', 'urls']:
+    for cmd in ['deps', 'doxygen-install', 'html', 'pdf', 'linkcheck', 'serve', 'preview',
+                'urls']:
         assert p.parse_args([cmd]).command == cmd
     args = p.parse_args(['archive', 'jls', 'v0.19.1'])
     assert (args.project, args.tag, args.install) == ('jls', 'v0.19.1', False)
@@ -116,6 +118,82 @@ def test_serve_host():
     args = p.parse_args(['serve', '--host', '0.0.0.0', '--port', '8001'])
     assert (args.host, args.port) == ('0.0.0.0', 8001)
 
+
+
+class _Gh:
+    """Stand in for the GitHub CLI: one completed run, with or without a pdf artifact."""
+
+    def __init__(self, monkeypatch, tmp_path, runs=None, pdf=True):
+        self.calls = []
+        self.runs = [{'databaseId': 77, 'headSha': 'abcdef0123', 'conclusion': 'success'}] \
+            if runs is None else runs
+        self.pdf = pdf
+        self.served = []
+        monkeypatch.setattr(cli, 'CI_SITE', tmp_path / 'ci')
+        monkeypatch.setattr(cli.subprocess, 'run', self.run)
+        monkeypatch.setattr(cli, 'cmd_serve', lambda args: self.served.append(args.dir))
+
+    def run(self, cmd, **kwargs):
+        self.calls.append(cmd)
+        out, code = '', 0
+        if cmd[0] == 'git':
+            out = 'my_branch\n'
+        elif cmd[1:3] == ['run', 'list']:
+            out = json.dumps(self.runs)
+        elif cmd[1:3] == ['run', 'download']:
+            name = cmd[cmd.index('--name') + 1]
+            if name == 'pdf' and not self.pdf:
+                code = 1
+            else:
+                dst = pathlib.Path(cmd[cmd.index('--dir') + 1]) / 'en'
+                dst.mkdir(parents=True, exist_ok=True)
+                (dst / f'{name}.txt').write_text(name)
+        return argparse.Namespace(returncode=code, stdout=out, stderr='gh error')
+
+    def gh(self, verb):
+        return [c for c in self.calls if c[:3] == ['gh', 'run', verb]]
+
+
+def _preview(*argv):
+    args = cli.parser().parse_args(['preview', *argv])
+    args.fn(args)
+
+
+def test_preview_current_branch(monkeypatch, tmp_path, capsys):
+    gh = _Gh(monkeypatch, tmp_path)
+    _preview()
+    site = tmp_path / 'ci' / '77'
+    assert gh.served == [site]
+    assert (site / 'en' / 'site.txt').exists() and (site / 'en' / 'pdf.txt').exists()
+    assert gh.gh('list')[0][gh.gh('list')[0].index('--branch') + 1] == 'my_branch'
+    assert 'abcdef0' in capsys.readouterr().out
+
+
+def test_preview_run_is_downloaded_once(monkeypatch, tmp_path):
+    gh = _Gh(monkeypatch, tmp_path)
+    _preview('--run', '5')
+    _preview('--run', '5')
+    assert gh.served == [tmp_path / 'ci' / '5'] * 2
+    assert not gh.gh('list') and len(gh.gh('download')) == 2  # site and pdf, once
+
+
+def test_preview_without_pdf(monkeypatch, tmp_path, capsys):
+    gh = _Gh(monkeypatch, tmp_path, pdf=False)
+    _preview('--branch', 'other')
+    assert gh.served == [tmp_path / 'ci' / '77']
+    assert 'No pdf artifact' in capsys.readouterr().out
+
+
+def test_preview_no_run(monkeypatch, tmp_path):
+    gh = _Gh(monkeypatch, tmp_path, runs=[])
+    with pytest.raises(SystemExit, match='no completed ci run for branch other'):
+        _preview('--branch', 'other')
+    assert not gh.served
+
+
+def test_preview_branch_and_run_conflict():
+    with pytest.raises(SystemExit):
+        cli.parser().parse_args(['preview', '--branch', 'a', '--run', '1'])
 
 
 def test_archive_list(monkeypatch, capsys):

@@ -263,4 +263,6 @@ python -m joulescope_docs html          # strict: warnings are errors
 python -m joulescope_docs serve         # http://localhost:8000/
 ```
 
-The build must finish without warnings.
+The build must finish without warnings.  To browse the site CI built for a
+pushed branch instead, see "Previewing before publishing" in
+[build.md](build.md).

@@ -23,6 +23,9 @@ python -m joulescope_docs html
 python -m joulescope_docs serve     # http://localhost:8000/
 ```
 
+To browse the site CI built for a branch before merging it, run
+`python -m joulescope_docs preview`.  See [doc/build.md](doc/build.md).
+
 Documentation:
 
 * [doc/build.md](doc/build.md): setup and build commands

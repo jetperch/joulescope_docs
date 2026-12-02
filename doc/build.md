@@ -47,6 +47,9 @@ is faster but may not match unreleased sources.
 | `python -m pytest` | Tooling tests, plus site checks when `build/site/` exists |
 | `python -m joulescope_docs urls` | Rewrite `urls.txt` after adding pages (see `CLAUDE.md`) |
 
+`python -m joulescope_docs preview` serves the site that CI built; see
+[Previewing before publishing](#previewing-before-publishing).
+
 To preview changes to a project's documentation, mount another checkout:
 
 ```bash
@@ -56,6 +59,53 @@ python -m joulescope_docs html --source joulescope_driver=../joulescope_driver
 Each command prints the commands it runs.  `html` and `pdf` always rebuild
 from scratch (`sphinx-build -E`), so warnings in unchanged files are never
 hidden.
+
+
+## Previewing before publishing
+
+A push to `main` publishes, so review on a branch first.  There are two ways
+to browse a change, and neither needs AWS credentials.
+
+**Build locally.**  Fastest while writing:
+
+```bash
+python -m joulescope_docs html
+python -m joulescope_docs serve         # http://localhost:8000/
+```
+
+Add `pdf` before `serve` to include the PDFs.
+
+**Browse what CI built.**  Every push to any branch runs CI, which keeps the
+built site and PDFs as artifacts.  This is the exact site that a merge to
+`main` would deploy, with no local build:
+
+```bash
+git push -u origin my_branch            # then wait for CI to finish
+python -m joulescope_docs preview       # latest CI run of the current branch
+```
+
+| Command | Site served |
+|---|---|
+| `preview` | Latest completed CI run of the current branch |
+| `preview --branch NAME` | Latest completed CI run of that branch |
+| `preview --run ID` | One run; the id is the number in the run page's URL |
+
+`preview` needs the [GitHub CLI](https://cli.github.com/), signed in with
+`gh auth login`.  It prints the run id, commit and CI result, downloads the
+artifacts once into `build/ci/<run id>/`, and serves that directory like
+`serve`, with the same `--port` and `--host`.  Delete `build/ci/` to free the
+space.
+
+A run that failed after the HTML build still has a site to preview.  If it
+has no PDFs, the PDF links do not work.  GitHub deletes artifacts after 90
+days by default.
+
+To review from a phone or another computer, run either `serve` or `preview`
+with `--host 0.0.0.0` on a machine on the same network, and open the address
+it prints.
+
+Branches in this repository are public.  Keep unannounced news out of them
+until it is time to publish.
 
 
 ## Updating dependencies
