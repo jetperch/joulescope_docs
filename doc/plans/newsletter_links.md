@@ -13,6 +13,7 @@ what was changed and what a person should still check in a browser.
 |---|---|---|---|
 | 2019-10-10 | `pyjoulescope/blob/master/joulescope/driver.py` | `pyjoulescope/blob/main/joulescope/v0/driver.py` | The file moved in 2022 |
 | 2019-12-04 | `pyjoulescope_ui/blob/master/features_future.md` | The same file at commit `0b1fd1d` | The file was deleted in 2023 |
+| 2023-10-19, 2024-09-30, 2024-11-25 | Seven links to `www.ganssle.com` pages | Each page's last Internet Archive copy | The site was taken down in 2026 |
 
 Links through the email service's click tracker were replaced by their
 targets, and its tracking parameters were removed.  Links to other issues
@@ -35,8 +36,6 @@ Left as sent.  Decide whether to repoint any of them.
 
 These sites refuse automated requests, so the links may be fine:
 
-* `ganssle.com` (2023-10-19, 2024-09-30, 2024-11-25): every page redirected
-  to the site's home page during the check.
 * Kickstarter, BackerKit, DigiKey, ScienceDirect, ResearchGate, ACS, ACM,
   LinkedIn, Intel, The New Stack, DHL, `embeddeduse.com`, `haila.io`,
   `obtechconsulting.com`, `nscainc.com`, `adiuvoengineering.com`.
