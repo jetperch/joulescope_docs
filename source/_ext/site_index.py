@@ -203,6 +203,11 @@ def _title(env, doc):
     return env.titles[doc].astext() if doc in env.titles else doc
 
 
+def page_url(base_url, doc):
+    """The absolute URL of a page's HTML."""
+    return f'{base_url}{doc}.html'
+
+
 def _section(doc):
     """'products/js320' for a page in a product or project section, else None."""
     parts = doc.split('/')
@@ -241,7 +246,7 @@ def front_matter(app, doc, parent_of, git):
         software = config.site_index_software.get(section.split('/')[1])
         if software:
             result['software'] = software
-    result['url'] = f'{config.site_index_base_url}{doc}.html'
+    result['url'] = page_url(config.site_index_base_url, doc)
     files = [env.doc2path(doc)] + sorted(env.dependencies.get(doc, ()))
     dates = [x for x in (git.date(f) for f in files) if x]
     if dates:

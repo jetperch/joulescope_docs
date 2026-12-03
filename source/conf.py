@@ -45,6 +45,8 @@ if not _ARCHIVE:
     notfound_urls_prefix = '/en/'
     # sitemap.xml, robots.txt, llms.txt and the Markdown pages.
     extensions.append('site_index')
+    # <issue>.email.json and the permanent newsletter/media/ images.
+    extensions.append('newsletter_email')
 
 root_doc = 'index'
 source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}

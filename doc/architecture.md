@@ -131,6 +131,8 @@ them and a test compares every build with it.  The structure, decided
 | `/en/theory/<topic>.html` | Theory pages common to all instruments |
 | `/en/low_power/<page>.html` | Low-power design articles, from the EOC 2020 talk; added 2026-11-28 |
 | `/en/newsletter/`, `/en/newsletter/<YYYY-MM-DD>.html` | Newsletter archive, one page per issue named by its send date; added 2026-12-02 |
+| `/en/newsletter/<YYYY-MM-DD>.email.json` | The email body of an issue, for the system that sends it; added 2026-12-03 |
+| `/en/newsletter/media/<name>` | Newsletter images, published unchanged for the emails; added 2026-12-03 |
 | `/en/products/<model>/` | Product page |
 | `/en/products/<model>/guide/<chapter>.html` | User's guide |
 | `/en/products/<model>/datasheet.html` | Datasheet |
@@ -165,6 +167,41 @@ hosted copies on 2026-12-02; the plan is in the `erp` repository,
 index and in `llms.txt` like any page, and each states the date it was sent.
 They are not part of any PDF.  Conventions:
 [authoring.md](authoring.md), "Newsletter".
+
+One Markdown source gives both the web page and the email (added
+2026-12-03).  The ERP sends each issue and owns the envelope: layout,
+header, footer, unsubscribe link and tracking parameters.  It fetches the
+body from this site.  `source/_ext/newsletter_email.py` writes
+`/en/newsletter/<YYYY-MM-DD>.email.json` in the HTML build, from the
+rendered page, as a JSON object with these keys, in this order:
+
+| Key | Content |
+|---|---|
+| `id`, `date` | `YYYY-MM-DD`, the page name |
+| `subject` | The `subject` front matter, else the page title |
+| `preheader` | The `preheader` front matter, else the `description` after its first ": ", else empty |
+| `url` | The absolute URL of the web page |
+| `html` | The body as an HTML fragment, described below |
+| `text` | The plain-text alternative, made from `html` |
+
+* `html` has no title and no "Sent by email on" line, since the envelope has
+  its own header.  Headings start at `h2`.  It has no classes, ids, scripts
+  or heading anchors, and every link is absolute.  Code blocks are `<pre>`,
+  and an admonition is a `<div>` with an inline border.
+* Every image has `alt`, a `width` in pixels of at most 564 (the `:width:`
+  of an `{image}` directive, else the smaller of 564 and the width of the
+  file) and the inline style `max-width:100%;height:auto`.  An image that
+  links somewhere stays linked.
+* `text` separates blocks with blank lines, writes a link as `text (URL)`
+  and an image as `[alt text]`.
+* **Permanent image URLs.**  An email sits in an inbox for years, and
+  `_images/` is not a permanent URL.  So the build also publishes every file
+  of `source/newsletter/media/` unchanged at `/en/newsletter/media/<name>`,
+  as the datasheet YAML is, and `html` uses those URLs.  The web pages keep
+  using `_images/`.  `urls.txt` lists the media files and the JSON files.
+* An image from anywhere else, or one without alt text, fails the build.
+* The JSON files repeat the pages, so they are not in `sitemap.xml` or
+  `llms.txt`.
 
 ### Indexes for agents
 

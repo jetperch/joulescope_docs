@@ -7,6 +7,7 @@ import importlib.util
 import re
 
 import pytest
+import yaml
 
 from joulescope_docs import ROOT, SOURCE
 
@@ -39,7 +40,7 @@ def test_issue_page(path):
     text = path.read_text(encoding='utf-8')
     head, body = text[4:].split('\n---\n', 1)
     assert text.startswith('---\n') and 'description:' in head
-    description = ' '.join(head.split('>-', 1)[1].split())
+    description = ' '.join(yaml.safe_load(head)['description'].split())
     assert ni.long_date(path.stem) in description and len(description) <= 240
     lines = [line for line in body.splitlines() if line]
     assert lines[0].startswith('# ')

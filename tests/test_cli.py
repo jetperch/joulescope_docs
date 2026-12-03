@@ -212,11 +212,14 @@ def test_urls_list_pdfs():
 
 def test_published_urls(tmp_path):
     for name in ['index.html', 'a/b.html', 'a/b.md', 'pdf/x.pdf', '_static/s.css',
-                 '_images/i.html', 'archive/p/versions.json', 'searchindex.js', 'llms.txt']:
+                 '_images/i.html', 'archive/p/versions.json', 'searchindex.js', 'llms.txt',
+                 'a/media/i.png', 'en/newsletter/media/n.png',
+                 'en/newsletter/2026-10-28.email.json']:
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text('')
-    assert published_urls(tmp_path) == ['a/b.html', 'archive/p/versions.json', 'index.html',
-                                        'llms.txt', 'pdf/x.pdf']
+    assert published_urls(tmp_path) == [
+        'a/b.html', 'archive/p/versions.json', 'en/newsletter/2026-10-28.email.json',
+        'en/newsletter/media/n.png', 'index.html', 'llms.txt', 'pdf/x.pdf']
     path = tmp_path / 'urls.txt'
     path.write_text('# comment\n\nb.html\na.html\n')
     assert load_urls(path) == ['a.html', 'b.html']

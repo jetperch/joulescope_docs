@@ -48,13 +48,17 @@ ANCHORS = ROOT / 'anchors.txt'
 # Published files whose URLs are a commitment.  The .md copies mirror the
 # .html pages; _* directories hold theme assets and generated detail.
 _URL_SUFFIXES = {'.html', '.pdf', '.yaml', '.txt', '.xml', '.json', '.inv'}
+# Directories whose every file is a commitment: the images that sent
+# newsletter emails load (source/_ext/newsletter_email.py).
+_URL_DIRS = (f'{LANGUAGE}/newsletter/media/',)
 
 
 def published_urls(site):
     """The sorted URL paths in a built site that must stay stable (urls.txt)."""
-    return sorted(p.relative_to(site).as_posix() for p in site.rglob('*')
-                  if p.is_file() and p.suffix in _URL_SUFFIXES
-                  and not any(part.startswith('_') for part in p.relative_to(site).parts))
+    paths = (p.relative_to(site) for p in site.rglob('*') if p.is_file())
+    return sorted(p.as_posix() for p in paths
+                  if (p.suffix in _URL_SUFFIXES or p.as_posix().startswith(_URL_DIRS))
+                  and not any(part.startswith('_') for part in p.parts))
 
 
 def load_urls(path=None):

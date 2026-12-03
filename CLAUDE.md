@@ -53,6 +53,9 @@ What counts as a URL:
   section bundles `/en/products/<model>/llms-full.txt` and
   `/en/software/<project>/llms-full.txt`, `/sitemap.xml`, `/robots.txt`,
   `/en/objects.inv`.
+* `/en/newsletter/<YYYY-MM-DD>.email.json`, the email body of each
+  newsletter issue, and every file in `/en/newsletter/media/`, which sent
+  emails load their images from.
 * `/en/archive/<project>/versions.json`, which archived releases read at
   run time, and `/en/archive/<project>/<tag>/`, which is never rebuilt or
   deleted.

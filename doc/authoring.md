@@ -187,6 +187,31 @@ description: >-
 *Sent by email on October 28, 2026.*
 ```
 
+The build also publishes the issue's email body beside the page, as
+`/en/newsletter/YYYY-MM-DD.email.json`, and the ERP sends it
+([architecture.md](architecture.md), "Newsletter archive").  Two optional
+front matter keys apply to the email only:
+
+```markdown
+---
+description: >-
+  The Joulescope newsletter of October 28, 2026: Joulescope UI 1.7.7, the
+  new documentation site, a price update, and more!
+subject: "Joulescope UI 1.7.7 and the new documentation site"
+preheader: "Plus a price update, and using Joulescopes with LLMs."
+---
+```
+
+* `subject` is the email subject.  The default is the page title.
+* `preheader` is the preview text that inboxes show after the subject.  The
+  default is the description after its first ": ".
+* The email leaves out the title and the "Sent by email on" line, because
+  the ERP adds its own header.  The body must read well without them, so
+  open with a sentence of prose, not with something that refers to the
+  title.
+* Images in the email are at most 564 pixels wide.  Use only images from
+  `newsletter/media/`: any other image fails the build.
+
 * Add the issue at the top of the toctree in `newsletter/index.md`, as
   `YYYY-MM-DD: Title <YYYY-MM-DD>`.
 * Images go in `newsletter/media/`, named `newsletter_YYYY-MM-DD_N.ext`.
