@@ -32,7 +32,7 @@ tens of nanoamps to a few microamps and draw 1 mA or less when active.
 | | JS320 | JS220 |
 |---|---|---|
 | ADC | 24-bit delta-sigma, 18 effective bits | 16-bit SAR, 15 effective bits |
-| Internal digital path | 64-bit | 36-bit |
+| Internal digital path | 64-bit | 34-bit |
 | Analog anti-aliasing filter | 2nd order Bessel, linear phase | 6th order Butterworth |
 | Accuracy during current range changes (Enwavify™) | That of any enabled current range | That of the 10 A range |
 | On overflow | Tries the predicted current range first | Jumps to the maximum current range |

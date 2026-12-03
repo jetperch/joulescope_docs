@@ -46,7 +46,7 @@ instead; see {ref}`Filters and Frequency Response
 <js320-filters-and-frequency-response>`.
 
 The FPGA processes the samples with a 64-bit digital path, which quantizes
-current to 22 fA.  The JS220 has a 36-bit digital path.  The JS320's
+current to 22 fA.  The JS220 has a 34-bit digital path.  The JS320's
 quantization is far below what its analog path can resolve, so the digital
 processing does not limit the measurement accuracy.
 
