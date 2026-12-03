@@ -13,6 +13,11 @@ description: >-
 * - Revision
   - Date
   - Description
+* - 1.10
+  - 2026 Dec 3
+  - Added the Publish-Subscribe Architecture chapter, from the
+    pyjoulescope_ui repository: the design background, topics and
+    registration.
 * - 1.9
   - 2026 Nov 16
   - Added the Settings chapter: defaults and instances, the Settings widget,
