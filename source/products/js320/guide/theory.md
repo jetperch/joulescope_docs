@@ -29,6 +29,44 @@ convert the measured voltage into the measured current. Joulescopes are
 individually calibrated and tested in the factory to ensure that every
 Joulescope performs to specification.
 
+(js320-adc)=
+
+### Analog-to-digital conversion
+
+The JS320 digitizes with a 24-bit delta-sigma (ΔΣ) ADC that provides 18
+effective bits.  The JS220 uses a 16-bit successive-approximation (SAR) ADC
+with 15 effective bits.  In the JS320, the analog path limits the
+measurement performance, not the ADC quantization.
+
+A delta-sigma ADC oversamples the signal and then filters it digitally,
+with a sinc4 filter in the JS320.  The digital filter removes most of the
+content that would otherwise alias, so the JS320 does not need a sharp
+analog anti-aliasing filter.  It uses a gentle, linear phase analog filter
+instead; see {ref}`Filters and Frequency Response
+<js320-filters-and-frequency-response>`.
+
+The FPGA processes the samples with a 64-bit digital path, which quantizes
+current to 22 fA.  The JS220 has a 36-bit digital path.  The JS320's
+quantization is far below what its analog path can resolve, so the digital
+processing does not limit the measurement accuracy.
+
+(js320-offset-stability)=
+
+### Offset stability
+
+Many battery-powered products sleep at tens of nanoamps to a few microamps
+and draw 1 mA or less when active.  At these currents, the ammeter's offset
+error usually matters more than its gain error.  Gain error is a percentage
+of the reading, so it shrinks with the current.  Offset error is fixed.
+Offset matters most when the current is small compared with the active
+current range, called underranging.
+
+We designed the JS320 analog path from scratch for offset stability and
+low-current accuracy, using what we learned from the limited-edition JS220+
+to reduce leakage and improve long-term stability.  The JS320 offset is
+stable to about a nanoamp over a day, and the offset improves in every
+current range.  See {numref}`js320-specifications` for the values.
+
 ### Autoranging
 
 As the current changes, the ammeter selects the optimal shunt resistor value.
@@ -114,12 +152,17 @@ disturbances.
 
 ### Autoranging in each Joulescope model
 
+Enwavify™ technology is the Joulescope name for measuring through current
+range changes.  The JS220 introduced it, and the JS320 has the second
+generation, Enwavify v2.
+
 The JS110 (2019) has seven current ranges.  It does not measure through
 current range changes.  It is blind for approximately 5 µs during each range
 change, and it interpolates over the missing data.
 
 The JS220 (2022) has six current ranges.  It measures through range changes,
-but only with the accuracy of the 10 A range.  On overflow, the JS220 jumps
+but only with the accuracy of the 10 A range, which it uses for about 10 µs
+at each range change.  On overflow, the JS220 jumps
 directly to the maximum current range, 10 A by default, then settles back
 down to the appropriate range.  All samples during the transition have the
 accuracy of the maximum current range, and the large range jump produces a
