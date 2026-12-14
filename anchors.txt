@@ -31,3 +31,10 @@ en/software/joulescope_ui/settings.html#ui-settings-colors
 
 # Windows USB driver reset, cited in support replies and the forum, 2026-11-18
 en/software/joulescope_ui/troubleshooting.html#ui-troubleshooting-windows-usb-driver
+
+# Support replies and the automated ticket triage (joulescope_agent), 2026-12-14
+en/software/host_configuration/windows.html#host-config-windows-power
+en/software/host_configuration/windows.html#power-settings
+en/software/host_configuration/windows.html#host-config-windows-background
+en/software/host_configuration/windows.html#host-config-windows-compatibility
+en/software/host_configuration/windows.html#host-config-windows-memory-compression

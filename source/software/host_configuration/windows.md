@@ -145,6 +145,30 @@ BIOS from the computer manufacturer.
   **High performance**.
 
 
+(host-config-windows-compatibility)=
+
+## Compatibility mode
+
+Windows compatibility mode makes a program behave as if it ran on an older
+version of Windows.  The Joulescope UI does not need it, and it can make
+the UI slow.  Windows sometimes turns it on after the compatibility
+troubleshooter runs.
+
+1. In File Explorer, open the Joulescope UI folder.  For a per-user
+   install, type `%LOCALAPPDATA%\Programs\Joulescope` in the address bar.
+   For an install for all users, open `C:\Program Files\Joulescope`.
+2. Right-click `joulescope.exe` and select **Properties** →
+   **Compatibility**.
+3. Clear every box, including **Run this program in compatibility mode
+   for**.
+4. Select **Change settings for all users**, clear every box there too,
+   and select **OK**.
+5. Select **OK**, then restart the Joulescope UI.
+
+If the Joulescope UI is running, you can also find the file from Task
+Manager: right-click the Joulescope UI and select **Open file location**.
+
+
 (host-config-windows-memory-compression)=
 
 ## Memory compression
