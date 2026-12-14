@@ -14,6 +14,16 @@ total analog bandwidth down to 377 kHz:
 
 ![Analog filter frequency response](media/js320_image35.png)
 
+The JS220 uses a 6th order Butterworth filter instead.  A Butterworth
+filter has a flat passband and a sharp cutoff, but it overshoots on fast
+current steps.  Overshoot makes a measured peak higher than the real
+current, which complicates sizing a power supply from the measurement.  The
+Bessel filter trades a more gradual frequency response for greatly reduced
+overshoot, so the peaks you measure with the JS320 better represent the
+real signal.  The JS320 can use this gentler analog filter because its
+delta-sigma ADC filters digitally; see {ref}`Analog-to-digital conversion
+<js320-adc>`.
+
 (js320-downsampling)=
 
 ## Downsampling

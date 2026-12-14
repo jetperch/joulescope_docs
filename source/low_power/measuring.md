@@ -101,6 +101,13 @@ Oscilloscope
   resolution, which is not enough to measure from microamps to amps.  They
   show the active modes well, and the sleep current poorly.
 
+Current clamps
+: A clamp measures the magnetic field around a wire, so it adds no burden
+  voltage.  DC clamps usually use a Hall effect sensor, and AC clamps
+  usually use a coil.  Whether the clamp connects to a multimeter or to an
+  oscilloscope, its practical resolution is about 1 mA, which is too coarse
+  for sleep currents.
+
 Bench multimeters with waveform capture
 : These combine a high-resolution multimeter with oscilloscope-like
   capture.  They still have the multimeter's burden voltage, which limits the
@@ -112,6 +119,11 @@ Source measure units (SMUs)
   no burden voltage in series with the product.  Check its dynamic response:
   how quickly it holds the voltage when the load current steps.
 
+Electrometers and picoammeters
+: These measure very small currents with active feedback ammeters, which
+  have a much lower burden voltage and input bias current than a shunt.
+  They suit static measurements of very small currents, at a high price.
+
 Dedicated power analyzers
 : High-end, dedicated equipment works well, at a high price.
 
@@ -122,6 +134,65 @@ Joulescope
   from nanoamps to amps.  It connects to a computer by USB to record and
   explore waveforms.  For the specifications of each instrument, see
   {doc}`/products/index`.
+
+
+(low-power-measuring-multimeter-example)=
+
+### Example: the error of a multimeter measurement
+
+Consider a wireless sensor powered at 3.3 V.  Once per hour, it wakes,
+takes a measurement, reports it over the radio, and goes back to sleep.
+You measure the time in each mode with an oscilloscope or a logic analyzer.
+Then you hold the product in each mode and read the current with a handheld
+multimeter:
+
+| Mode | Current | Time per hour | Energy per hour |
+|---|---:|---:|---:|
+| Radio | 200 mA | 0.05 s | 33.0 mJ |
+| Active | 50 mA | 0.10 s | 16.5 mJ |
+| Sleep | 1 µA | 3599.85 s | 11.9 mJ |
+| **Total** | | | **61.4 mJ** |
+
+Each energy is 3.3 V times the current times the time.  Sleep accounts for
+19.4% of the total.
+
+How good are these numbers?  The users manual of the
+[Fluke 87V](https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v),
+a popular handheld multimeter, gives these DC current specifications:
+
+| Range | Resolution | Accuracy | Burden voltage (typical) |
+|---|---|---|---|
+| 600 µA | 0.1 µA | ±(0.2% + 4) | 100 µV/µA |
+| 6000 µA | 1 µA | ±(0.2% + 2) | 100 µV/µA |
+| 60 mA | 0.01 mA | ±(0.2% + 4) | 1.8 mV/mA |
+| 400 mA | 0.1 mA | ±(0.2% + 2) | 1.8 mV/mA |
+| 6 A | 0.001 A | ±(0.2% + 4) | 0.03 V/A |
+| 10 A | 0.01 A | ±(0.2% + 2) | 0.03 V/A |
+
+The accuracy is a percentage of the reading plus a number of counts, where
+one count is the resolution of the range.
+
+Burden voltage
+: The radio current needs the 400 mA range, which drops
+  1.8 mV/mA × 200 mA = 360 mV.  The product receives 2.94 V instead of
+  3.3 V.  It may brown out.  If it has a switching regulator, it draws more
+  current at the lower voltage, so the reading is higher than the current in
+  normal use.  A smaller current does not always mean a smaller burden
+  voltage, because each range has its own shunt: a full-scale reading on
+  the 6000 µA range drops 0.6 V.
+
+Resolution
+: The sleep current needs the 600 µA range, where the accuracy is
+  ±(0.2% × 1 µA + 4 × 0.1 µA) = ±0.402 µA, or 40% of the 1 µA reading.
+  Because sleep is 19.4% of the energy, this one reading can put the total
+  off by 7.8%.
+
+You must also watch the burden voltage and the range for every reading, and
+repeat every reading after each change that affects power.  When a
+measurement takes this much effort, it gets made less often, and problems
+surface late in the design.  An instrument that records current and voltage
+continuously, over the whole dynamic range, removes these steps: see
+{ref}`low-power-measuring-setup`.
 
 
 (low-power-measuring-bandwidth)=

@@ -1,6 +1,6 @@
 ---
-revision: "1.9"
-date: 2026-11-16
+revision: "1.10"
+date: 2026-12-03
 description: >-
   The user's guide for the Joulescope UI, the desktop application for
   Windows, macOS and Linux that displays, records and analyzes Joulescope
@@ -13,9 +13,9 @@ description: >-
 
 ![Joulescope logo](media/ui_image3.png)
 
-Revision 1.9
+Revision 1.10
 
-Last revised 2026 Nov 16
+Last revised 2026 Dec 3
 
 ![Joulescope UI Multimeter view](media/ui_image4.png)
 
@@ -36,6 +36,7 @@ widgets/index
 graphics
 i18n
 source_code
+pubsub
 plugins
 settings
 troubleshooting
