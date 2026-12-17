@@ -32,6 +32,13 @@ _SENT = re.compile(r'Sent by email on [^.]+\.')
 _WIDTH = re.compile(r'(?:^|;)\s*width:\s*(\d+)px', re.I)
 _HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']
 _ADMONITION_STYLE = 'border:1px solid #999999;padding:0 12px;margin:16px 0'
+# Section titles: the Joulescope navy and teal.  Mail clients need inline styles.
+_HEADING_STYLE = {
+    'h2': ('background-color:#001435;color:#ffffff;font-size:22px;line-height:1.3;'
+           'margin:32px 0 16px 0;padding:10px 14px;border-left:8px solid #08829f'),
+    'h3': ('color:#001435;font-size:18px;line-height:1.3;margin:24px 0 8px 0;'
+           'padding-bottom:4px;border-bottom:1px solid #cccccc'),
+}
 _CAPTION_STYLE = 'margin:-8px 0 16px 0;font-size:14px;color:#666666;text-align:center'
 # The attributes an email needs.  Classes, ids and titles are dropped.
 _KEEP = {'a': {'href'}, 'td': {'colspan', 'rowspan'}, 'th': {'colspan', 'rowspan'},
@@ -142,6 +149,9 @@ def fragment(body, page_url, images_url, media_url, natural_width):
             block.wrap(soup.new_tag('p'))
     for tag in admonitions:
         tag['style'] = _ADMONITION_STYLE
+    for name, style in _HEADING_STYLE.items():
+        for tag in soup.find_all(name):
+            tag['style'] = style
     for li in soup.find_all('li'):  # mail clients space the paragraphs of a list
         paragraphs = li.find_all('p', recursive=False)
         if len(paragraphs) == 1:

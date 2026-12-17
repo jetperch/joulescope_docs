@@ -115,9 +115,18 @@ def test_fragment_rejects_images_an_email_cannot_keep(body, message):
 
 
 def test_fragment_headings_start_at_h2():
-    html = _fragment('<h1>Title</h1><h3>A</h3><h4>B</h4>')
-    assert html == '<h2>A</h2><h3>B</h3>\n'
-    assert _fragment('<h1>Title</h1><h1>A</h1><h2>B</h2>') == '<h2>A</h2><h3>B</h3>\n'
+    def plain(body):
+        return re.sub(r' style="[^"]*"', '', _fragment(body))
+
+    assert plain('<h1>Title</h1><h3>A</h3><h4>B</h4>') == '<h2>A</h2><h3>B</h3>\n'
+    assert plain('<h1>Title</h1><h1>A</h1><h2>B</h2>') == '<h2>A</h2><h3>B</h3>\n'
+
+
+def test_fragment_heading_styles():
+    soup = BeautifulSoup(_fragment('<h1>T</h1><h2>A</h2><h3>B</h3><h4>C</h4>'), 'html.parser')
+    assert 'background-color:#001435' in soup.h2['style']
+    assert 'color:#001435' in soup.h3['style']
+    assert 'style' not in soup.h4.attrs
 
 
 def test_fragment_tight_list_items():

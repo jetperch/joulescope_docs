@@ -211,6 +211,8 @@ preheader: "Plus a price update, and using Joulescopes with LLMs."
   title.
 * Images in the email are at most 564 pixels wide.  Use only images from
   `newsletter/media/`: any other image fails the build.
+* The email shows each `##` section title as a navy bar and each `###`
+  title with a rule under it, so keep to these two levels.
 * For an image caption or credit, follow the image with a paragraph that is
   all italic: `*Credit: ...*`.  The email centers it under the image.
 
