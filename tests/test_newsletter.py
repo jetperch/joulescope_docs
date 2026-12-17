@@ -3,6 +3,7 @@
 
 """The newsletter archive and its one-time import script.  See doc/authoring.md."""
 
+import calendar
 import importlib.util
 import re
 
@@ -59,10 +60,13 @@ def test_no_email_service_links():
 
 def test_index_lists_every_issue_newest_first():
     index = (NEWSLETTER / 'index.md').read_text(encoding='utf-8')
-    listed = re.findall(r'^(\d{4}-\d{2}-\d{2}): .* <(\d{4}-\d{2}-\d{2})>$', index, re.M)
-    assert all(a == b for a, b in listed)
-    dates = [a for a, _ in listed]
+    listed = re.findall(r'^(.*) <(\d{4}-\d{2}-\d{2})>$', index, re.M)
+    dates = [date for _, date in listed]
     assert dates == sorted((p.stem for p in ISSUES), reverse=True)
+    for title, date in listed:  # "Oct 2026", or "Oct 28, 2026" when a month has two
+        year, month, day = (int(x) for x in date.split('-'))
+        mon = calendar.month_abbr[month]
+        assert title in (f'{mon} {year}', f'{mon} {day}, {year}'), date
 
 
 def test_media_is_all_used():

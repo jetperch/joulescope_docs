@@ -213,7 +213,10 @@ preheader: "Plus a price update, and using Joulescopes with LLMs."
   `newsletter/media/`: any other image fails the build.
 
 * Add the issue at the top of the toctree in `newsletter/index.md`, as
-  `YYYY-MM-DD: Title <YYYY-MM-DD>`.
+  `Mon YYYY <YYYY-MM-DD>`, for example `Oct 2026 <2026-10-28>`: the
+  three-letter English month and the year of the send date.  The list shows
+  only this short form, whatever the issue's own title.  If two issues share
+  a month, add the day to both: `Oct 28, 2026`.
 * Images go in `newsletter/media/`, named `newsletter_YYYY-MM-DD_N.ext`.
   Animated GIFs are fine here, because issues are not built into the PDFs.
   For a video, link a thumbnail image to the video.
