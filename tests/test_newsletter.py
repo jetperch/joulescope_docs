@@ -69,9 +69,14 @@ def test_index_lists_every_issue_newest_first():
         assert title in (f'{mon} {year}', f'{mon} {day}, {year}'), date
 
 
+SHARED_MEDIA = {'joulescope_logo.png'}  # the sender puts these in every email
+
+
 def test_media_is_all_used():
     text = ''.join(p.read_text(encoding='utf-8') for p in ISSUES)
-    unused = [p.name for p in (NEWSLETTER / 'media').iterdir() if p.name not in text]
+    unused = [p.name for p in (NEWSLETTER / 'media').iterdir()
+              if p.name not in text and p.name not in SHARED_MEDIA]
+    assert all((NEWSLETTER / 'media' / name).is_file() for name in SHARED_MEDIA)
     assert not unused
 
 
