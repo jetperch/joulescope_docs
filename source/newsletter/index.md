@@ -18,6 +18,7 @@ the rest of this documentation and <https://www.joulescope.com>.
 ```{toctree}
 :maxdepth: 1
 
+Dec 2026 <2026-12-17>
 Oct 2026 <2026-10-28>
 Aug 2026 <2026-08-06>
 Jun 2026 <2026-06-23>
