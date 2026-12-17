@@ -32,6 +32,7 @@ _SENT = re.compile(r'Sent by email on [^.]+\.')
 _WIDTH = re.compile(r'(?:^|;)\s*width:\s*(\d+)px', re.I)
 _HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']
 _ADMONITION_STYLE = 'border:1px solid #999999;padding:0 12px;margin:16px 0'
+_CAPTION_STYLE = 'margin:-8px 0 16px 0;font-size:14px;color:#666666;text-align:center'
 # The attributes an email needs.  Classes, ids and titles are dropped.
 _KEEP = {'a': {'href'}, 'td': {'colspan', 'rowspan'}, 'th': {'colspan', 'rowspan'},
          'ol': {'start'}}
@@ -49,6 +50,12 @@ def _replace_with_children(tag, name, soup):
     new.extend(list(tag.contents))
     tag.replace_with(new)
     return new
+
+
+def _only_child(tag, name):
+    """True when tag holds one element, named name, and no text of its own."""
+    children = [c for c in tag.contents if getattr(c, 'name', None) or str(c).strip()]
+    return len(children) == 1 and getattr(children[0], 'name', None) == name
 
 
 def fragment(body, page_url, images_url, media_url, natural_width):
@@ -135,6 +142,15 @@ def fragment(body, page_url, images_url, media_url, natural_width):
             block.wrap(soup.new_tag('p'))
     for tag in admonitions:
         tag['style'] = _ADMONITION_STYLE
+    for li in soup.find_all('li'):  # mail clients space the paragraphs of a list
+        paragraphs = li.find_all('p', recursive=False)
+        if len(paragraphs) == 1:
+            paragraphs[0].unwrap()
+    for p in soup.find_all('p'):  # an all-italic paragraph after an image is its caption
+        prev = p.find_previous_sibling(True)
+        if _only_child(p, 'em') and prev is not None and prev.name == 'p' and (
+                _only_child(prev, 'img') or _only_child(prev, 'a') and prev.a.find('img')):
+            p['style'] = _CAPTION_STYLE
     return re.sub(r'\n{2,}', '\n', str(soup)).strip() + '\n'
 
 

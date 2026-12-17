@@ -211,6 +211,8 @@ preheader: "Plus a price update, and using Joulescopes with LLMs."
   title.
 * Images in the email are at most 564 pixels wide.  Use only images from
   `newsletter/media/`: any other image fails the build.
+* For an image caption or credit, follow the image with a paragraph that is
+  all italic: `*Credit: ...*`.  The email centers it under the image.
 
 * Add the issue at the top of the toctree in `newsletter/index.md`, as
   `Mon YYYY <YYYY-MM-DD>`, for example `Oct 2026 <2026-10-28>`: the

@@ -120,6 +120,24 @@ def test_fragment_headings_start_at_h2():
     assert _fragment('<h1>Title</h1><h1>A</h1><h2>B</h2>') == '<h2>A</h2><h3>B</h3>\n'
 
 
+def test_fragment_tight_list_items():
+    assert _fragment('<ul><li><p>A</p></li><li><p>B</p><p>C</p></li></ul>') == \
+        '<ul><li>A</li><li><p>B</p><p>C</p></li></ul>\n'
+    assert _fragment('<ul><li><p>A</p><ul><li><p>B</p></li></ul></li></ul>') == \
+        '<ul><li>A<ul><li>B</li></ul></li></ul>\n'
+
+
+def test_fragment_image_caption():
+    img = '<p><img alt="A wide image" src="../_images/wide.png" /></p>'
+    soup = BeautifulSoup(_fragment(img + '<p><em>Credit: me</em></p><p><em>Aside</em></p>'),
+                         'html.parser')
+    caption, aside = soup.find_all('p')[1:]
+    assert 'text-align:center' in caption['style'] and caption.em.get_text() == 'Credit: me'
+    assert 'style' not in aside.attrs
+    soup = BeautifulSoup(_fragment(img + '<p><em>Mostly</em> italic</p>'), 'html.parser')
+    assert 'style' not in soup.find_all('p')[1].attrs
+
+
 def test_fragment_keeps_a_first_paragraph_that_is_not_the_sent_line():
     assert _fragment('<h1>T</h1><p>Sent by email, with love.</p>') == \
         '<p>Sent by email, with love.</p>\n'
