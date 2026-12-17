@@ -69,7 +69,7 @@ def test_index_lists_every_issue_newest_first():
         assert title in (f'{mon} {year}', f'{mon} {day}, {year}'), date
 
 
-SHARED_MEDIA = {'joulescope_logo.png'}  # the sender puts these in every email
+SHARED_MEDIA = {'joulescope_logo.png', 'joulescope_logo_dark.png'}  # the sender puts these in every email
 
 
 def test_media_is_all_used():
