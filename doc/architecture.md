@@ -168,6 +168,11 @@ index and in `llms.txt` like any page, and each states the date it was sent.
 They are not part of any PDF.  Conventions:
 [authoring.md](authoring.md), "Newsletter".
 
+The December 2026 issue was published as `2026-12-17` and renamed to
+`2026-12-18`, its send date, within the hour on 2026-12-17.  Nothing linked
+to it and no email had gone out, so the old URLs were removed without
+redirects.
+
 One Markdown source gives both the web page and the email (added
 2026-12-03).  The ERP sends each issue and owns the envelope: layout,
 header, footer, unsubscribe link and tracking parameters.  It fetches the

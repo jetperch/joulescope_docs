@@ -75,8 +75,8 @@ en/newsletter/2026-08-06.email.json
 en/newsletter/2026-08-06.html
 en/newsletter/2026-10-28.email.json
 en/newsletter/2026-10-28.html
-en/newsletter/2026-12-17.email.json
-en/newsletter/2026-12-17.html
+en/newsletter/2026-12-18.email.json
+en/newsletter/2026-12-18.html
 en/newsletter/index.html
 en/newsletter/media/newsletter_2019-06-11_1.jpg
 en/newsletter/media/newsletter_2019-07-26_1.png
@@ -163,11 +163,11 @@ en/newsletter/media/newsletter_2026-08-06_1.png
 en/newsletter/media/newsletter_2026-08-06_2.png
 en/newsletter/media/newsletter_2026-10-28_1.jpg
 en/newsletter/media/newsletter_2026-10-28_2.png
-en/newsletter/media/newsletter_2026-12-17_1.jpg
-en/newsletter/media/newsletter_2026-12-17_2.png
-en/newsletter/media/newsletter_2026-12-17_3.png
-en/newsletter/media/newsletter_2026-12-17_4.png
-en/newsletter/media/newsletter_2026-12-17_5.jpg
+en/newsletter/media/newsletter_2026-12-18_1.jpg
+en/newsletter/media/newsletter_2026-12-18_2.png
+en/newsletter/media/newsletter_2026-12-18_3.png
+en/newsletter/media/newsletter_2026-12-18_4.png
+en/newsletter/media/newsletter_2026-12-18_5.jpg
 en/objects.inv
 en/products/datasheet_format.html
 en/products/index.html
