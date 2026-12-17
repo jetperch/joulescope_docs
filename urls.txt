@@ -80,6 +80,7 @@ en/newsletter/2026-12-18.html
 en/newsletter/index.html
 en/newsletter/media/joulescope_logo.png
 en/newsletter/media/joulescope_logo_dark.png
+en/newsletter/media/joulescope_logo_plate.png
 en/newsletter/media/newsletter_2019-06-11_1.jpg
 en/newsletter/media/newsletter_2019-07-26_1.png
 en/newsletter/media/newsletter_2019-07-26_2.jpg

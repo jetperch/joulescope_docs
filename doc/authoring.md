@@ -213,10 +213,12 @@ preheader: "Plus a price update, and using Joulescopes with LLMs."
   `newsletter/media/`: any other image fails the build.
 * The email shows each `##` section title as a navy bar and each `###`
   title with a rule under it, so keep to these two levels.
-* The ERP adds the header: `newsletter/media/joulescope_logo_dark.png`, the
-  logo with white text, on a navy band, then the month and year of the
-  issue.  No page uses the logos in `newsletter/media/`, but sent emails load
-  them, so never rename or remove them.
+* The ERP adds the header: `newsletter/media/joulescope_logo_plate.png` and
+  the month and year of the issue.  The logo sits on a white rounded plate,
+  which does not show on the white email and keeps the logo readable when a
+  mail client darkens the email.  No page uses the logos in
+  `newsletter/media/`, but sent emails load them, so never rename or remove
+  them.
 * For an image caption or credit, follow the image with a paragraph that is
   all italic: `*Credit: ...*`.  The email centers it under the image.
 
