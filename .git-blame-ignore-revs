@@ -1,0 +1,5 @@
+# Commits that only reformat pages.  "git blame" skips them, and so do the
+# page dates of the site: see doc/architecture.md, "Page dates".
+
+# Added created front matter to the guides converted from Word.
+49fe2a1d3e980351e38c32f5ca8274531ed2e950
