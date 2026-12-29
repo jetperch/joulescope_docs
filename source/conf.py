@@ -38,7 +38,12 @@ extensions = [
     'myst_parser',
     'breathe',
     'datasheet',
+    # Equations are SVG images built here, so pages need no script to show
+    # them.  See doc/architecture.md, "Equations".
+    'equations',
 ]
+imgmath_image_format = 'svg'
+imgmath_use_preview = True  # baseline depth, to align inline equations
 if not _ARCHIVE:
     # 404.html for CloudFront, with absolute links (source/404.md).
     extensions.append('notfound.extension')

@@ -13,10 +13,13 @@ System packages (Ubuntu):
 sudo apt install libusb-1.0-0-dev libudev-dev doxygen \
     texlive-xetex texlive-latex-recommended texlive-latex-extra \
     texlive-fonts-recommended tex-gyre fonts-freefont-otf fonts-dejavu \
-    fonts-noto-cjk latexmk librsvg2-bin poppler-utils
+    fonts-noto-cjk latexmk librsvg2-bin poppler-utils \
+    preview-latex-style dvisvgm
 ```
 
-The TeX packages, fonts and `librsvg2-bin` are only needed for PDFs.  CI uses
+The HTML build renders equations with `latex` and `dvisvgm`, so it needs
+`texlive-latex-extra`, `preview-latex-style` and `dvisvgm`.  The other TeX
+packages, the fonts and `librsvg2-bin` are only needed for PDFs.  CI uses
 a pinned Doxygen release instead of the apt package: on Linux x86_64, run
 `python -m joulescope_docs doxygen-install`.  Set `DOXYGEN` to use another
 binary.

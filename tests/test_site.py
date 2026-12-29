@@ -4,6 +4,7 @@
 """Checks on the built site.  Run "python -m joulescope_docs html" first."""
 
 import json
+import re
 
 import pytest
 
@@ -31,6 +32,24 @@ def test_project_pages_keep_their_paths(name):
     assert docs
     missing = [str(d) for d in docs if not (EN / 'software' / name / f'{d}.html').exists()]
     assert not missing
+
+
+@_needs_site
+def test_equations_are_images():
+    """Equations need no script: SVG images with LaTeX alt text, and their
+    symbols in the search index.  See doc/architecture.md, "Equations"."""
+    html = (EN / 'low_power' / 'energy_budget.html').read_text()
+    assert 'mathjax' not in html.lower()
+    images = re.findall(r'<img [^>]*_images/math/[^>]*>', html)
+    assert len(images) == 3
+    for image in images:
+        assert re.search(r'\.svg" width="[0-9.]+" height="[0-9.]+" alt="[^"]+"', image)
+        name = re.search(r'math/([0-9a-f]+\.svg)', image).group(1)
+        assert (EN / '_images' / 'math' / name).read_text().startswith('<?xml')
+    terms, docnames = _searchindex()['terms'], _searchindex()['docnames']
+    for word in ('t_life', 'tlife'):
+        docs = terms[word] if isinstance(terms[word], list) else [terms[word]]
+        assert [docnames[d] for d in docs] == ['low_power/energy_budget']
 
 
 @_needs_site

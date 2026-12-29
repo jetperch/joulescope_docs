@@ -208,6 +208,34 @@ rendered page, as a JSON object with these keys, in this order:
 * The JSON files repeat the pages, so they are not in `sitemap.xml` or
   `llms.txt`.
 
+### Equations
+
+Decision of 2026-12-29: equations are SVG images built with the site, not
+typeset in the browser.  The site used MathJax from a CDN until then, which
+showed raw LaTeX to every reader without JavaScript or without access to
+the CDN: text browsers, reader modes, saved pages, and the feed readers and
+email clients that a feed of this site's articles must reach.
+
+* `sphinx.ext.imgmath` runs `latex` and `dvisvgm` in the HTML build and
+  writes `/en/_images/math/<hash>.svg`, with glyphs as paths.  The hash is
+  of the LaTeX source, so an edited equation gets a new file.  Like the rest
+  of `_images/`, these are not permanent URLs.
+* The alt text of each image is its LaTeX source, for screen readers, text
+  browsers and search engines.
+* `source/_ext/equations.py` adds the `width` and `height` of each image, so
+  the page does not move when it loads, and `_static/equations.css` inverts
+  the images in the dark theme.
+* Site search: Sphinx already indexes the LaTeX source of each equation,
+  but it splits `t_{LIFE}` into `t_` and `LIFE`.  `equations.py` adds each
+  subscripted symbol to the page's `<meta name="keywords">`, which the
+  search index reads, as `t_LIFE` and `tLIFE`.  The browser's find-in-page
+  cannot see inside an image, so the prose names every symbol.
+* The Markdown pages keep the LaTeX source in `$$` blocks, and the PDFs
+  typeset it directly.
+* Archive builds use the same configuration, so an archived release with
+  equations needs the same packages; CI's `archive` job installs them.
+
+
 ### Indexes for agents
 
 `source/_ext/site_index.py` publishes, for search engines and LLM agents:

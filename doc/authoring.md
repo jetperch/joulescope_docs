@@ -304,7 +304,12 @@ values into Markdown tables.
 ## Equations, subscripts and warnings
 
 * Equations use the math directive.  pandoc writes ```` ``` math ````; change
-  it to ```` ```{math} ````.
+  it to ```` ```{math} ````.  The site shows each equation as an SVG image
+  whose alt text is the LaTeX source, so write LaTeX that reads well as
+  text: `t_{LIFE}`, not a macro.  Name every symbol in the sentence before
+  or after the equation; that prose is what readers search for.  Subscripted
+  symbols are also searchable, as `t_life` and `tlife`.  See
+  [architecture.md](architecture.md), "Equations".
 * Subscripts use the `{sub}` role: ``V{sub}`MEASURED` `` (pandoc writes
   `V_(MEASURED)`).  Unicode subscript digits such as R₁ are fine.
 * The Word guides show warnings as a one-row table with a ⚠️ cell.  Use an

@@ -32,11 +32,24 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
           cache-dependency-path: requirements.txt
+      # LaTeX and dvisvgm render the equations to SVG (doc/architecture.md,
+      # "Equations").  Keep the downloaded .deb files, as the pdf job does.
+      - uses: actions/cache@v6
+        with:
+          path: ~/apt-archives
+          key: apt-html-${{ hashFiles('.github/workflows/ci.yml') }}
+          restore-keys: apt-html-
       - name: Install system packages
         run: |
           sudo rm -f /var/lib/man-db/auto-update  # skip the slow man page reindex
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libusb-1.0-0-dev libudev-dev
+          mkdir -p ~/apt-archives/partial
+          sudo apt-get install -y --no-install-recommends \
+              -o Dir::Cache::Archives="$HOME/apt-archives" -o Acquire::Retries=3 \
+              libusb-1.0-0-dev libudev-dev \
+              texlive-latex-extra preview-latex-style dvisvgm
+          sudo rm -rf ~/apt-archives/partial ~/apt-archives/lock
+          sudo chown -R "$USER" ~/apt-archives
       - name: Install Python packages
         run: |
           python -m pip install -r requirements.txt
@@ -138,6 +151,9 @@ jobs:
       - name: Install
         if: steps.missing.outputs.list != ''
         run: |
+          sudo apt-get update  # equations, as in the html job
+          sudo apt-get install -y --no-install-recommends \
+              texlive-latex-extra preview-latex-style dvisvgm
           python -m pip install -r requirements.txt
           python -m joulescope_docs doxygen-install
       - name: Build and upload
