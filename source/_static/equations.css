@@ -8,3 +8,10 @@ html[data-theme="dark"] .bd-content img.math:not(.only-dark, .dark-light) {
   filter: invert(1);
   background-color: transparent;
 }
+
+/* The theme lays out div.math for MathJax, as a reversed flex row, which
+   puts an image at the right edge.  Center it. */
+.bd-content div.math > p {
+  flex-grow: 1;
+  text-align: center;
+}
