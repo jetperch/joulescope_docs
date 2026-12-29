@@ -1,4 +1,5 @@
 ---
+created: 2019-03-01
 description: >-
   The JS110 electrical isolation between USB and the IN/OUT sensor: the ±48
   V rating and the isolation components.

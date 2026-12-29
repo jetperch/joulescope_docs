@@ -236,6 +236,36 @@ email clients that a feed of this site's articles must reach.
   equations needs the same packages; CI's `archive` job installs them.
 
 
+### Page dates
+
+Decision of 2026-12-29: every page shows when it was published and last
+updated, under the article.  The same dates are the `created` and
+`last_updated` front matter of the Markdown copy, `<lastmod>` in
+`sitemap.xml`, and the `article:published_time` and `article:modified_time`
+meta tags.  `source/_ext/site_index.py`, `page_dates`, finds them:
+
+* **Updated** is the newest commit of the page source and the files it
+  includes, such as the datasheet YAML.  Autodoc pages count only their
+  `.rst`, so a page of a mounted project also names the documented package
+  and version.
+* **Published** is the `created` front matter of the page, else the name of
+  a page named by its date (a newsletter issue), else the first commit of
+  the page source.  Renames are followed.  The mounted projects have their
+  own history, so their pages need no front matter.
+* The user's guides were converted from Word on 2026-10-25, so the first
+  commit of their pages is not when they were written.  Each converted page
+  has `created` from the guide's change log: the date of the revision that
+  added the chapter when the change log names it, else of the guide's first
+  revision.  A guide page also shows the guide and its revision, which the
+  change log explains.
+* A commit that only reformats pages, such as the one that added `created`,
+  must not make every page look updated.  List its hash in
+  `.git-blame-ignore-revs`; `page_dates` skips those commits, and so does
+  `git blame` on GitHub.
+* A newsletter issue shows no dates under the article: it states when it
+  was sent, and later corrections are not news.
+
+
 ### Indexes for agents
 
 `source/_ext/site_index.py` publishes, for search engines and LLM agents:
@@ -249,7 +279,7 @@ email clients that a feed of this site's articles must reach.
 * `/en/products/<model>/llms-full.txt` and `/en/software/<project>/llms-full.txt`:
   the same for one product or software section (added 2026-11-27).
 * `<meta name="description">` on every HTML page.
-* `/sitemap.xml` and `/robots.txt`.
+* `/sitemap.xml`, with the `<lastmod>` of each page, and `/robots.txt`.
 
 The raw MyST sources (`_sources/`) are not published: they contain
 unexpanded includes and directives that agents cannot follow.
@@ -265,9 +295,8 @@ site:
   and its revision, from the guide's `index.md` front matter), `product` and
   `product_status` (from `products/<model>/index.md`), `software` (the
   documented package and version, for mounted projects), `url` (the HTML
-  page) and `last_updated` (the newest commit date of the page source and
-  the files it includes, such as the datasheet YAML; autodoc pages count
-  only their `.rst`).  Values are JSON strings, which are valid YAML.
+  page), and `created` and `last_updated` (see "Page dates").  Values are
+  JSON strings, which are valid YAML.
 * **One description per page, from one source.**  The description is the
   `description` front matter of an owned page, else an entry in
   `site_index_descriptions` in `conf.py` for a mounted project page, else

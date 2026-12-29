@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   The Joulescope JS320 specifications: ratings, mechanical, operating
   conditions, current and voltage measurement, parasitic effects, the fuse

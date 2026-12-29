@@ -1,3 +1,7 @@
+---
+created: 2022-09-12
+---
+
 (js220-theory-of-operation)=
 
 # Theory of operation

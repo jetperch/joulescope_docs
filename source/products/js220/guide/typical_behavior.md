@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   Typical Joulescope JS220 behavior, such as autoranging through large
   current steps.

@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   The Joulescope JS320 in its carry case: the accessories, the front-panel
   connectors and how to connect a power source and target device.

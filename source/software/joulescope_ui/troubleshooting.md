@@ -1,4 +1,5 @@
 ---
+created: 2023-10-09
 description: >-
   Fix Joulescope UI problems: report issues, a Joulescope not detected on
   Windows, lost samples in long captures, virtual machines, network storage,

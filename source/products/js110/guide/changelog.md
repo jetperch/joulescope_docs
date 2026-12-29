@@ -1,4 +1,5 @@
 ---
+created: 2018-12-17
 description: >-
   The revision history of the Joulescope JS110 User's Guide.
 ---

@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   The Joulescope JS220 in its carry case: the accessories, the front-panel
   connectors and how to connect a power source and target device.

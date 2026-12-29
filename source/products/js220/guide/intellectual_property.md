@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   The patents and trademarks that cover the Joulescope JS220.
 ---

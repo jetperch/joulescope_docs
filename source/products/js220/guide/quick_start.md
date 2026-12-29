@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   Install the Joulescope UI, connect the Joulescope JS220, and make a first
   measurement.

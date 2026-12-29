@@ -93,6 +93,7 @@ site_index_root_url = BASE_URL
 html_copy_source = False
 html_title = 'Joulescope Documentation'
 html_static_path = ['_static']
+html_css_files = ['site.css']
 html_logo = '_static/icon_128x128.png'
 html_favicon = '_static/favicon.ico'
 # Fathom analytics: cookieless, so no consent banner.  See doc/architecture.md.
@@ -107,6 +108,7 @@ html_theme_options = {
                     'icon': 'fa-brands fa-github'}],
     'check_switcher': False,
     'show_version_warning_banner': True,
+    'article_footer_items': ['page-dates'],  # published and updated dates
     'footer_start': ['copyright'],
     'footer_end': [],
 }

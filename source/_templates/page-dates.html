@@ -1,0 +1,10 @@
+{# When the page was first published and last changed.
+   See doc/architecture.md, "Page dates". #}
+{% if page_dates %}
+<p class="page-dates">
+  {%- for label, iso, text in page_dates %}
+  {{ label }} {% if iso %}<time datetime="{{ iso }}">{{ text }}</time>{% else %}{{ text }}{% endif %}
+  {%- if not loop.last %} &middot;{% endif %}
+  {%- endfor %}
+</p>
+{% endif %}

@@ -1,4 +1,5 @@
 ---
+created: 2023-06-01
 description: >-
   Choose the OpenGL renderer of the Joulescope UI, for example the software
   renderer when integrated Intel graphics crash the UI on Windows.

@@ -1,3 +1,7 @@
+---
+created: 2019-03-01
+---
+
 (js110-gpi-gpo)=
 
 # GPI & GPO

@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   The JS320 part numbers: JS320-K000 with factory calibration and JS320-K001
   with an added ISO/IEC 17025:2017 calibration.

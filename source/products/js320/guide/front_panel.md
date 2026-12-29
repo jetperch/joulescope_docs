@@ -1,3 +1,7 @@
+---
+created: 2026-05-21
+---
+
 (js320-how-to-swap-the-front-panel)=
 
 # How to swap the front panel

@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: Copyright 2026 Jetperch LLC
+   SPDX-License-Identifier: Apache-2.0 */
+
+/* Published and updated dates under each article (page-dates.html). */
+.page-dates {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--pst-color-text-muted);
+}

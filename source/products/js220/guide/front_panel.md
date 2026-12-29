@@ -1,3 +1,7 @@
+---
+created: 2022-09-12
+---
+
 (js220-how-to-swap-the-front-panel)=
 
 # How to swap the front panel

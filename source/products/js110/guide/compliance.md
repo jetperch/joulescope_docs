@@ -1,4 +1,5 @@
 ---
+created: 2018-12-17
 description: >-
   Joulescope JS110 regulatory compliance: FCC, Canada, Europe, safety, RoHS
   and country of origin.

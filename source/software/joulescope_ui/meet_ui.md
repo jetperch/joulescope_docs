@@ -1,4 +1,5 @@
 ---
+created: 2023-06-01
 description: >-
   A tour of the Joulescope UI: the Multimeter and Oscilloscope views, energy
   and charge, signal management and widgets.

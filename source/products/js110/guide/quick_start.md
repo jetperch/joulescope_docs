@@ -1,4 +1,5 @@
 ---
+created: 2018-12-17
 description: >-
   Install the Joulescope UI, connect the Joulescope JS110, and make a first
   measurement.

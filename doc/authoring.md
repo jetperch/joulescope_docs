@@ -126,6 +126,13 @@ description: >-
 ---
 ```
 
+Every page shows its published and updated dates, from the git history.
+A new page needs nothing.  Set `created: YYYY-MM-DD` in the front matter
+only when the page was published before it entered this repository, as for
+the guides converted from Word.  After a commit that only reformats pages,
+add its hash to `.git-blame-ignore-revs`, so the pages do not show as
+updated.  See `doc/architecture.md`, "Page dates".
+
 Each product's `index.md` also records `status: active` or
 `status: obsolete`, which agents see as `product_status`.  Keep it in step
 with the table in `products/index.md`; a test compares them.  Pages from

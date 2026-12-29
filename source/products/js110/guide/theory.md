@@ -1,3 +1,7 @@
+---
+created: 2018-12-17
+---
+
 (js110-theory-of-operation)=
 
 # Theory of operation

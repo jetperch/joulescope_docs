@@ -1,3 +1,7 @@
+---
+created: 2023-06-01
+---
+
 (ui-multiple-instrument-support)=
 
 # Multiple Instrument Support

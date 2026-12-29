@@ -1,3 +1,7 @@
+---
+created: 2026-05-21
+---
+
 (js320-warranty)=
 
 # Warranty

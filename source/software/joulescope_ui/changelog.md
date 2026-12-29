@@ -1,4 +1,5 @@
 ---
+created: 2023-06-01
 description: >-
   The revision history of the Joulescope UI User's Guide.
 ---

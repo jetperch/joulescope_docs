@@ -133,11 +133,26 @@ def test_markdown_front_matter():
     fuse = (EN / 'products/js320/guide/fuse.md').read_text().split('\n---\n', 1)[0]
     for line in ['product: "Joulescope JS320"', 'product_status: "active"',
                  'document: "Joulescope JS320 User’s Guide, revision', 'last_updated: "20',
+                 'created: "2026-05-21"',
                  'description: "']:
         assert line in fuse
     driver = (EN / 'software/joulescope_driver/driver.md').read_text()
     assert '\nsoftware: "pyjoulescope_driver ' in driver
     assert '<meta name="description" content="' in (EN / 'products/js320/guide/fuse.html').read_text()
+
+
+@_needs_site
+def test_page_dates():
+    """Pages show when they were published.  See doc/architecture.md, "Page dates"."""
+    noise = (EN / 'theory/noise.html').read_text()
+    assert 'Published <time datetime="2026-11-28">November 28, 2026</time>' in noise
+    assert '<meta property="article:published_time" content="2026-11-28">' in noise
+    # A converted guide page: its change-log date, not the conversion.
+    filters = (EN / 'products/js220/guide/filters.html').read_text()
+    assert 'Published <time datetime="2024-12-19">' in filters
+    assert 'Joulescope JS220 User’s Guide, revision' in filters.split('class="page-dates"')[1][:200]
+    assert 'class="page-dates"' not in (EN / 'newsletter/2019-06-11.html').read_text()
+    assert '<lastmod>20' in (SITE / 'sitemap.xml').read_text()
 
 
 @_needs_site

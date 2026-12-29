@@ -1,3 +1,7 @@
+---
+created: 2018-12-17
+---
+
 (js110-how-to-swap-the-front-panel)=
 
 # How to swap the front panel

@@ -1,4 +1,5 @@
 ---
+created: 2020-06-27
 description: >-
   The JS110 connectors and indicators, and how to connect a power source and
   target device.

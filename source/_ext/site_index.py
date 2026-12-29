@@ -13,6 +13,7 @@ absolute links, and then writes llms.txt and the llms-full.txt bundles.
 doc/architecture.md, "Indexes for agents".
 """
 
+import calendar
 import json
 import posixpath
 import re
@@ -164,11 +165,44 @@ def _doctree_read(app, doctree):
     meta['description'] = ' '.join(str(text).split()) if text else describe(doctree)
 
 
+# Commits that only reformat pages, so they do not count as an update.
+IGNORE_REVS = Path(__file__).resolve().parents[2] / '.git-blame-ignore-revs'
+_DATE_NAME = re.compile(r'\d{4}-\d{2}-\d{2}$')
+
+
+def parse_git_log(log, ignore=()):
+    """{path: (created, updated)} from "git log --format=@%H %cs --name-status -M".
+
+    The log is newest first.  A renamed file keeps the history of its old
+    names.  Commits in ignore do not count, except as the only history.
+    """
+    dates, alias, date, skip = {}, {}, None, False
+    for line in log.splitlines():
+        if line.startswith('@'):
+            rev, date = line[1:].split()
+            skip = rev in ignore
+        elif line:
+            status, *paths = line.split('\t')
+            name = alias.get(paths[-1], paths[-1])
+            if status.startswith('R'):
+                alias[paths[0]] = name
+            created, updated, fallback = dates.get(name, (None, None, None))
+            if not skip:
+                updated = updated or date
+            dates[name] = (date, updated, fallback or date)
+    return {k: (c, u or f) for k, (c, u, f) in dates.items()}
+
+
 class _GitDates:
-    """The last commit date of files, one "git log" per repository."""
+    """The first and last commit dates of files, one "git log" per repository."""
 
     def __init__(self):
-        self._repos = {}  # repository root: {path: date}
+        self._repos = {}  # repository root: {path: (created, updated)}
+        try:
+            lines = IGNORE_REVS.read_text(encoding='utf-8').splitlines()
+        except OSError:
+            lines = []
+        self._ignore = {x.split()[0] for x in lines if x.strip() and not x.startswith('#')}
 
     def _repo(self, path):
         for d in path.parents:
@@ -176,27 +210,40 @@ class _GitDates:
                 return d
         return None
 
-    def date(self, path):
+    def dates(self, path):
+        """(created, updated) as YYYY-MM-DD, or (None, None)."""
         path = Path(path).resolve()
         repo = self._repo(path)
         if repo is None:
-            return None
+            return None, None
         if repo not in self._repos:
-            dates = {}
             try:
                 log = subprocess.run(
-                    ['git', '-C', str(repo), 'log', '--format=@%cs', '--name-only'],
+                    ['git', '-C', str(repo), 'log', '--format=@%H %cs', '--name-status', '-M'],
                     capture_output=True, text=True, check=True).stdout
             except (OSError, subprocess.CalledProcessError):
                 log = ''
-            date = None
-            for line in log.splitlines():
-                if line.startswith('@'):
-                    date = line[1:]
-                elif line:
-                    dates.setdefault(str((repo / line).resolve()), date)
-            self._repos[repo] = dates
-        return self._repos[repo].get(str(path))
+            self._repos[repo] = {str((repo / k).resolve()): v
+                                 for k, v in parse_git_log(log, self._ignore).items()}
+        return self._repos[repo].get(str(path), (None, None))
+
+
+def page_dates(env, doc, git):
+    """(created, updated) of a page, each YYYY-MM-DD or None.
+
+    Created is the "created" front matter, else the name of a page named by
+    its date (a newsletter issue), else the first commit of the page.
+    Updated is the newest commit of the page and the files it includes.  See
+    doc/architecture.md, "Page dates".
+    """
+    files = [env.doc2path(doc)] + sorted(env.dependencies.get(doc, ()))
+    dates = [git.dates(f) for f in files]
+    name = posixpath.basename(doc)
+    created = env.metadata.get(doc, {}).get('created') or \
+        (name if _DATE_NAME.match(name) else dates[0][0])
+    created = str(created) if created else None
+    updated = max([u for _, u in dates if u] + ([created] if created else []), default=None)
+    return created, updated
 
 
 def _title(env, doc):
@@ -216,6 +263,16 @@ def _section(doc):
     return None
 
 
+def _document(env, doc, parent_of):
+    """'<guide>, revision <n> (<date>)' for a page of a revisioned guide."""
+    while doc is not None:
+        rev = env.metadata.get(doc, {})
+        if 'revision' in rev:
+            return f'{_title(env, doc)}, revision {rev["revision"]} ({rev["date"]})'
+        doc = parent_of.get(doc)
+    return None
+
+
 def front_matter(app, doc, parent_of, git):
     """The page facts an agent needs when it reads one page alone."""
     env, config = app.env, app.config
@@ -229,12 +286,9 @@ def front_matter(app, doc, parent_of, git):
         d = parent_of.get(d)
     if ancestors:
         result['breadcrumb'] = ' > '.join(_title(env, a) for a in ancestors)
-    for a in reversed(ancestors + [doc]):
-        rev = env.metadata.get(a, {})
-        if 'revision' in rev:
-            result['document'] = (f'{_title(env, a)}, revision {rev["revision"]} '
-                                  f'({rev["date"]})')
-            break
+    document = _document(env, doc, parent_of)
+    if document:
+        result['document'] = document
     section = _section(doc)
     if section and section.startswith('products/'):
         index = f'{section}/index'
@@ -247,10 +301,11 @@ def front_matter(app, doc, parent_of, git):
         if software:
             result['software'] = software
     result['url'] = page_url(config.site_index_base_url, doc)
-    files = [env.doc2path(doc)] + sorted(env.dependencies.get(doc, ()))
-    dates = [x for x in (git.date(f) for f in files) if x]
-    if dates:
-        result['last_updated'] = max(dates)
+    created, updated = page_dates(env, doc, git)
+    if created:
+        result['created'] = created
+    if updated:
+        result['last_updated'] = updated
     return result
 
 
@@ -347,8 +402,13 @@ def _llms_txt(app, pages, bundles):
     return '\n'.join(lines) + '\n'
 
 
-def _sitemap(base, pages):
-    urls = ''.join(f'  <url><loc>{escape(base + doc)}.html</loc></url>\n' for _, doc in pages)
+def _sitemap(base, pages, updated=None):
+    """updated: {docname: YYYY-MM-DD}, for <lastmod>."""
+    updated = updated or {}
+    urls = ''.join(
+        f'  <url><loc>{escape(base + doc)}.html</loc>'
+        + (f'<lastmod>{updated[doc]}</lastmod>' if updated.get(doc) else '')
+        + '</url>\n' for _, doc in pages)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f'{urls}</urlset>\n')
@@ -359,7 +419,7 @@ def _markdown_finished(app, pages):
     base, root = app.config.site_index_base_url, app.config.site_index_root_url
     for doc in SKIP:
         (out / f'{doc}.md').unlink(missing_ok=True)
-    parent_of, git = parents(app.env, app.config.root_doc), _GitDates()
+    parent_of, git = parents(app.env, app.config.root_doc), _git(app)
     texts = {}
     for _, doc in pages:
         path = out / f'{doc}.md'
@@ -387,13 +447,48 @@ def _build_finished(app, exception):
     pages = toc(app.env, app.config.root_doc)
     out = app.outdir
     if app.builder.format == 'html':
+        git = _git(app)
+        updated = {doc: page_dates(app.env, doc, git)[1] for _, doc in pages}
         (out / 'sitemap.xml').write_text(
-            _sitemap(app.config.site_index_base_url, pages), encoding='utf-8')
+            _sitemap(app.config.site_index_base_url, pages, updated), encoding='utf-8')
         (out / 'robots.txt').write_text(
             f'User-agent: *\nAllow: /\n\nSitemap: {app.config.site_index_root_url}sitemap.xml\n',
             encoding='utf-8')
     elif app.builder.name == 'markdown':
         _markdown_finished(app, pages)
+
+
+def _git(app):
+    """One _GitDates per build."""
+    if not hasattr(app.builder, 'site_index_git'):
+        app.builder.site_index_git = _GitDates()
+    return app.builder.site_index_git
+
+
+def long_date(iso):
+    """'2026-11-28' as 'November 28, 2026'."""
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{calendar.month_name[m]} {d}, {y}'
+
+
+def page_footer(env, doc, git, document=None):
+    """The dates line under an article: [(label, ISO date or None, text)].
+
+    document is what the page belongs to: a guide and its revision, or the
+    documented package and its version, which change apart from the page.
+    A page named by its date (a newsletter issue) states its date itself.
+    """
+    if _DATE_NAME.match(posixpath.basename(doc)):
+        return []
+    created, updated = page_dates(env, doc, git)
+    items = []
+    if created:
+        items.append(('Published', created, long_date(created)))
+    if updated and updated != created:
+        items.append(('Updated', updated, long_date(updated)))
+    if items and document:
+        items.insert(0, ('', None, document))
+    return items
 
 
 def _page_context(app, pagename, templatename, context, doctree):
@@ -403,7 +498,20 @@ def _page_context(app, pagename, templatename, context, doctree):
         desc = app.env.metadata.get(pagename, {}).get('description')
         if desc:
             tags += f'\n<meta name="description" content={quoteattr(desc)}>'
+        git = _git(app)
+        created, updated = page_dates(app.env, pagename, git)
+        if created:
+            tags += f'\n<meta property="article:published_time" content="{created}">'
+        if updated:
+            tags += f'\n<meta property="article:modified_time" content="{updated}">'
         context['metatags'] = context.get('metatags', '') + tags
+        section = _section(pagename)
+        if not hasattr(app.builder, 'site_index_parents'):
+            app.builder.site_index_parents = parents(app.env, app.config.root_doc)
+        document = _document(app.env, pagename, app.builder.site_index_parents)
+        if not document and section and section.startswith('software/'):
+            document = app.config.site_index_software.get(section.split('/')[1])
+        context['page_dates'] = page_footer(app.env, pagename, git, document)
 
 
 class _MarkdownTranslator(MarkdownTranslator):

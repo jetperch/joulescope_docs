@@ -1,3 +1,7 @@
+---
+created: 2022-09-12
+---
+
 (js220-how-to-connect-your-joulescope)=
 
 # How to Connect Your Joulescope

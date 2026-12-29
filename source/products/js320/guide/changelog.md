@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   The revision history of the Joulescope JS320 User's Guide.
 ---

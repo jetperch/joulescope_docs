@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   Typical Joulescope JS320 behavior.  This chapter will be expanded in a
   future release.

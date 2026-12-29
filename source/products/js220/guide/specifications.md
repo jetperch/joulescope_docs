@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   The Joulescope JS220 specifications: ratings, mechanical, operating
   conditions, current and voltage measurement, parasitic effects, the fuse

@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   The revision history of the Joulescope JS220 User's Guide.
 ---

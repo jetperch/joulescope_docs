@@ -1,4 +1,5 @@
 ---
+created: 2022-09-12
 description: >-
   Joulescope JS220 regulatory compliance: FCC, Canada, Europe, safety, RoHS
   and country of origin.

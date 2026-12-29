@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   Install the Joulescope UI, connect the Joulescope JS320, and make a first
   measurement.

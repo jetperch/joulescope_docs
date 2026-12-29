@@ -1,4 +1,5 @@
 ---
+created: 2026-05-21
 description: >-
   The patents and trademarks that cover the Joulescope JS320.
 ---
