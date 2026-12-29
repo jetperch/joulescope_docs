@@ -173,6 +173,17 @@ Replace old documentation URLs:
 Other external URLs stay as they are.
 
 
+## Feed
+
+`/en/feed.xml` lists the newest newsletter issues and Theory and Low-power
+design articles, each with its whole text.  A new page in one of those
+sections appears in the feed when it is merged; give it a `description`,
+which becomes the entry summary.  Keep an article's images in the section's
+`media/` directory and give each alt text: the build fails otherwise,
+because the feed publishes them at permanent URLs.  Never rename or delete
+an image that an article has used.  See `doc/architecture.md`, "Feed".
+
+
 ## Newsletter
 
 Each issue of the Joulescope newsletter is one page,

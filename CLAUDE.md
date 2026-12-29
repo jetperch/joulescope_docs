@@ -56,6 +56,8 @@ What counts as a URL:
 * `/en/newsletter/<YYYY-MM-DD>.email.json`, the email body of each
   newsletter issue, and every file in `/en/newsletter/media/`, which sent
   emails load their images from.
+* `/en/feed.xml`, the Atom feed, and every file in `/en/feed/media/`, which
+  feed readers load the images of its entries from.
 * `/en/archive/<project>/versions.json`, which archived releases read at
   run time, and `/en/archive/<project>/<tag>/`, which is never rebuilt or
   deleted.

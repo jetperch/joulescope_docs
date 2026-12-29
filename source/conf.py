@@ -52,6 +52,13 @@ if not _ARCHIVE:
     extensions.append('site_index')
     # <issue>.email.json and the permanent newsletter/media/ images.
     extensions.append('newsletter_email')
+    # feed.xml: the newsletter issues and the articles, for feed readers.
+    extensions.append('feed')
+    feed_sections = {'newsletter': 'Newsletter', 'theory': 'Theory',
+                     'low_power': 'Low-power design'}
+    feed_title = 'Joulescope'
+    feed_subtitle = ('The Joulescope newsletter, and articles on measurement theory and '
+                     'low-power design.')
 
 root_doc = 'index'
 source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}

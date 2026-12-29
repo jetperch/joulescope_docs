@@ -37,6 +37,9 @@ battery-powered product, see {doc}`/low_power/index`.
 : Why switching a MOSFET injects charge, how it affects autoranging, and how
   Joulescope instruments minimize it.
 
+To hear about new articles, follow the [feed](site:feed.xml) in a feed
+reader or sign up for the {doc}`newsletter </newsletter/index>`.
+
 ```{toctree}
 :hidden:
 

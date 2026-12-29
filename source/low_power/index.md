@@ -64,6 +64,9 @@ by Matt Liberty at the Embedded Online Conference in May 2020.  View the
 and download the
 [slides](https://download.joulescope.com/conferences/2020/eoc2020/eoc2020_liberty_power.pdf).
 
+To hear about new articles, follow the [feed](site:feed.xml) in a feed
+reader or sign up for the {doc}`newsletter </newsletter/index>`.
+
 ```{toctree}
 :hidden:
 

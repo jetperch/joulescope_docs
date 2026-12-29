@@ -9,7 +9,7 @@ description: >-
 The Joulescope newsletter contains tips on how to get the most out of your
 Joulescope.  We also explore the latest features and announce new products.
 [Sign up](https://www.joulescope.com/pages/newsletter) to receive new issues
-by email.
+by email, or follow the [feed](site:feed.xml) in a feed reader.
 
 Each issue is published here as it was sent.  Older issues describe the
 products, prices and software of their time.  For current information, see

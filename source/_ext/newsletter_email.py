@@ -30,6 +30,8 @@ IMAGES = '_images/'  # where Sphinx puts the images of the web pages
 WIDTH_MAX = 564  # pixels: the content width of a 600 pixel email
 _SENT = re.compile(r'Sent by email on [^.]+\.')
 _WIDTH = re.compile(r'(?:^|;)\s*width:\s*(\d+)px', re.I)
+_VERTICAL_ALIGN = re.compile(r'vertical-align:\s*-?[\d.]+px', re.I)  # an inline equation
+_IMAGE_STYLE = 'max-width:100%;height:auto'
 _HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']
 _ADMONITION_STYLE = 'border:1px solid #999999;padding:0 12px;margin:16px 0'
 # Section titles: the Joulescope navy and teal.  Mail clients need inline styles.
@@ -65,8 +67,12 @@ def _only_child(tag, name):
     return len(children) == 1 and getattr(children[0], 'name', None) == name
 
 
-def fragment(body, page_url, images_url, media_url, natural_width):
+def fragment(body, page_url, images_url, media_url, natural_width, *, locate=None,
+             heading_style=None, image_style=_IMAGE_STYLE, width_max=WIDTH_MAX):
     """Convert the rendered body of an issue page to the HTML of its email.
+
+    The feed (feed.py) converts its pages the same way, with other images
+    and styles.
 
     :param body: The HTML of the page content, from Sphinx.
     :param page_url: The absolute URL of the page, which resolves its links.
@@ -74,9 +80,20 @@ def fragment(body, page_url, images_url, media_url, natural_width):
     :param media_url: The absolute, permanent URL of the image directory.
     :param natural_width: natural_width(name) is the width of a media image
         in pixels, or None when there is no such image.
-    :raise EmailError: on an image that is not in the media directory or has
-        no alt text.
+    :param locate: locate(name) is the (permanent URL, width in pixels) of a
+        Sphinx image, or None.  The default is the image of that name in the
+        media directory.
+    :param heading_style: {tag: inline style}, by default the email's.
+    :param image_style: The inline style of every image.
+    :param width_max: The largest image width, in pixels.
+    :raise EmailError: on an image that has no permanent URL or no alt text.
     """
+    if locate is None:
+        def locate(name):
+            width = natural_width(name)
+            return None if width is None else (media_url + name, width)
+    heading_style = _HEADING_STYLE if heading_style is None else heading_style
+    widths = {}  # permanent image URL: width
     soup = BeautifulSoup(body, 'html.parser')
     for tag in soup.select('script, style, a.headerlink'):
         tag.decompose()
@@ -112,24 +129,28 @@ def fragment(body, page_url, images_url, media_url, natural_width):
         url = urljoin(page_url, url)
         if url.startswith(images_url):
             name = url[len(images_url):]
-            if natural_width(name) is None:
+            found = locate(name)
+            if found is None:
                 raise EmailError(f'image {name} is not in {MEDIA}/')
-            url = media_url + name
+            url = found[0]
+            widths[url] = found[1]
         return url
 
     images = []
     for img in soup.find_all('img'):
         src, alt = permanent(img.get('src', '')), ' '.join(img.get('alt', '').split())
-        if not src.startswith(media_url):
+        if src not in widths:
             raise EmailError(f'image {src} is not in {MEDIA}/')
         if not alt:
             raise EmailError(f'image {src} has no alt text')
-        m = _WIDTH.search(img.get('style', ''))
+        style = img.get('style', '')
+        m = _WIDTH.search(style)
         width = int(m.group(1)) if m else img.get('width', '')
         if not str(width).isdigit():  # no {image} :width: in pixels
-            width = natural_width(src[len(media_url):])
-        images.append((img, {'src': src, 'alt': alt, 'width': str(min(int(width), WIDTH_MAX)),
-                             'style': 'max-width:100%;height:auto'}))
+            width = widths[src]
+        m = _VERTICAL_ALIGN.search(style)
+        images.append((img, {'src': src, 'alt': alt, 'width': str(min(int(width), width_max)),
+                             'style': image_style + (f';{m.group(0)}' if m else '')}))
     for a in soup.find_all('a', href=True):
         a['href'] = permanent(a['href'])
         inside = {id(img) for img in a.find_all('img')}
@@ -139,9 +160,13 @@ def fragment(body, page_url, images_url, media_url, natural_width):
     for tag in soup.find_all(['section', 'span', 'div']):
         if not any(tag is a for a in admonitions):
             tag.unwrap()
+    aligned = [(tag, a) for tag in soup.find_all(['td', 'th']) for a in ('right', 'center')
+               if f'text-{a}' in tag.get('class', ())]  # a table column's alignment
     for tag in soup.find_all(True):
         keep = _KEEP.get(tag.name, ())
         tag.attrs = {k: v for k, v in tag.attrs.items() if k in keep}
+    for tag, align in aligned:
+        tag['style'] = f'text-align:{align}'
     for img, attrs in images:
         img.attrs = attrs
         block = img.parent if img.parent.name == 'a' else img
@@ -149,7 +174,7 @@ def fragment(body, page_url, images_url, media_url, natural_width):
             block.wrap(soup.new_tag('p'))
     for tag in admonitions:
         tag['style'] = _ADMONITION_STYLE
-    for name, style in _HEADING_STYLE.items():
+    for name, style in heading_style.items():
         for tag in soup.find_all(name):
             tag['style'] = style
     for li in soup.find_all('li'):  # mail clients space the paragraphs of a list

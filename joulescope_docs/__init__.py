@@ -49,8 +49,9 @@ ANCHORS = ROOT / 'anchors.txt'
 # .html pages; _* directories hold theme assets and generated detail.
 _URL_SUFFIXES = {'.html', '.pdf', '.yaml', '.txt', '.xml', '.json', '.inv'}
 # Directories whose every file is a commitment: the images that sent
-# newsletter emails load (source/_ext/newsletter_email.py).
-_URL_DIRS = (f'{LANGUAGE}/newsletter/media/',)
+# newsletter emails load (source/_ext/newsletter_email.py) and that feed
+# entries load (source/_ext/feed.py).
+_URL_DIRS = (f'{LANGUAGE}/newsletter/media/', f'{LANGUAGE}/feed/media/')
 
 
 def published_urls(site):

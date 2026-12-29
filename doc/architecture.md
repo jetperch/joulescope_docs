@@ -133,6 +133,8 @@ them and a test compares every build with it.  The structure, decided
 | `/en/newsletter/`, `/en/newsletter/<YYYY-MM-DD>.html` | Newsletter archive, one page per issue named by its send date; added 2026-12-02 |
 | `/en/newsletter/<YYYY-MM-DD>.email.json` | The email body of an issue, for the system that sends it; added 2026-12-03 |
 | `/en/newsletter/media/<name>` | Newsletter images, published unchanged for the emails; added 2026-12-03 |
+| `/en/feed.xml` | The Atom feed of the newsletter issues and the articles; added 2026-12-29 |
+| `/en/feed/media/<name>` | The images and downloads of the feed's articles; added 2026-12-29 |
 | `/en/products/<model>/` | Product page |
 | `/en/products/<model>/guide/<chapter>.html` | User's guide |
 | `/en/products/<model>/datasheet.html` | Datasheet |
@@ -207,6 +209,40 @@ rendered page, as a JSON object with these keys, in this order:
 * An image from anywhere else, or one without alt text, fails the build.
 * The JSON files repeat the pages, so they are not in `sitemap.xml` or
   `llms.txt`.
+
+### Feed
+
+Decision of 2026-12-29: `/en/feed.xml` is an Atom feed for readers who
+follow neither the newsletter emails nor the forum.  `source/_ext/feed.py`
+writes it in the HTML build.
+
+* **Entries** are the pages of the sections in `feed_sections` (`conf.py`):
+  the newsletter issues, and the Theory and Low-power design articles, but
+  not the section index pages.  The feed lists the 20 newest by published
+  date; see "Page dates".  A new page in one of these sections is a new
+  entry, with nothing else to do.
+* **Each entry is the whole page**, so it reads in the feed reader.  It is
+  converted as the newsletter emails are, by `newsletter_email.fragment`:
+  no scripts, classes or style sheets, since readers strip them, and every
+  link absolute.  The entry id is the page URL.
+* **Permanent image URLs.**  A reader keeps an entry for years.  Newsletter
+  entries use `/en/newsletter/media/`.  The build publishes the images of
+  the articles at `/en/feed/media/<name>`, with the files they offer for
+  download.  An equation is `<section>_<page>_eq<n>.svg`, numbered in page
+  order, so an edited equation keeps its URL; adding one before others
+  renumbers them, which old copies of the entry then show.  `urls.txt`
+  lists these files.
+* **Images have a white plate**, as an inline style.  The figures and
+  equations are dark on transparent, and a reader with a dark theme applies
+  none of the site's CSS.
+* **Dates.**  `published` is the page's published date and orders the feed.
+  `updated` is its updated date, except for a newsletter issue, where a
+  later correction is not news.  Most readers do not show an entry again
+  when only `updated` changes, so small fixes stay quiet.
+* Every page names the feed with
+  `<link rel="alternate" type="application/atom+xml">`.  The feed is not in
+  `sitemap.xml` or `llms.txt`, because it repeats the pages.
+
 
 ### Equations
 
